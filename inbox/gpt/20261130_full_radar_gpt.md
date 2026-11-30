@@ -433,7 +433,7 @@ BIS在2025年12月的《Global FX markets: when hedging takes centre stage》中
 BIS还指出，2022—2024年较高的美元套保成本使部分机构降低了套保比例。日本寿险业的套保比例由约60%降至约40%，反映利差和套保成本本身会改变汇率风险敞口。
 
 来源：BIS Quarterly Review, 2025-12  
-https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage
+https://www.bis.org/publications/global-fx-markets-when-hedging-takes-centre-stage
 
 这给交易者一个非常实用的警示：**美元上涨并不必然代表全球风险偏好下降；美元下跌也不必然代表市场风险偏好改善。** 必须同时观察美国利率、相对利差、海外投资者套保和跨币种资金流。
 
