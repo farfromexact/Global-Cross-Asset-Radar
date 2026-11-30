@@ -6,6 +6,7 @@ collector, or research-quality certification is involved.
 import argparse
 import base64
 from datetime import datetime, timezone, timedelta
+from decimal import Decimal
 import hashlib
 from io import BytesIO
 import json
@@ -15,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 REPOSITORY = 'farfromexact/Global-Cross-Asset-Radar'
 REMOTE = 'https://github.com/' + REPOSITORY + '.git'
@@ -65,6 +67,181 @@ def parse_submission(raw):
         require(stripped, 'Empty report: ' + domain)
         require(stripped not in EXAMPLE_BODIES.values(), 'Unfilled delivery example: ' + domain)
         reports[domain] = body
+    return reports
+
+
+SCORE_DIMENSIONS = ('逻辑', '赔率|凸性', '催化', '价格|期限|波动', '拥挤|技术')
+SCORE_LIMITS = (25, 25, 20, 15, 15)
+NUMBER = r'-?\d{1,3}(?:\.\d{1,3})?'
+SCORE_VECTOR = re.compile(rf'(?<![\d./+])({NUMBER}(?:\s*[/+]\s*{NUMBER}){{4}})(?:\s*=\s*({NUMBER}))?(?![\d.]|\s*[/+])')
+EMPTY_RANK = re.compile(r'空榜|(?:无|没有)(?:合格|合适|可入榜的)?(?:候选|机会)|no[ -]trade', re.I)
+RANK_REF = re.compile(r'榜\s*(?:第|#)?\s*([0-9]+|[一二三四五六七八九十]+)')
+WAIT = re.compile(r'^(?:本期|当前|今日|本轮|暂时|暂|继续|保持|维持|先)*'
+                  r'(?:无(?!条件)|没有|空仓|观望|等|待|不(?:开仓|新增|新开|交易|建仓|加仓|动)|no[ -]trade)', re.I)
+FENCED_OR_COMMENT = re.compile(r'^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[ \t]*$|\Z)|<!--.*?(?:-->|\Z)', re.M | re.S)
+
+
+def report_section(text, title, *, include_title=False):
+    start = None
+    level = 0
+    for heading in re.finditer(r'^ {0,3}(#{1,6})[ \t]+([^\n]+)', text, re.M):
+        depth = len(heading[1])
+        if start is not None and depth <= level:
+            return text[start:heading.start()].strip()
+        if start is None and re.search(title, heading[2], re.I):
+            start, level = heading.start() if include_title else heading.end(), depth
+    return text[start:].strip() if start is not None else ''
+
+
+def ranking_table(section):
+    def cells(line):
+        return [cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
+
+    lines = section.splitlines()
+    for i in range(1, len(lines)):
+        if '|' in lines[i - 1] and all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells(lines[i])):
+            rows = []
+            for line in lines[i + 1:]:
+                if '|' not in line:
+                    break
+                rows.append(cells(line))
+                if len(rows) > 5:
+                    break
+            return cells(lines[i - 1]), rows
+    return [], []
+
+
+def score_issue(headers, row):
+    score_cells = [cell for title, cell in zip(headers, row)
+                   if re.search(r'评分|分数|五项|五维|分项|总分|得分|逻辑|score', title, re.I)]
+    dimensions = [next((i for i, title in enumerate(headers) if re.match(rf'(?:{name})', title)), None)
+                  for name in SCORE_DIMENSIONS]
+    parts, totals = [], []
+    if None not in dimensions and len(set(dimensions)) == 5:
+        for i, limit in zip(dimensions, SCORE_LIMITS):
+            match = re.fullmatch(rf'({NUMBER})(?:\s*/\s*{limit})?(?:\s*分)?', row[i])
+            if match:
+                parts.append(Decimal(match[1]))
+    else:
+        for cell in score_cells:
+            vector = SCORE_VECTOR.search(cell)
+            if vector:
+                parts = [Decimal(n) for n in re.split(r'\s*[/+]\s*', vector[1])]
+                if vector[2] is not None:
+                    totals.append(Decimal(vector[2]))
+                break
+        if not parts:
+            labelled = ' '.join(score_cells)
+            for name in SCORE_DIMENSIONS:
+                match = re.search(rf'(?:{name})\s*[:=]?\s*({NUMBER})(?![\d.])', labelled)
+                if match:
+                    parts.append(Decimal(match[1]))
+    for title, cell in zip(headers, row):
+        total = re.search(rf'(?:总分|total score)\s*[:=]?\s*({NUMBER})(?![\d.])', cell, re.I)
+        if not total and re.search(r'总分|合计|total', title, re.I) and not SCORE_VECTOR.match(cell):
+            total = re.match(rf'({NUMBER})(?![\d.])', cell)
+        if total:
+            totals.append(Decimal(total[1]))
+    claimed_score = any(re.search(r'^-?\d+(?:\.\d+)?\s*(?:分|$|[,(;])|^\d+(?:\s*[/+]\s*\d+){2,}'
+                                  r'|(?:总分|得分|total)\s*[:=]?\s*-?\d', cell, re.I) for cell in score_cells)
+    unscored = any(re.search(r'(?:暂不|不予|未|不)(?:评分|打分|赋总分)|总分留空', cell) for cell in score_cells)
+    if totals or ((parts or claimed_score) and not unscored):
+        if len(parts) != 5 or not totals:
+            return '写全五项分数及总分，例如 19/12/15/8/8=62'
+        if any(not 0 <= value <= limit for value, limit in zip(parts, SCORE_LIMITS)):
+            return '五项分数须在各自的 25/25/20/15/15 上限内'
+        if any(total != sum(parts) for total in totals):
+            return '总分须等于五项得分之和'
+    else:
+        notes = [cell for title, cell in zip(headers, row)
+                 if re.search(r'原因|理由|依据|判断|状态|结论|吸引力|行动', title)]
+        for note in score_cells + notes:
+            note = re.sub(r'(?:暂不|不予|未|不)?评分|(?:继续|条件)?观察|等待|待定|不追|暂缓|不交易|N/?A', '', note, flags=re.I)
+            if score_cells and re.search(r'[A-Za-z\u4e00-\u9fff]', note):
+                break
+        else:
+            return '给出五项评分和总分，或说明留空总分的具体原因'
+    return ''
+
+
+def justified_empty_rank(section):
+    if not EMPTY_RANK.search(section):
+        return False
+    body = section.partition('\n')[2]
+    followup = re.search(r'(?:下一(?:步|验证(?:点|条件)?|次)|等待|复核|待|若)\s*:?\s*(\w[^。\n]*)', body)
+    if not followup:
+        return False
+    reason = EMPTY_RANK.sub('', body[:followup.start()])
+    reason = re.sub(r'本期|本轮|本次|当前|今日|原因|理由|因为|所以', '', reason)
+    return bool(re.search(r'[A-Za-z\u4e00-\u9fff]', reason))
+
+
+def decision_issues(body):
+    # Inspect visible Markdown only. Archive the original bytes, including its formatting.
+    text = FENCED_OR_COMMENT.sub('', body.replace('\r\n', '\n'))
+    text = unicodedata.normalize('NFKC', text).replace('**', '').replace('`', '')
+    rank = report_section(text, r'机会(?:排行)?榜|机会排[名序]|opportunit(?:y|ies) rank', include_title=True)
+    if not rank:
+        rank = report_section(text, EMPTY_RANK.pattern, include_title=True)
+    actions = report_section(text, r'最终行动|final actions?')
+    headers, rows = ranking_table(rank)
+    issues, names = [], set()
+    if rows:
+        if len(rows) > 5:
+            issues.append('机会榜最多列五个候选')
+        for n, row in enumerate(rows[:5], 1):
+            if len(row) != len(headers):
+                issues.append(f'机会榜第{n}行的列数与表头不符')
+                continue
+            candidates = [cell for title, cell in zip(headers, row)
+                          if re.search(r'候选|工具|合约|方案|主题|表达|品种|标的|机会', title)]
+            row_names = set()
+            for cell in candidates or row[:1]:
+                label = re.sub(r'^\d+[.、):\s]+', '', cell).strip()
+                if re.search(r'[A-Za-z\u4e00-\u9fff]|\d{6}', label):
+                    row_names.add(label)
+                    row_names.update(re.findall(r'[A-Z]{1,8}\d{3,4}|(?<![A-Za-z])[A-Z]{2,6}(?![A-Za-z])'
+                                                r'|[\u4e00-\u9fff]{2,6}\d{2,4}|(?<!\d)\d{6}(?!\d)', label))
+            if not row_names:
+                issues.append(f'机会榜第{n}行缺候选名或工具')
+            names.update(row_names)
+            issue = score_issue(headers, row)
+            if issue:
+                issues.append(f'机会榜第{n}行：{issue}')
+    elif not justified_empty_rank(rank):
+        issues.append('补统一机会榜的候选比较表，或写明空榜原因和下一验证条件')
+
+    if not actions:
+        issues.append('补最终行动，写清现在做还是等以及改判条件')
+    elif rows or EMPTY_RANK.search(rank):
+        codes = {name for name in names if name.isascii() and name.isalnum()}
+        labels = names - codes
+
+        def linked(line):
+            return ('榜首' in line or RANK_REF.search(line) or
+                    codes.intersection(re.findall(r'[A-Za-z0-9]+', line)) or any(name in line for name in labels))
+
+        positions = {str(i) for i in range(1, min(5, len(rows)) + 1)} | set('一二三四五'[:len(rows)])
+        if set(RANK_REF.findall(actions)) - positions or ('榜首' in actions and not rows):
+            issues.append('最终行动引用了榜外序号')
+        elif rows and not linked(actions):
+            issues.append('在最终行动中用候选名、合约或榜内序号对应机会榜')
+        else:
+            decisions = re.findall(r'(?m)^[ \t]*(?:[-*] )?([AB])[.、):][ \t]*([^\n]+)', actions)
+            for slot, line in decisions or [('A', actions.splitlines()[0])]:
+                decision = line.split(':', 1)[-1].strip()
+                if not rows and slot == 'A' and not WAIT.match(decision):
+                    issues.append('空榜时最终行动应明确等待或没有新交易')
+                elif rows and decisions and not WAIT.match(decision) and not linked(decision):
+                    issues.append(('当前新交易' if slot == 'A' else '条件候选') + '须对应榜内候选')
+    return issues
+
+
+def check_submission(raw):
+    reports = parse_submission(raw)
+    issues = [f'{domain}：{issue}' for domain in ('global', 'commodities')
+              for issue in decision_issues(reports[domain])]
+    require(not issues, '请补正后重提。' + '。'.join(issues))
     return reports
 
 
@@ -261,7 +438,6 @@ def publish(store, path, *, index=None, source=None):
             store.commit({receipt_name: encode(archived)}, 'Restore GPT receipt after successful archive recheck')
         return archived
 
-    bodies = parse_submission(raw)
     row = index.by_hash.get(content_hash)
     if row is not None:
         manifest = check_archived(store, row['manifest'])
@@ -269,6 +445,7 @@ def publish(store, path, *, index=None, source=None):
         store.commit({receipt_name: encode(receipt)}, 'Record identical GPT submission receipt')
         return receipt
 
+    bodies = check_submission(raw)
     if source is None:
         source = store.source(path)
     submitted = utc(source['submitted_at_utc'])
@@ -384,8 +561,12 @@ def smoke_test():
         git('-C', seed, 'config', 'user.email', 'test@example.invalid')
         source = seed / 'inbox/gpt/synthetic.md'
         source.parent.mkdir(parents=True)
-        source.write_bytes(''.join('<!-- radar:' + d + ' -->\n# Synthetic ' + d + '\nOffline test only.\n'
-                                  for d in DOMAINS).encode())
+        examples = (
+            '## 统一机会榜\n|候选|评分|\n|---|---|\n|样本甲|12/10/8/5/5=40|\n## 最终行动\n榜1等待报价。\n',
+            '## 统一机会榜\n空榜，因缺报价。待取得双边报价再评估。\n## 最终行动\n等待报价。\n',
+            '离线样本。\n',
+        )
+        source.write_bytes(''.join(f'<!-- radar:{d} -->\n{body}' for d, body in zip(DOMAINS, examples)).encode())
         git('-C', seed, 'add', '--', 'inbox/gpt/synthetic.md')
         git('-C', seed, 'commit', '-m', 'Synthetic inbox only')
         git('-C', seed, 'remote', 'add', 'origin', remote)
@@ -407,7 +588,7 @@ def smoke_test():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', type=Path, help='Parse a submission locally, without publishing')
+    parser.add_argument('--check', type=Path, help='Check a new submission locally, without publishing')
     parser.add_argument('--publish-inbox', action='store_true')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
@@ -415,7 +596,7 @@ def main():
         print(json.dumps(smoke_test()))
         return 0
     if args.check:
-        reports = parse_submission(args.check.read_bytes())
+        reports = check_submission(args.check.read_bytes())
         print(json.dumps({'valid': True, 'characters': {d: len(t) for d, t in reports.items()}}, ensure_ascii=False))
         return 0
     require(args.publish_inbox, 'Choose --check FILE or --publish-inbox')
