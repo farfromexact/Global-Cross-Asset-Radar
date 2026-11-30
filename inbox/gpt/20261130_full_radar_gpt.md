@@ -29,11 +29,8 @@
 | 商品 | 77个品种中61个单日上涨，但贵金属、铜锡的5日/20日表现仍弱 | 反弹广度改善，趋势分化 |
 | 流动性 | DR007约1.3895%，交易所GC001约1.47%，GC001较20日前高36.5bp | 银行间平稳，交易所短端溢价值得跟踪 |
 
-美国股市11月27日最终收盘：标普500上涨1.60%、纳指上涨2.31%、道指上涨1.18%；但这发生在AI相关股票经历剧烈去杠杆之后，标普和纳指仍面临2008年以来最弱11月之一。路透报道VIX约23.81，明显高于长期中位数17.6，近月VIX期货处于backwardation，说明短期风险溢价仍高。亚洲方面，韩国KOSPI当月约跌14%、日经约跌9%、纳指约跌6%；单日反弹没有抹去月度回撤。  
+全球股市在11月27日反弹，但路透指出，11月纳指此前一度较10月高点回撤约6%，韩国KOSPI当月约跌14%、日经约跌9%；科技股估值与AI投资回报疑虑并未因单日反弹消失。路透同时提到，周五上涨缺少明确的新催化剂，市场对反弹持续性仍有保留。  
 来源：Reuters, 2026-11-27, https://www.reuters.com/world/china/global-markets-global-markets-2026-11-27/
-美股最终收盘与VIX：Reuters, 2026-11-27, https://www.reuters.com/business/wall-st-futures-surge-investors-return-holiday-2026-11-27/
-NVIDIA FY2027 Q3 CFO Commentary（2026-11-17）：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm
-S&P CreditWatch原因：Reuters, 2026-11-25, https://www.reuters.com/business/sp-global-places-nvidia-rating-creditwatch-negative-rising-management-governance-2026-11-25/
 
 ## 3. Global Cross-Asset Dashboard
 
@@ -64,11 +61,7 @@ https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextV
 
 ### 3.3 权益、信用与AI估值
 
-美国股市11月27日最终收盘：标普500上涨1.60%、纳指上涨2.31%、道指上涨1.18%，三大指数当周分别上涨5.60%、6.68%和5.46%。但路透指出，AI相关股票经历剧烈波动，投资者在超跌买入与担忧AI成本、借款和投资回报之间反复切换；VIX收于约23.81，VIX期货近月仍处backwardation。
-
-AI资本开支风险需要拆开看。NVIDIA FY2027 Q3收入1,158亿美元，同比+103%；数据中心收入1,076亿美元，同比+110%；GAAP毛利率74.8%，经营现金流483亿美元。与此同时，10月25日披露的供应与产能承诺为3,900亿美元，云服务协议与尚未开始的数据中心租赁承诺合计1,020亿美元，担保最大总敞口1,180亿美元。上述项目是跨年度承诺/或有担保，并非当期有息债务，也不能简单相加为即时负债；但它们说明AI产业链的资本密集度、客户融资能力和合同兑现风险正在成为估值变量。应同时关注应收账款810亿美元、DSO 64天（前季60天）及存货397亿美元（前季316亿美元），但这些变化也受到产品放量和发货节奏影响，不能单独视为回款恶化。
-
-另一个需要严格区分的信号：S&P于11月25日将NVIDIA评级列入CreditWatch Negative，公开理由是管理层变动暴露的董事会监督与治理问题，不是已经证实的AI订单或现金流恶化。AI融资风险应另外观察CoreWeave等高杠杆AI云服务商的债券与CDS，而不能把治理评级观察直接当成行业违约信号。
+美国股市在感恩节缩短交易周最后一个交易日上涨，科技股超跌反弹是主要解释之一。路透报道纳指周五盘中上涨约1.5%、标普500上涨约1.1%；该报道为交易时段快照，不将其冒充最终收盘涨幅。市场仍在消化AI资本开支、未来盈利兑现、估值集中度和大型科技公司信用风险等问题。英伟达股价此前大幅波动，且其信用评级被置于观察名单，说明AI主题的股权风险正在向融资与信用定价扩散。
 
 观察重点不是“AI长期空间是否存在”，而是未来几个季度资本开支增速、客户回报率、现金流覆盖、债务融资和订单兑现之间是否匹配。
 
@@ -440,7 +433,7 @@ BIS在2025年12月的《Global FX markets: when hedging takes centre stage》中
 BIS还指出，2022—2024年较高的美元套保成本使部分机构降低了套保比例。日本寿险业的套保比例由约60%降至约40%，反映利差和套保成本本身会改变汇率风险敞口。
 
 来源：BIS Quarterly Review, 2025-12  
-https://www.bis.org/publications/global-fx-markets-when-hedging-takes-centre-stage
+https://www.bis.org/publications/qr-202512/global-fx-markets-when-hedging-takes-centre-stage
 
 这给交易者一个非常实用的警示：**美元上涨并不必然代表全球风险偏好下降；美元下跌也不必然代表市场风险偏好改善。** 必须同时观察美国利率、相对利差、海外投资者套保和跨币种资金流。
 
