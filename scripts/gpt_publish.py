@@ -1,4 +1,4 @@
-"""Publish three Markdown reports from the manual GPT inbox. Standard library only.
+"""Publish the three-report batch or a standalone China equity report from the GPT inbox.
 
 The same file is deployed to the report repository. No model, scheduler, data
 collector, or research-quality certification is involved.
@@ -21,10 +21,13 @@ import unicodedata
 REPOSITORY = 'farfromexact/Global-Cross-Asset-Radar'
 REMOTE = 'https://github.com/' + REPOSITORY + '.git'
 DOMAINS = ('global', 'commodities', 'free')
-EXAMPLE_BODIES = {'global': '全球报告全文', 'commodities': '商品报告全文', 'free': 'Free Report 全文'}
+EXAMPLE_BODIES = {'global': '全球报告全文', 'commodities': '商品报告全文', 'free': 'Free Report 全文',
+                  'china_equity': 'A 股报告全文'}
 FORMAT = 'radar_text_archive_v1'
+EQUITY_FORMAT = 'radar_china_equity_text_v1'
+FORMAT_DOMAINS = {FORMAT: DOMAINS, EQUITY_FORMAT: ('china_equity',)}
 BJT = timezone(timedelta(hours=8))
-MARKER = re.compile(r'^<!-- radar:(global|commodities|free) -->\r?\n', re.M)
+MARKER = re.compile(r'^<!-- radar:([a-z][a-z0-9_-]*) -->(?:\r?\n|\Z)', re.M)
 
 
 def require(ok, message):
@@ -55,8 +58,8 @@ def parse_submission(raw):
     text = raw.decode('utf-8-sig')
     require('\x00' not in text, 'NUL byte in report')
     markers = list(MARKER.finditer(text))
-    require([m.group(1) for m in markers] == list(DOMAINS),
-            'Expected exactly global, commodities, free report markers in that order')
+    require(tuple(m[1] for m in markers) in FORMAT_DOMAINS.values(),
+            'Expected one china_equity marker or the global, commodities, free markers in order')
     require(not text[:markers[0].start()].strip(), 'Unexpected content before first report')
     reports = {}
     for i, match in enumerate(markers):
@@ -239,8 +242,8 @@ def decision_issues(body):
 
 def check_submission(raw):
     reports = parse_submission(raw)
-    issues = [f'{domain}：{issue}' for domain in ('global', 'commodities')
-              for issue in decision_issues(reports[domain])]
+    issues = [f'{domain}：{issue}' for domain, body in reports.items() if domain in ('global', 'commodities')
+              for issue in decision_issues(body)]
     require(not issues, '请补正后重提。' + '。'.join(issues))
     return reports
 
@@ -359,8 +362,10 @@ def read_json(store, path, default=None):
 class RunIndex:
     """Index for a single checkout. Advance it only after the final commit succeeds."""
 
-    def __init__(self, store):
-        self.document = read_json(store, 'manifests/runs.json',
+    def __init__(self, store, archive_format=FORMAT):
+        self.root = 'china_equity/' if archive_format == EQUITY_FORMAT else ''
+        self.path = self.root + 'manifests/runs.json'
+        self.document = read_json(store, self.path,
                                   {'schema_version': 'radar_runs_v2', 'archive_mode': 'production', 'runs': []})
         require(isinstance(self.document, dict) and
                 self.document.get('schema_version') in ('radar_runs_v1', 'radar_runs_v2') and
@@ -392,13 +397,15 @@ def receipt_history(store, name):
     return current, archived
 
 
-def check_archived(store, manifest_ref):
+def check_archived(store, manifest_ref, archive_format):
     raw = store.read(manifest_ref['path'])
     require(raw is not None and digest(raw) == manifest_ref['sha256'], 'Archived manifest mismatch')
     manifest = json.loads(raw)
-    require(manifest['archive_format'] == FORMAT and manifest['archive_status'] == 'verified',
+    domains = FORMAT_DOMAINS[archive_format]
+    require(manifest['archive_format'] == archive_format and manifest['archive_status'] == 'verified'
+            and set(manifest['reports']) == set(domains),
             'Archive is not complete')
-    for domain in DOMAINS:
+    for domain in domains:
         for kind in ('markdown', 'json'):
             ref = manifest['reports'][domain][kind]
             data = store.read(ref['path'])
@@ -413,24 +420,37 @@ def order(record):
 
 
 def make_receipt(manifest, manifest_ref, source_hash):
-    return {'status': 'archived', 'archive_format': FORMAT, 'run_id': manifest['run_id'],
+    archive_format = manifest['archive_format']
+    return {'status': 'archived', 'archive_format': archive_format, 'run_id': manifest['run_id'],
             'submission_sha256': source_hash, 'manifest': manifest_ref,
-            'verification': 'six_report_files_read_back',
+            'verification': 'two_report_files_read_back' if archive_format == EQUITY_FORMAT else 'six_report_files_read_back',
             'research_quality': 'not_certified_by_archive_tool',
             'reports': {d: 'https://github.com/' + REPOSITORY + '/blob/main/' +
-                        manifest['reports'][d]['markdown']['path'] for d in DOMAINS}}
+                        manifest['reports'][d]['markdown']['path'] for d in FORMAT_DOMAINS[archive_format]}}
 
 
-def publish(store, path, *, index=None, source=None):
+def publish(store, path, *, indexes=None, source=None):
     receipt_name = receipt_path(path)
     raw = store.read(path)
     require(raw is not None, 'Submission not found')
     content_hash = digest(raw)
-    index = index if index is not None else RunIndex(store)
     current, archived = receipt_history(store, receipt_name)
     if archived is not None:
         require(archived['submission_sha256'] == content_hash, 'Published inbox file changed; use a new filename')
-        check_archived(store, archived['manifest'])
+        archive_format = archived['archive_format']
+    else:
+        require(len(raw) <= 4_000_000, 'Submission exceeds 4 MB')
+        # Route by the opening marker. Already archived aliases keep their original editorial acceptance.
+        equity = raw.decode('utf-8-sig').lstrip().startswith('<!-- radar:china_equity -->')
+        archive_format = EQUITY_FORMAT if equity else FORMAT
+    require(archive_format in FORMAT_DOMAINS, 'Unknown GPT archive format')
+    if indexes is None:
+        indexes = {}
+    if archive_format not in indexes:
+        indexes[archive_format] = RunIndex(store, archive_format)
+    index = indexes[archive_format]
+    if archived is not None:
+        check_archived(store, archived['manifest'], archive_format)
         row = index.by_id.get(archived['run_id'])
         require(row is not None and row['manifest'] == archived['manifest'],
                 'Published receipt missing from run index')
@@ -440,7 +460,7 @@ def publish(store, path, *, index=None, source=None):
 
     row = index.by_hash.get(content_hash)
     if row is not None:
-        manifest = check_archived(store, row['manifest'])
+        manifest = check_archived(store, row['manifest'], archive_format)
         receipt = make_receipt(manifest, row['manifest'], content_hash)
         store.commit({receipt_name: encode(receipt)}, 'Record identical GPT submission receipt')
         return receipt
@@ -451,8 +471,8 @@ def publish(store, path, *, index=None, source=None):
     submitted = utc(source['submitted_at_utc'])
     require(submitted <= datetime.now(timezone.utc) + timedelta(minutes=5), 'Submission timestamp is in the future')
     run_id = submitted.astimezone(BJT).strftime('%Y%m%dT%H%M%S+0800_') + content_hash[:32]
-    base = 'reports/' + submitted.astimezone(BJT).strftime('%Y/%m/%d/') + run_id
-    manifest = {'archive_format': FORMAT, 'run_id': run_id, 'archive_mode': 'production',
+    base = index.root + 'reports/' + submitted.astimezone(BJT).strftime('%Y/%m/%d/') + run_id
+    manifest = {'archive_format': archive_format, 'run_id': run_id, 'archive_mode': 'production',
                 'submitted_at_utc': source['submitted_at_utc'], 'source': source,
                 'submission_sha256': content_hash, 'archive_status': 'prepared',
                 'research_provenance': {'information_cutoff_utc': None, 'registry_commit': None,
@@ -478,11 +498,12 @@ def publish(store, path, *, index=None, source=None):
     manifest_raw = encode(manifest)
     manifest_ref = {'path': manifest_path, 'sha256': digest(manifest_raw)}
     entry = {key: manifest[key] for key in ('run_id', 'submitted_at_utc', 'archived_at_utc', 'submission_sha256')}
-    entry.update(manifest=manifest_ref, batch_status='complete', archive_format=FORMAT)
+    entry.update(manifest=manifest_ref, batch_status='complete', archive_format=archive_format)
     require(run_id not in index.by_id, 'Conflicting run_id')
     rows = index.document['runs']
     next_index = {**index.document, 'schema_version': 'radar_runs_v2', 'runs': [*rows, entry]}
-    latest = read_json(store, 'latest/run.json')
+    latest_dir = index.root + 'latest/'
+    latest = read_json(store, latest_dir + 'run.json')
     if latest:
         latest_row = index.by_id.get(latest['run_id'])
         require(latest_row is not None and latest_row['manifest'] == latest['manifest'],
@@ -492,15 +513,15 @@ def publish(store, path, *, index=None, source=None):
         promote = promote and order(entry) >= order(latest)
     receipt = make_receipt(manifest, manifest_ref, content_hash)
     receipt['latest_promoted'] = promote
-    changes = {manifest_path: manifest_raw, 'manifests/runs.json': encode(next_index), receipt_name: encode(receipt)}
+    changes = {manifest_path: manifest_raw, index.path: encode(next_index), receipt_name: encode(receipt)}
     if promote:
         pointer = {'schema_version': 'radar_latest_v2', 'archive_mode': 'production',
                    'run_id': run_id, 'submitted_at_utc': source['submitted_at_utc'], 'manifest': manifest_ref,
-                   'reports': {d: {kind: {**ref, 'path': 'latest/' + PurePosixPath(ref['path']).name}
+                   'reports': {d: {kind: {**ref, 'path': latest_dir + PurePosixPath(ref['path']).name}
                                   for kind, ref in refs.items()} for d, refs in manifest['reports'].items()}}
-        changes.update({'latest/' + name: data for name, data in files.items()})
-        changes['latest/run.json'] = encode(pointer)
-    store.commit(changes, 'Publish verified GPT batch and preserve archive history')
+        changes.update({latest_dir + name: data for name, data in files.items()})
+        changes[latest_dir + 'run.json'] = encode(pointer)
+    store.commit(changes, 'Publish verified GPT reports and preserve archive history')
     index.document = next_index
     index.remember(entry)
     return receipt
@@ -535,11 +556,11 @@ def process_inbox(store):
         except (ValueError, KeyError) as exc:
             errors.append(record_failure(store, path, exc))
     if sources:
-        index = RunIndex(store)
+        indexes = {}
         for source in sorted(sources, key=lambda s: (s['submitted_at_utc'], s['path'])):
             path = source['path']
             try:
-                receipts.append(publish(store, path, index=index, source=source))
+                receipts.append(publish(store, path, indexes=indexes, source=source))
             except GitError:
                 raise
             except (ValueError, KeyError) as exc:
@@ -567,22 +588,33 @@ def smoke_test():
             '离线样本。\n',
         )
         source.write_bytes(''.join(f'<!-- radar:{d} -->\n{body}' for d, body in zip(DOMAINS, examples)).encode())
-        git('-C', seed, 'add', '--', 'inbox/gpt/synthetic.md')
+        equity_source = source.with_name('china-equity-synthetic.md')
+        equity_body = '## 市场判断\n合成收盘观察。\n'
+        equity_source.write_bytes(('<!-- radar:china_equity -->\n' + equity_body).encode())
+        git('-C', seed, 'add', '--', 'inbox/gpt')
         git('-C', seed, 'commit', '-m', 'Synthetic inbox only')
         git('-C', seed, 'remote', 'add', 'origin', remote)
         git('-C', seed, 'push', 'origin', 'main')
         store = GitStore(root / 'publisher', str(remote))
         first = process_inbox(store)
-        require(not first['errors'], 'Synthetic publication failed')
+        require(not first['errors'] and len(first['receipts']) == 2, 'Synthetic publication failed')
         again = GitStore(root / 'retry', str(remote))
         second = process_inbox(again)
         require(first == second, 'Retry changed the receipt')
         require(len(read_json(again, 'manifests/runs.json')['runs']) == 1, 'Retry duplicated batch')
         pointer = read_json(again, 'latest/run.json')
         require(set(pointer['reports']) == set(DOMAINS), 'Missing latest report')
-        for refs in pointer['reports'].values():
-            for ref in refs.values():
-                require(digest(again.read(ref['path'])) == ref['sha256'], 'Latest readback mismatch')
+        require(len(read_json(again, 'china_equity/manifests/runs.json')['runs']) == 1, 'Incorrect equity index')
+        equity_pointer = read_json(again, 'china_equity/latest/run.json')
+        require(set(equity_pointer['reports']) == {'china_equity'}, 'Missing standalone report')
+        equity_receipt = read_json(again, receipt_path('inbox/gpt/' + equity_source.name))
+        equity_manifest = check_archived(again, equity_receipt['manifest'], EQUITY_FORMAT)
+        archived_path = equity_manifest['reports']['china_equity']['markdown']['path']
+        require(again.read(archived_path) == equity_body.encode(), 'Standalone Markdown changed')
+        for index_pointer in (pointer, equity_pointer):
+            for refs in index_pointer['reports'].values():
+                for ref in refs.values():
+                    require(digest(again.read(ref['path'])) == ref['sha256'], 'Latest readback mismatch')
     return {'test': 'passed', 'scope': 'disposable_local_git_remote', 'production_reports_written': False}
 
 

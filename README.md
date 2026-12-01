@@ -2,6 +2,8 @@
 
 全球跨资产高风险机会雷达的可审计报告归档仓库。
 
+GPT 的 A 股收盘 Radar 可从提示词仓单独启动。收件和回执分别保存在 `inbox/gpt/` 和 `receipts/gpt/`。首份单篇完成后，从 `china_equity/latest/run.json` 查看最新归档，从 `china_equity/manifests/runs.json` 查找历史正文与 JSON。[一句话启动语](https://github.com/farfromexact/AI-prompt-repository#gpt-a-股单篇启动语)
+
 本仓库与两个底层数据引擎分工如下：
 
 - **China-Options-Engine**：采集和计算中国股指期货/期权底层数据，包括 IH、IF、IC、IM 与 HO、IO、MO 的价格、成交、持仓、IV、偏度和 Gamma 等指标。
