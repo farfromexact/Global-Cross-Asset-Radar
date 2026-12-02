@@ -2,7 +2,9 @@
 
 全球跨资产高风险机会雷达的可审计报告归档仓库。
 
-GPT 的 A 股收盘 Radar 可从提示词仓单独启动。收件和回执分别保存在 `inbox/gpt/` 和 `receipts/gpt/`。首份单篇完成后，从 `china_equity/latest/run.json` 查看最新归档，从 `china_equity/manifests/runs.json` 查找历史正文与 JSON。[一句话启动语](https://github.com/farfromexact/AI-prompt-repository#gpt-a-股单篇启动语)
+最新四篇在同一个目录，每篇均有 Markdown 原文和配套 JSON。[最新报告目录](latest/) · [全球](latest/global.md) · [商品](latest/commodities.md) · [Free Report](latest/free.md) · [A 股](latest/china_equity.md)
+
+翻阅往期时，进入 `reports/YYYY/MM/DD/<批次>/` 即可阅读同一轮的各篇。A 股也可单独运行，最新各篇的来源记录在 `latest/run.json` 的 `report_runs`，可按 run_id 查询历史索引。[历史报告](reports/) · [历史索引](manifests/runs.json) · [启动语](https://github.com/farfromexact/AI-prompt-repository/blob/main/START_HERE.md)
 
 本仓库与两个底层数据引擎分工如下：
 
@@ -26,10 +28,13 @@ GPT 的 A 股收盘 Radar 可从提示词仓单独启动。收件和回执分别
 │   ├── run.json
 │   ├── global.{md,json}
 │   ├── commodities.{md,json}
-│   └── free.{md,json}
+│   ├── free.{md,json}
+│   └── china_equity.{md,json}
 ├── reports/
+│   ├── YYYY/MM/DD/<批次>/{global,commodities,free,china_equity}.{md,json}
 │   └── YYYY/MM/YYYY-MM-DD_{morning|evening|commodities_morning|commodities_evening}.{md|json}
 ├── manifests/
+│   ├── runs.json
 │   └── reports.json
 ├── status/
 │   ├── morning_latest.json
@@ -72,7 +77,7 @@ GPT 的 A 股收盘 Radar 可从提示词仓单独启动。收件和回执分别
 - 正式历史文件：`reports/YYYY/MM/YYYY-MM-DD_{edition}.*`；`edition` 必须在 `config/archive-policy.json` 中配置。
 - 同一日期、同一版本重复运行时更新同一路径，由 Git 历史保留版本差异，不生成无序副本。
 - 手工测试使用 `tests/YYYY-MM-DDTHH-MM-SS_{edition}.*`，其中 `edition` 必须在归档 policy 中配置；不得覆盖正式历史文件。
-- `latest/run.json` 指向最近一次完整归档的全球、商品和 Free Report 三份报告。旧晨晚报可按日期在 `reports/YYYY/MM/` 查阅。
+- `latest/run.json` 列出全球、商品、Free Report 和 A 股各自的最新文件及所属提交。完整四篇一次更新，单独补交时只更新对应报告。旧晨晚报可按日期在 `reports/YYYY/MM/` 查阅。
 
 ## 来源和引用
 
