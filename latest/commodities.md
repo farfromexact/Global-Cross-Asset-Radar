@@ -16,7 +16,8 @@
 | 覆盖项 | 结果 | 解释 |
 |---|---:|---|
 | 品种初筛 | 77 | 全表均纳入横截面 |
-| 合约目录 | 806 | 目录规模，不等于可交易完整度；合约元数据最后生成于2026-11-09 |
+| 期货EOD合约字段 | 806个合约中680个完整，84.4% | 这是Wind行情字段完整度，不等于合约交易参数完整度 |
+| 合约交易参数 | effective contract match 73.45%；乘数/最小变动/最小变动价值/保证金/涨跌停等有效覆盖约30.15%；夜盘和交割单位覆盖为0 | 合约元数据索引日期为2026-11-09，不能用于所有合约的交易就绪判断 |
 | 商品价格/OI | 77个品种横截面 | 不能由OI推断多空身份 |
 | 曲线/基差代理 | 77个品种有curve_basis摘要 | Wind ANAL_BASIS为proxy_basis，不是现货可执行基差 |
 | 仓库库存 | 76个品种有warehouse_inventory | 不能替代交易所仓单或全球库存全口径 |
@@ -42,6 +43,8 @@
 | LPG PG2701 | +0.65% | +8.13% | -9.54% | -6.61% | 不适用 | 反弹伴随仓位收缩 |
 | 碳酸锂LC2705 | -3.67% | +3.10% | -7.85% | +2.39% | -1.49 | 当日显著回撤且有换月标记 |
 | 苹果AP705 | -3.23% | -4.24% | -7.85% | +21.35% | 不适用 | 高增仓伴随下跌，曲线换月 |
+
+上一已完成夜盘为12月3日20:00至12月4日03:45（北京时间）。Wind 5分钟K线最后成交bar快照、相对前一交易日结算价的收益：SC2701 -1.99%、AG2702 +3.62%、AU2702 +2.51%、CU2701 +0.05%、SN2701 -0.74%、SA701 -0.79%、MA701 +0.71%、J2701 +2.08%、PG2701 +0.74%；AP705与LC2705未出现正成交量夜盘bar。夜盘OI字段缺失，且official_night_close_verified=false，因此这些是Wind最后bar快照，不是交易所官方夜盘结算价，也不能据此推断夜盘持仓变化。来源：[夜盘分片1（AG）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-001.json)、[分片2（AP）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-002.json)、[分片3（AU）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-003.json)、[分片6（CU）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-006.json)、[分片9（J）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-009.json)、[分片11（LC）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-011.json)、[分片12（MA）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-012.json)、[分片15（PG）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-015.json)、[分片20（SA/SC）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-020.json)、[分片22（SN）](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/night/part-022.json)。
 
 曲线Z-score只有在有效样本充足且未触发换月警告时才作辅助观察。AP705、MA701、PG2701等部分近远月配对样本只有1次观测或出现换月标记，不能用于推导稳定期限结构。各品种原始明细及质量警告见上列固定分片。
 
