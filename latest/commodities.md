@@ -9,9 +9,9 @@
 
 主导变量：美元和美国实际利率抬升对商品金融属性及需求预期的压制。辅助变量一：能源地缘供给风险；辅助变量二：中国工业需求与国内库存/期限结构。
 
-本批从中国商品引擎的可读筛选表检查 77 个品种，并读取期货、期限结构和部分衍生品摘要。该批数据标记 full_market_ready=false：合约元数据缺失，仓单/基差/会员排名仅部分覆盖，期权全市场执行面不完整。故可用于初筛和风险识别，不可把缺失模块当成零，也不可构造完整套利或期权组合。
+本批从中国商品引擎的可读筛选表检查 77 个品种，并下钻主要合约、期限结构、仓单和衍生品覆盖。该批数据标记 full_market_ready=false：仓单覆盖 76/77 品种，基差覆盖 76/77 品种、799/806 个合约，会员多空排名覆盖 44/77 品种；期权预期 466 个合约中 437 个双边、19 个单边、10 个当日无 tick。仍存在合约元数据缺口、代理基差、非社会库存口径、做市商 Gamma 方向未知等限制。数据可用于筛选和风险识别，不可将缺失模块当成零，也不可据此构造未经核验的套利组合。
 
-数据版本：[商品 Radar Manifest](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_manifest.json)、[商品 Radar Screen](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_screen.json)、[期货数据索引](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/index.json)。
+数据版本：[商品 Radar Manifest](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_manifest.json)、[商品 Radar Screen](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_screen.json)、[期货数据索引](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/index.json)。关键原始分片：[AU/AG 合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-001.json)、[CU 合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-002.json)、[SC 合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-005.json)、[LC 合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-011.json)、[期限结构分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-012.json)、[仓单分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-018.json)、[期权/基差分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-019.json)、[覆盖与限制](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-020.json)。
 
 ## 2. 宏观、美元与跨市场条件
 
@@ -27,12 +27,12 @@
 
 AP 截点前报道 Brent 90.60 美元/桶、WTI 82.31 美元/桶，分别下跌约 2.5% 和 2.4%；同一报道提及伊朗出口受到美国海上封锁影响：[AP 市场综述](https://apnews.com/article/stocks-markets-bitcoin-rates-oil-241e864d287230b0b68d809d508db46d)。
 
-国内 SC2701 读数：
-- 15:00 收盘价约 600.6 元/桶；
-- 结算价 606.0 元/桶，前结算 622.9 元/桶；
-- 结算收益率 -2.71%；
-- 持仓变化约 -1,917 手，约 -9.16%；
-- 主次月价差约 +1.52%（按引擎定义的主次月价差口径）。
+国内 SC2701 读数（Wind 原始合约分片）：
+- 15:00 收盘价 600.6 元/桶，结算价 606.0 元/桶，前结算 622.9 元/桶；
+- 结算收益率 -2.71%，收盘收益率 -3.58%；
+- 持仓 19,006 手，日变化 -1,917 手，约 -9.16%；
+- 引擎最近可交易月份价差指标约 +1.52%，仍偏向近月相对强势。
+来源：[SC2701 原始合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-005.json)、[期限结构](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-014.json)、[Wind 仓单快照](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-018.json)。
 
 **解释：** 价格下跌同时持仓下降，更符合多空双方减仓/风险释放，不足以确认新增空头主动建立。主次月结构仍体现近月相对偏强，供给端紧张预期没有被单日价格完全消除。海外油价下跌与国内 SC 的日盘结算时间不同，不能把两者拼成同一时点的价差交易。
 
@@ -53,7 +53,7 @@ AP 截点前报道 Brent 90.60 美元/桶、WTI 82.31 美元/桶，分别下跌�
 
 ## 5. 贵金属：不能把中国日盘结算误读为全球同步上涨
 
-SHFE 日盘数据中，AU 主力结算收益率约 +2.14%，AG 约 +1.90%；但两者 20 日结算收益率仍分别约 -8.86% 和 -13.90%。AG 20 日年化实现波动率约 55%，显著高于黄金。
+SHFE 日盘数据存在显著的收盘/结算分歧：AU2702 收盘 784.26、收盘收益率 -0.16%，但结算 802.34、结算收益率 +2.14%；AG2702 收盘 10,264、收盘收益率 -3.40%，但结算 10,827、结算收益率 +1.90%。两者 20 日结算收益率分别约 -8.86% 和 -13.90%，持仓分别减少约 4.47% 和 5.01%；AG 20 日年化实现波动率约 55.2%，显著高于黄金。最近可交易月份价差指标 AU 约 -0.06%、AG 约 -0.75%。来源：[AU/AG 原始合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-001.json)、[贵金属期限结构](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-017.json)。
 
 这里有两个重要限制：
 1. SHFE 数据截至 15:00 北京时间，之后海外交易时段继续运行；
@@ -63,7 +63,7 @@ SHFE 日盘数据中，AU 主力结算收益率约 +2.14%，AG 约 +1.90%；但�
 
 ## 6. 基本金属：铜的产业支撑与宏观压制并存
 
-SHFE CU 主力结算收益率约 +1.15%，20 日收益率约 +4.2%。这说明国内铜价中期表现相对强于部分商品，但并不意味着可直接做多。
+SHFE CU2701 收盘 91,540、收盘收益率 -2.73%；结算 93,110、前结算 94,110，结算收益率 -1.06%。20 日结算收益率约 -10.50%，持仓增加 6,738 手（+3.51%）；最近可交易月份价差指标约 +4.51%。Wind 报告仓单数量 2,020，较前一交易日不变（Wind 原生产品单位，不等同于社会库存）。价格下跌且持仓增加，但近月价差偏强，呈现宏观卖压与近月结构支撑并存。来源：[CU2701 原始合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-002.json)、[铜期限结构](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-012.json)、[仓单分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-018.json)。
 
 需要继续验证：
 - 国内社会库存和交易所库存；
@@ -76,15 +76,15 @@ SHFE CU 主力结算收益率约 +1.15%，20 日收益率约 +4.2%。这说明�
 
 ## 7. 黑色与建材：价格反弹不等于终端需求反转
 
-铁矿石主力日结算收益率约 +0.31%，持仓增加；但 20 日收益率仍偏弱。黑色品种需要结合钢厂利润、铁水产量、港口库存、焦煤焦炭库存和建材成交验证。
+铁矿石 I2705 日结算收益率约 +0.31%，20 日收益率约 -3.32%，持仓增加 28,486 手（+7.00%），成交量 Z-score 约 1.65。短线价格与持仓同升，但中期收益仍为负，尚不能确认终端需求反转。黑色品种需要结合钢厂利润、铁水产量、港口库存、焦煤焦炭库存和建材成交验证。
 
 若价格上涨伴随持仓增加，说明新仓参与度上升，但无法仅凭总持仓判断多空方向。没有产业数据确认时，不把单日增仓上涨解读为趋势反转。
 
 ## 8. 新能源材料与电池链
 
-碳酸锂主力结算收益率约 -3.67%，20 日收益率约 -9.31%，持仓变化约 +2.42%，20 日年化实现波动率约 37.3%。价格下跌同时持仓增加，比原油的“价跌仓减”更值得警惕，可能意味着新仓在下跌过程中进入；但总持仓仍然无法识别主动开仓方。
+碳酸锂 LC2705 收盘 83,640、收盘收益率 -4.65%；结算 84,500、前结算 87,720，结算收益率 -3.67%；20 日结算收益率约 -7.85%，持仓增加 6,085 手（+2.39%），20 日年化实现波动率约 37.3%。Wind 仓单快照从 6,981 增至 9,183，增加 2,202（Wind 原生产品单位，不作吨数换算）。该产品当前合约存在 roll flag，最近可交易月份为 LC2612/LC2701，不能把 LC2705 主力标签直接当成最优执行合约。价格下跌、持仓增加与仓单增加构成偏空证据，但合约换月和现货基差仍需核验。来源：[LC2705 原始合约](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-011.json)、[LC 期限结构](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-013.json)、[仓单分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/futures/part-018.json)。
 
-不建议在单日下跌后直接追空：需要检查仓单、现货报价、盐厂库存、下游材料厂采购、交割月结构和基差。该批仓单与基差覆盖并不完整，无法完成产业链空头验证。
+不建议在单日下跌后直接追空：还需要核对现货报价、盐厂库存、下游材料厂采购、交割月结构和基差。
 
 ## 9. 农产品及其他商品
 
@@ -99,14 +99,14 @@ SHFE CU 主力结算收益率约 +1.15%，20 日收益率约 +4.2%。这说明�
 | SC 原油 | 结算跌 2.71%，持仓约降 9.16%，主次月价差仍为正 | 不能确认新空头主导或供给已宽松 |
 | AU 黄金 | 日盘结算上涨，但 20 日仍跌约 8.86% | 不能据此确认趋势反转 |
 | AG 白银 | 日盘结算上涨，但 20 日仍跌约 13.90%，波动率高 | 不能把高波动等同于买入赔率 |
-| CU 铜 | 日结算上涨约 1.15%，20 日约 +4.2% | 不能在缺库存/基差时确认现货短缺 |
+| CU 铜 | 结算跌 1.06%、收盘跌 2.73%，20 日跌约 10.50%，持仓增加 3.51%，近月价差指标 +4.51% | 宏观卖压与近月结构支撑并存，不能直接做空或做多 |
 | LC 碳酸锂 | 日结算约 -3.67%，持仓增加约 2.42% | 不能仅凭持仓判断空头方向 |
 
 数据质量边界：
 - 商品总筛选数 77；
 - full_market_ready=false；
-- 合约元数据、仓单、基差、会员排名存在缺失或覆盖不完整；
-- 期权表只支持有限样本观察，不能替代完整期权链、成交可得性和保证金核算；
+- 仓单 76/77、基差 76/77、基差合约 799/806、会员多空排名 44/77；
+- 期权 466 个预期合约中 437 个双边、19 个单边、10 个无当日 tick；仍需检查具体品种的可成交性、保证金与完整 Greeks；
 - 商品主次月价差必须按引擎字段定义解释，不能混用不同合约月份的价格；
 - 结算收益率和收盘收益率不等价。
 

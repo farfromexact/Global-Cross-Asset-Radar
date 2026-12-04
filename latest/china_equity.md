@@ -15,6 +15,8 @@
 
 Wind 批次可读屏幕数据（2026-12-04）：
 
+原始数据链：[A 股 Radar Screen](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/chat/radar_screen.json)、[A 股 Radar Manifest](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/chat/radar_manifest.json)、[指数日线分片](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/index_daily/trade_date=2026-12-04/part-a6c63cf6f8fa52ce41fd.parquet)、[市场广度分片](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/market_breadth/trade_date=2026-12-04/part-d4ed809da4d70bbbe795.parquet)、[风格分片](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/analysis/style_relative_performance/trade_date=2026-12-04/part-210419f5b8e0f83f0897.parquet)。行业轮动分片 [sector_rotation](https://github.com/farfromexact/China-Equity-Engine/blob/0c1cb53f5dcafa5585d0a08cafa77f247b87c5a9/data/sector_rotation/trade_date=2026-12-04/part-941c4dc1ba22fc75c5b0.parquet) 为 Parquet 二进制，本轮未在当前读取环境解码；行业涨跌引用下方公开收盘原件，不把未读分片当作已核验数据。
+
 | 指数 | 收盘 | 涨跌 |
 |---|---:|---:|
 | 上证综指 | 3,618.69 | -1.24% |
@@ -34,7 +36,7 @@ Wind 批次可读屏幕数据（2026-12-04）：
 
 上证综指开盘约 3,685.62 点，随后走低，收于 3,618.69 点；市场报道指出上证开盘即接近全天高位，深证成指和创业板指收盘接近日内低位。高开低走、放量下跌说明盘中风险偏好持续恶化，而非仅仅开盘一次性冲击。
 
-风格数据需要谨慎解释：当日小盘相对大盘显著走弱，但过去 5 日小盘风格仍有相对表现，过去 20 日小盘相对表现偏弱。因此，一日风格冲击尚不能独立证明中期风格趋势已经反转。
+风格数据需要谨慎解释：小盘减大盘相对收益当日为 -2.56 个百分点，过去 5 日为 +2.87 个百分点，过去 20 日为 -5.50 个百分点。当日小盘相对大盘显著走弱，但过去 5 日小盘风格仍有相对表现，过去 20 日小盘相对表现偏弱。因此，一日风格冲击尚不能独立证明中期风格趋势已经反转。
 
 ## 三、股指期货：跌价增仓，但不能把总持仓等同于净空头
 
@@ -81,7 +83,7 @@ Wind/衍生品批次中的 2612 主力合约：
 
 这说明央行在年末和跨季流动性管理上提供支持，但不能推出权益市场必须上涨。流动性支持与风险偏好是两条不同链条：资金价格稳定可以缓冲系统性压力，却不能自动修复科技成长股的盈利预期、估值和拥挤交易。
 
-两融余额的最新可用披露为 12 月 3 日，约 2.238 万亿元；12 月 4 日当天两融余额未完成同日核验。本批 ETF 资金流数据也未达到同日、单位与方向均可核验的状态。因此不宣称“国家队净买入/机构净流出”已由本批数据证实。
+12 月 4 日当天两融余额未完成同日核验，ETF 资金流的份额/净值确认也未完成，因此不使用未核验的前一日两融数或 ETF 成交额推断资金净流向，更不宣称“国家队净买入/机构净流出”已由本批数据证实。
 
 ## 六、主导叙事与反方挑战
 
