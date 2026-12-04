@@ -11,16 +11,17 @@
 
 ## 2. 数据质量与覆盖数表
 
-商品屏幕覆盖77个品种；合约目录806个，其中680个完整，覆盖率约84.4%。商品数据源为Wind，交易日2026-12-04。商品主屏为[固定提交的radar_screen.json](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_screen.json)；核心品种明细见[报告分片16](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-016.json)、[17](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-017.json)、[18](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-018.json)、[19](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-019.json)。
+商品屏幕覆盖77个品种；合约目录806个，其中680个完整，覆盖率约84.4%。商品数据源为Wind，交易日2026-12-04。商品主屏为[固定提交的radar_screen.json](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar_screen.json)，全品种指标见[radar分片索引](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/radar/index.json)，合约元数据覆盖见[contract_meta索引](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/contract_meta/index.json)和[覆盖质量分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/contract_meta/part-014.json)，期权质量见[options_quality](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/options_quality/part-001.json)。核心品种明细见[报告分片16](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-016.json)、[17](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-017.json)、[18](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-018.json)、[19](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/report/part-019.json)。
 
 | 覆盖项 | 结果 | 解释 |
 |---|---:|---|
 | 品种初筛 | 77 | 全表均纳入横截面 |
-| 合约目录 | 806 | 完整680，约84.4% |
-| 商品价格/OI | 有可用摘要 | 不能由OI推断多空身份 |
-| 曲线/基差代理 | 部分可用 | Wind ANAL_BASIS为proxy_basis，不是现货可执行基差 |
-| 现货/库存/仓单 | 外部检索有局部资料 | 不等于全部品种、全地区或同一时点 |
-| 商品期权 | 样本覆盖不完整 | 不把抽样IV或Gamma解释为全市场 |
+| 合约目录 | 806 | 目录规模，不等于可交易完整度；合约元数据最后生成于2026-11-09 |
+| 商品价格/OI | 77个品种横截面 | 不能由OI推断多空身份 |
+| 曲线/基差代理 | 77个品种有curve_basis摘要 | Wind ANAL_BASIS为proxy_basis，不是现货可执行基差 |
+| 仓库库存 | 76个品种有warehouse_inventory | 不能替代交易所仓单或全球库存全口径 |
+| 合约元数据 | 806个合约目录项；effective contract match 73.45% | multiplier/tick/price-limit/margin等字段覆盖约30.15%；夜盘和交割单位覆盖为0；不可称交易就绪 |
+| 商品期权 | 64个抽样系列、466张合约 | 源日期匹配100%；IV覆盖81.55%、Vendor Greeks 97.85%、Bid/Ask 93.78%、OI 100%；full-chain/model-Greeks/positioning/execution均未就绪 |
 
 屏幕字段full_market_ready在顶层与嵌套层存在冲突，故不据此宣称全市场完整。当前能支持的是全品种横截面初筛与部分合约明细，而非806个合约全部达到交易就绪。
 
@@ -78,7 +79,19 @@
 
 ## 8. 商品期权专项
 
-本次商品仓的品种期权覆盖并非完整曲面，缺少跨品种统一的有效ATM、25Δ两翼、成交持仓覆盖和可执行报价。不能用期货20日历史波动率替代期权IV，也不能从单个行权价样本推断全市场偏斜或做市商净Gamma。对SC、AG、CU、SN及其他候选，本批只保留期权数据质量限制，不给虚构期权策略。若后续提供同一到期、足够Delta容差的完整链，才比较跨式、价差及期货替代的成本与尾部损失。
+商品期权模块覆盖64个品种系列、466张合约，全部源日期匹配；IV覆盖81.55%、Vendor Greeks 97.85%、Bid/Ask 93.78%、OI 100%。但分析范围明确为sampled_strikes：full_chain_verified=false、model_greeks_coverage=0、surface_ready=false、positioning_ready=false、execution_ready=false，dealer Gamma方向未知。即有抽样ATM与部分25Δ指标可供研究，不能推断全链、Dealer GEX或可执行交易。
+
+| 合约 | ATM IV | 25Δ RR（Call-Put） | 25Δ BF | IV覆盖 | Bid/Ask覆盖 | 状态 |
+|---|---:|---:|---:|---:|---:|---|
+| SC2701 | 47.985% | +2.13点 | 4.49点 | 83.3% | 91.7% | core/skew ready，非执行就绪 |
+| AG2702 | 52.960% | 未就绪 | 未就绪 | 93.3% | 96.7% | 仅core ready |
+| AU2702 | 27.555% | 未就绪 | 未就绪 | 87.5% | 93.8% | 仅core ready |
+| CU2701 | 25.245% | 未就绪 | 未就绪 | 100% | 100% | 仅core ready |
+| SN2701 | 42.740% | 未就绪 | 未就绪 | 90.0% | 100% | 仅core ready |
+| AP705 | 27.470% | +1.08点 | 1.09点 | 75.0% | 75.0% | 核心IV有缺口，不执行 |
+| MA701 / SA701 | 38.470% / 23.065% | 未就绪 | 未就绪 | 100% / 100% | 100% / 100% | 仅core ready |
+
+SC2701到期日2026-12-15；其25Δ指标来自抽样行权价，不能替代完整偏斜曲面。AG2702和AU2702虽有较高IV覆盖，但RR/BF字段为空，不作补算。来源：[期权曲面分片5](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/options_surface/part-005.json)、[分片6](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/options_surface/part-006.json)、[质量评估](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/options_quality/part-001.json)。不能用期货20日历史波动率替代期权IV，也不能从抽样行权价推断全市场Dealer GEX。
 
 ## 9. 下一合法交易窗口风险地图
 

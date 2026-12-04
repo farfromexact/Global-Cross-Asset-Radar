@@ -35,7 +35,7 @@
 
 **解释B：风格与行业冲击叠加。**小盘/成长的单日相对收益明显转弱，但5日small-minus-large仍+2.87个百分点；市场可能是在此前小盘相对强势后进行获利了结，且部分行业冲击集中于高Beta板块。当前板块轮动分区有155/156个涨跌幅观测，但本次可读摘要未提供逐板块具体行值，因此不对行业领跌排序。
 
-股指期货为风险偏弱提供交叉验证，但不能确认资金身份。主力合约结算价相对前结算：IH2612 -0.30%，IF2612 -1.62%，IC2612 -3.01%，IM2612 -4.12%；主力OI分别增加4,895、12,343、11,936、23,539手。主力加次月OI分别增加10,004、23,487、27,382、60,986手。每张期货合约均有多空双方，OI增加只说明未平仓合约规模扩大，不能解释为机构净空头或国家队卖出。期货收盘减现货指数的原始价差为负，但未作股息和融资成本调整，不是可执行套利基差。数据见[股指期货/期权分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/index_derivatives/part-001.json)。
+股指期货为风险偏弱提供交叉验证，但不能确认资金身份。主力合约收盘价相对前结算：IH2612 -0.30%，IF2612 -1.62%，IC2612 -3.01%，IM2612 -4.12%；主力OI分别增加4,895、12,343、11,936、23,539手。主力加次月OI分别增加6,182、15,879、14,912、31,384手。每张期货合约均有多空双方，OI增加只说明未平仓合约规模扩大，不能解释为机构净空头或国家队卖出。期货收盘减现货指数的原始价差为负，但未作股息和融资成本调整，不是可执行套利基差。数据见[股指期货/期权分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/index_derivatives/part-001.json)。
 
 期权风险定价显示小盘保护昂贵：HO2612 ATM IV 13.30%，IO2612 18.57%，MO2612 35.98%；MO 25Δ Put IV 38.48%、Call IV 34.61%，RR（Call-Put）-3.87个百分点。HO RR -1.06个百分点。IO 25Δ Put观测Delta偏离目标超过容差，因此不报告可靠RR。该样本不是完整全市场期权链，Gamma峰值也不是Dealer GEX。[期权分析分片](https://github.com/farfromexact/China-Commodities-Engine/blob/dbc4f57cf5a15c19c4b413711d94963c92ea0dfa/data/chat/index_derivatives/part-004.json)。
 
