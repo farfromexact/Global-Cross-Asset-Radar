@@ -1,109 +1,71 @@
 # Global Cross-Asset Radar
 
-全球跨资产高风险机会雷达的可审计报告归档仓库。
+全球跨资产、商品、开放选题与 A 股收盘研究报告的可审计归档仓库。
 
-最新四篇在同一个目录，每篇均有 Markdown 原文和配套 JSON。[最新报告目录](latest/) · [全球](latest/global.md) · [商品](latest/commodities.md) · [Free Report](latest/free.md) · [A 股](latest/china_equity.md)
+最新四篇位于 [`latest/`](latest/) 目录，每篇均保存原始 Markdown 正文与配套 JSON：
+[全球](latest/global.md) · [商品](latest/commodities.md) · [Free Report](latest/free.md) · [A 股](latest/china_equity.md) · [最新指针 `latest/run.json`](latest/run.json)
 
-翻阅往期时，进入 `reports/YYYY/MM/DD/<批次>/` 即可阅读同一轮的各篇。A 股也可单独运行，最新各篇的来源记录在 `latest/run.json` 的 `report_runs`，可按 run_id 查询历史索引。[历史报告](reports/) · [历史索引](manifests/runs.json) · [启动语](https://github.com/farfromexact/AI-prompt-repository/blob/main/START_HERE.md)
+翻阅往期时，进入 [`reports/YYYY/MM/DD/<run_id>/`](reports/) 即可阅读同一批次归档的各篇报告；各领域最新文件所属的 `run_id` 记录在 `latest/run.json` 的 `report_runs` 字段中，可按 `run_id` 在 [`manifests/runs.json`](manifests/runs.json) 定位历史清单与校验哈希。[日常启动语](https://github.com/farfromexact/AI-prompt-repository/blob/main/START_HERE.md)
 
-本仓库与两个底层数据引擎分工如下：
+## 当前仓库与数据引擎分工
 
-- **China-Options-Engine**：采集和计算中国股指期货/期权底层数据，包括 IH、IF、IC、IM 与 HO、IO、MO 的价格、成交、持仓、IV、偏度和 Gamma 等指标。
-- **Global-Cross-Asset-Radar**：保存全球晨报/晚报以及中国商品晨报/晚报的完整中文研究报告、结构化 JSON、最新版本、状态和历史清单。
-- **China-Commodities-Engine**：采集中国五所商品期货 EOD、Physical、海外日频序列和商品期权曲面；晨报优先读取其 `data/report_input_latest.json`，而不是自行拼接模块文件。仓单、基差、会员排名和商品期权曲面是否可用必须以当次状态为准。
+- **[AI-prompt-repository](https://github.com/farfromexact/AI-prompt-repository)**：维护 GPT 研究入口、各领域章节规则、v17 共用研究质量门禁（`Radar Research Quality Gate`）与收件归档协议。研究由人工从 `START_HERE.md` 启动，不启用定时自动生成。
+- **[China-Commodities-Engine](https://github.com/farfromexact/China-Commodities-Engine)**：提供中国五所商品期货日盘、夜盘、市场状态、仓单/代理基差、商品期权样本，以及中金所股指期货/期权、国债期货和银行间回购数据。研究锁定截点前提交，读取 `data/chat/radar_manifest.json` 与 `data/chat/radar_screen.json` 并按需下钻具体分片。`Physical / External` 层已退役，现货、供需及海外背景由研究过程独立检索一手公开来源。
+- **[China-Equity-Engine](https://github.com/farfromexact/China-Equity-Engine)**：提供 A 股指数、全市场广度、大小盘风格、板块及资金模块摘要与原始分区，同样通过固定提交下的 `data/chat/radar_manifest.json` 与 `data/chat/radar_screen.json` 读取。当前流程不访问已停用的 `China-Options-Engine` 或 `China-Stock-Engine`。
+- **Global-Cross-Asset-Radar（本仓库）**：负责归档校验、JSON 封装、字节回读与历史索引，不执行行情采集、模型推理或自动下单。
 
-## 当前部署状态
-
-- 仓库写权限、目录、schema、模板、latest占位文件、状态文件、Manifest和Markdown/JSON配对测试已经完成。
-- GitHub Actions校验工作流已经创建；运行结果以Actions页面为准。
-- Prompt 源文件保存在 `prompts/`；实际 ChatGPT Scheduled Task 应读取或追加对应 prompt 和 `docs/SCHEDULE_ARCHIVE_INSTRUCTIONS.md`。仓库本身是归档与校验层，不替代任务平台的研究/联网能力。
-
-## 目录
+## 目录结构
 
 ```text
 .
-├── config/
-│   └── archive-policy.json
+├── inbox/gpt/                      # 人工研究提交的单文件收件目录（radar-<id>.md 或 china-equity-<id>.md）
+├── receipts/gpt/                   # 对应收件的归档回执（archived / failed 状态与全文链接）
 ├── latest/
-│   ├── run.json
+│   ├── run.json                    # 各领域最新报告指针与所属 run_id
 │   ├── global.{md,json}
 │   ├── commodities.{md,json}
 │   ├── free.{md,json}
 │   └── china_equity.{md,json}
 ├── reports/
-│   ├── YYYY/MM/DD/<批次>/{global,commodities,free,china_equity}.{md,json}
-│   └── YYYY/MM/YYYY-MM-DD_{morning|evening|commodities_morning|commodities_evening}.{md|json}
+│   ├── YYYY/MM/DD/<run_id>/{global,commodities,free,china_equity}.{md,json}
+│   └── YYYY/MM/YYYY-MM-DD_{morning|evening|commodities_morning|commodities_evening}.{md,json}  # 冻结历史晨晚报
 ├── manifests/
-│   ├── runs.json
-│   └── reports.json
-├── status/
-│   ├── morning_latest.json
-│   ├── evening_latest.json
-│   ├── commodities_morning_latest.json
-│   ├── commodities_evening_latest.json
-│   └── setup.json
-├── schemas/
-│   ├── report.schema.json
-│   └── manifest.schema.json
-├── templates/
-│   ├── report.md
-│   └── report.json
-│   ├── commodities_report.md
-│   └── commodities_report.json
-├── prompts/
-│   ├── radar_morning.md
-│   ├── radar_evening.md
-│   ├── commodities_morning.md
-│   └── commodities_evening.md
+│   ├── runs.json                   # 手动收件批次索引（radar_runs_v2，兼容保留历史 v1 条目）
+│   └── reports.json                # 历史晨晚报结构化索引（冻结兼容）
 ├── scripts/
-│   ├── check_report_health.py
-│   ├── validate_reports.py
+│   ├── gpt_publish.py              # GPT 收件解析、版式校验、Git 回读与归档发布器（与提示词仓同名脚本同字节）
+│   ├── check_report_health.py      # 存量可读性与归档健康检查
+│   ├── validate_reports.py         # 历史结构化报告校验器
 │   └── validate_markdown_reports.py
 └── .github/workflows/
-    └── validate-reports.yml
+    ├── archive-gpt-inbox.yml       # 监听 inbox/gpt/*.md 执行收件归档，或手动运行 self-test
+    └── validate-reports.yml        # 校验代码回归测试与存量报告可读性检查
 ```
 
-## 每日归档流程
+## GPT 四篇合跑与单篇归档协议
 
-1. 全球版读取 `China-Options-Engine/data/radar_latest.json`；商品版先读取 `China-Commodities-Engine/data/report_input_latest.json`，需要逐执行价或逐合约细节时再读取对应仓库的原始 `data/latest.json`，历史比较时读取对应的 `radar_history.json` 或 snapshots。
-2. 联网完成研究，并在 ChatGPT 对话中发布报告。
-3. 将完整报告写入当日历史 Markdown 和 JSON。
-4. 覆盖相应 edition 的 `latest/*` 文件。
-5. 更新对应状态文件和 `manifests/reports.json`。
-6. GitHub 归档失败不得阻止对话中的报告发布；失败原因应写入报告和状态文件。
+1. **写入范围**：完整四篇按顺序以 `<!-- radar:global -->`、`<!-- radar:commodities -->`、`<!-- radar:free -->`、`<!-- radar:china_equity -->` 分隔，一次写入 `inbox/gpt/radar-<唯一标识>.md`；单篇 A 股写入 `inbox/gpt/china-equity-<唯一标识>.md`。人工启动只向 `inbox/gpt/` 写入收件文件，不在仓内另建 `qa/` 目录。
+2. **独立成篇与结构校验**：`scripts/gpt_publish.py` 将收件拆分为独立报告文件，核验单篇独立标题与北京时间信息截点、全球 1—10 章与商品 1—11 章顺序、正文就近内联来源链接，以及统一机会榜（单表无重复、五项分值上限与总和、未评分原因）与最终行动的对应关系，拦截合稿序号与外泄的内部工作流标题。
+3. **两阶段回读与回执**：发布器先写入 `reports/YYYY/MM/DD/<run_id>/` 并从 Git 对象库逐文件核对字节与 SHA-256，验证无误后再更新 `manifests/runs.json`、`latest/` 与 `receipts/gpt/<同名>.json`。已归档收件如需改稿须使用新文件名。
+4. **质量认证边界**：归档回执与 JSON 中的 `research_quality: not_certified_by_archive_tool` 表明后台工具仅证明存档字节完整；v17 研究质量评分与反方审查在研究工作区独立完成，不与文件校验混淆。
 
-## 命名和覆盖规则
+## 数据与引用纪律
 
-- 正式历史文件：`reports/YYYY/MM/YYYY-MM-DD_{edition}.*`；`edition` 必须在 `config/archive-policy.json` 中配置。
-- 同一日期、同一版本重复运行时更新同一路径，由 Git 历史保留版本差异，不生成无序副本。
-- 手工测试使用 `tests/YYYY-MM-DDTHH-MM-SS_{edition}.*`，其中 `edition` 必须在归档 policy 中配置；不得覆盖正式历史文件。
-- `latest/run.json` 列出全球、商品、Free Report 和 A 股各自的最新文件及所属提交。完整四篇一次更新，单独补交时只更新对应报告。旧晨晚报可按日期在 `reports/YYYY/MM/` 查阅。
+- 核心事实与数字在正文首次出现处直接附可点击 Markdown 链接；仓库行情链接到固定提交下的具体文件或分片，公开资料链接到央行、统计机构、交易所、公司公告或可靠报道原件。
+- 交易所价格、成交和持仓总量属于观测事实；期货总持仓（OI）不直接解释为单边多空或机构净方向。
+- 期权 IV、RR25、Greeks、PCR 和样本 Gamma 均受采样范围与模型假设约束，不外推为全市场或做市商净头寸；IC 无直接对应的中金所中证500期权，使用代理工具须注明跟踪误差。
+- 商品近远月价差不等于现货基差；Wind 代理基差、延迟披露模块（如未核实单位的 ETF 份额或未就绪两融数据）按实际边界说明，不补猜数值。
 
-## 来源和引用
+## 校验与日常维护
 
-GitHub Markdown 不保留 ChatGPT 专用的引用标记。归档报告应把关键来源转换为普通 Markdown 链接或脚注；JSON 中应保存结构化 `sources` 数组。任何无法确认的报价、时点或来源必须明确标记，不得补猜。
+收件发布器自检与本地检查：
 
-## 数据边界
+```sh
+python scripts/gpt_publish.py --self-test
+python scripts/gpt_publish.py --check path/to/submission.md
+```
 
-- 交易所价格、成交和持仓属于事实数据。
-- IV、RR25、BF25、Greeks、Gamma 和 dealer-GEX 类指标属于模型推导或代理指标，必须显式区分。
-- IC 当前没有直接对应的 CFFEX 中证500指数期权；使用 MO、IO 或相关 ETF 期权时只能标记为代理，不得写成一一对应套保。
-- 商品近月—次近月期货曲线不等于现货基差；仓单、基差、会员排名及商品期权曲面未就绪时必须明确标注，不能推导或补猜。
-- 本仓库仅提供研究和交易决策支持，不执行自动下单。
-
-## 校验
-
-正式报告的前五个路径先完成写入，最后一次 Manifest 更新才触发 GitHub Actions；不要为了确认成功再写一次 Manifest。代码和测试变更也会触发检查。
-
-日常 CI 采用实用的可读性门槛，不把报告版式当成发布故障：
-
-- **阻断**：当前报告 JSON 缺失、损坏、为空或不是对象；当前 Markdown 缺失或为空；Manifest 无法读取/没有可用条目；当前历史文件日期、edition 或 Manifest 路径明确指错；校验代码及其回归测试出错。
-- **提醒**：缺少 revision/schema 字段、字段别名、标题和字数差异、引用格式、状态元数据、latest 内容同步差异，以及旧归档问题。摘要与 JSON artifact 保留具体问题，不再让同一个历史问题每天阻断新报告。
-- 每次检查四个晨晚报版本各自最新的 Manifest 记录和历史原件。已成对清理的日期记在 `retired_latest_date` 中，后续新一期仍校验两个 latest 副本。历史修订沿用现行 latest，缺少 base ref 时仍检查全部当前报告。
-
-默认两个 job：`Current report readability` 检查当前可读性；`Archive advice and validator tests` 输出完整历史建议并运行回归测试。绿色只代表归档可读及校验代码通过，**不代表数据新鲜、研究结论正确或交易可执行**。
-
-日常验收：
+历史晨晚报与仓库校验回归测试（`validate-reports.yml` 默认运行可读性检查与校验器单元测试，绿色仅代表归档可读及测试通过）：
 
 ```sh
 python scripts/check_report_health.py --output-json current-health.json
@@ -111,9 +73,4 @@ python scripts/check_report_health.py --scope audit --output-json archive-advice
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-原严格规则没有删除。需要专项治理时，在 Actions 手动运行勾选 `strict_audit`，或执行下列命令；历史存量问题可能使其失败，这是严格审计结果，不是默认日常门槛：
-
-```sh
-python scripts/validate_reports.py --scope full
-python scripts/validate_markdown_reports.py
-```
+如需对早期历史结构化晨晚报执行原严格审计，可在 Actions 手动触发 `Validate Radar Reports` 并勾选 `strict_audit`，或本地运行 `python scripts/validate_reports.py --scope full` 与 `python scripts/validate_markdown_reports.py`。

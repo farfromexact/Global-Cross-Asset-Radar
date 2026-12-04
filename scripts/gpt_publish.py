@@ -84,6 +84,25 @@ RANK_REF = re.compile(r'榜\s*(?:第|#)?\s*([0-9]+|[一二三四五六七八九�
 WAIT = re.compile(r'^(?:本期|当前|今日|本轮|暂时|暂|继续|保持|维持|先)*'
                   r'(?:无(?!条件)|没有|空仓|观望|等|待|不(?:开仓|新增|新开|交易|建仓|加仓|动)|no[ -]trade)', re.I)
 FENCED_OR_COMMENT = re.compile(r'^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(?:^ {0,3}\1[ \t]*$|\Z)|<!--.*?(?:-->|\Z)', re.M | re.S)
+EXPECTED_CHAPTERS = {'global': 10, 'commodities': 11}
+FULL_PROSE_THRESHOLD = 1500
+COMBINED_H1 = re.compile(r'(?m)^ {0,3}# [1-4](?:\.(?!\d)|[、)\s])')
+BATCH_TAIL = re.compile(r'(?m)^ {0,3}#{1,3}[ \t]+本批次')
+WORKFLOW_HEADING = re.compile(
+    r'(?mi)^ {0,3}#{1,6}[ \t]+(?:[\d.、)\s]+|[一二三四五六七八九十]+[、.\s]+)?'
+    r'(?:Research Director|Research Plan|独立研究计划|研究计划(?:\s*[与和｜|:：]|$)|'
+    r'Evidence Ledger|证据账本|Quantitative Audit(?:or)?|独立数值审计|数值审计|'
+    r'Adversarial Review(?:er)?|反方审查|反方审稿|反方挑战)(?:\s|$|[｜|:：（(])'
+)
+NON_INSTRUMENT_CANDIDATE = re.compile(r'(?:不是|非)可执行标的|无单一(?:证券|可交易)?标的')
+INLINE_SOURCE_LINK = re.compile(r'\[[^\]\n]+\]\(https?://[^\s)]+\)')
+CUTOFF_DECLARATION = re.compile(r'截点|截止时间|information cutoff', re.I)
+UNTRACKED_QA_PATH = re.compile(r'(?<![A-Za-z0-9_])qa/gpt/')
+
+
+def visible_markdown(body):
+    text = FENCED_OR_COMMENT.sub('', body.replace('\r\n', '\n'))
+    return unicodedata.normalize('NFKC', text).replace('**', '').replace('`', '')
 
 
 def report_section(text, title, *, include_title=False):
@@ -98,22 +117,37 @@ def report_section(text, title, *, include_title=False):
     return text[start:].strip() if start is not None else ''
 
 
-def ranking_table(section):
+def ranking_tables(section):
     def cells(line):
         return [cell.strip() for cell in re.split(r'(?<!\\)\|', line.strip().strip('|'))]
 
+    def is_separator(line):
+        return '|' in line and all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells(line))
+
+    tables = []
     lines = section.splitlines()
-    for i in range(1, len(lines)):
-        if '|' in lines[i - 1] and all(re.fullmatch(r':?-{3,}:?', cell) for cell in cells(lines[i])):
+    i = 1
+    while i < len(lines):
+        if '|' in lines[i - 1] and is_separator(lines[i]):
+            headers = cells(lines[i - 1])
             rows = []
-            for line in lines[i + 1:]:
-                if '|' not in line:
+            j = i + 1
+            while j < len(lines) and '|' in lines[j]:
+                if j + 1 < len(lines) and is_separator(lines[j + 1]):
                     break
-                rows.append(cells(line))
-                if len(rows) > 5:
-                    break
-            return cells(lines[i - 1]), rows
-    return [], []
+                if len(rows) <= 5:
+                    rows.append(cells(lines[j]))
+                j += 1
+            tables.append((headers, rows))
+            i = j + 1
+        else:
+            i += 1
+    return tables
+
+
+def ranking_table(section):
+    tables = ranking_tables(section)
+    return tables[0] if tables else ([], [])
 
 
 def score_issue(headers, row):
@@ -181,16 +215,46 @@ def justified_empty_rank(section):
     return bool(re.search(r'[A-Za-z\u4e00-\u9fff]', reason))
 
 
+def structure_issues(domain, body):
+    text = visible_markdown(body)
+    issues = []
+    if COMBINED_H1.search(text):
+        issues.append('单篇标题勿带 # 1/# 2 等合稿序号，请各自独立成篇')
+    if BATCH_TAIL.search(text):
+        issues.append('删除跨篇共用的“本批次…”章节，各篇边界写在本篇内')
+    if WORKFLOW_HEADING.search(text):
+        issues.append('研究计划、证据账本、数值审计与反方审查属内部工序，勿作为正文标题输出')
+    if UNTRACKED_QA_PATH.search(text):
+        issues.append('勿在正文引用未纳管的 qa/gpt/ 路径，质量审查记录仅保留在工作区')
+    if not re.search(r'(?m)^ {0,3}## 1(?:\.(?!\d)|[、)\s])', text) and re.search(r'(?m)^ {0,3}## [1-4]\.1\b', text):
+        issues.append('勿使用 ## 1.1 / ## 2.1 等合稿分节号，请按单篇章节独立编号')
+    if domain in EXPECTED_CHAPTERS:
+        expected = EXPECTED_CHAPTERS[domain]
+        chapters = [int(n) for n in re.findall(r'(?m)^ {0,3}## (\d+)(?:\.(?!\d)|[、)\s])', text)]
+        if not chapters:
+            chapters = [int(n) for n in re.findall(r'(?m)^ {0,3}### (\d+)(?:\.(?!\d)|[、)\s])', text)]
+        if (len(chapters) >= 5 or len(text) >= FULL_PROSE_THRESHOLD) and chapters != list(range(1, expected + 1)):
+            issues.append(f'须完整保留 1—{expected} 章顺序结构')
+    if len(text) >= FULL_PROSE_THRESHOLD:
+        if not CUTOFF_DECLARATION.search(text):
+            issues.append('单篇开头须独立写明北京时间信息截点')
+        if not INLINE_SOURCE_LINK.search(text):
+            issues.append('核心事实须就近附可点击的 Markdown 原始来源链接 [说明](https://...)')
+    return issues
+
+
 def decision_issues(body):
     # Inspect visible Markdown only. Archive the original bytes, including its formatting.
-    text = FENCED_OR_COMMENT.sub('', body.replace('\r\n', '\n'))
-    text = unicodedata.normalize('NFKC', text).replace('**', '').replace('`', '')
+    text = visible_markdown(body)
     rank = report_section(text, r'机会(?:排行)?榜|机会排[名序]|opportunit(?:y|ies) rank', include_title=True)
     if not rank:
         rank = report_section(text, EMPTY_RANK.pattern, include_title=True)
     actions = report_section(text, r'最终行动|final actions?')
-    headers, rows = ranking_table(rank)
+    tables = ranking_tables(rank)
+    headers, rows = tables[0] if tables else ([], [])
     issues, names = [], set()
+    if len(tables) > 1:
+        issues.append('统一机会榜只保留一张候选比较表，删除重复旧表')
     if rows:
         if len(rows) > 5:
             issues.append('机会榜最多列五个候选')
@@ -198,6 +262,8 @@ def decision_issues(body):
             if len(row) != len(headers):
                 issues.append(f'机会榜第{n}行的列数与表头不符')
                 continue
+            if NON_INSTRUMENT_CANDIDATE.search(' '.join(row)):
+                issues.append(f'机会榜第{n}行：候选须为具体可交易工具或合约，勿填抽象宏观变量')
             candidates = [cell for title, cell in zip(headers, row)
                           if re.search(r'候选|工具|合约|方案|主题|表达|品种|标的|机会', title)]
             row_names = set()
@@ -244,8 +310,12 @@ def decision_issues(body):
 
 def check_submission(raw):
     reports = parse_submission(raw)
-    issues = [f'{domain}：{issue}' for domain, body in reports.items() if domain in ('global', 'commodities')
-              for issue in decision_issues(body)]
+    issues = []
+    for domain, body in reports.items():
+        domain_issues = structure_issues(domain, body)
+        if domain in ('global', 'commodities'):
+            domain_issues.extend(decision_issues(body))
+        issues.extend(f'{domain}：{issue}' for issue in domain_issues)
     require(not issues, '请补正后重提。' + '。'.join(issues))
     return reports
 
