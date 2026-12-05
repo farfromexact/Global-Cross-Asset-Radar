@@ -16,11 +16,11 @@
 
 12 月 4 日 Brent 约 91.6 美元/桶、WTI 约 83.2 美元/桶。国内 SC2701 当日结算收益约 -2.71%，持仓量下降约 9.16%；燃料油 FU2701 约 -2.68%，持仓下降约 8.54%。价格下跌且 OI 同步大幅下降，更符合平仓/风险削减，而不是仅凭 OI 就能证明新空头大量建立。
 
-CFTC 12 月 1 日 WTI 金融原油期货非商业净多约 30,081 张，较前周减少约 10,540 张；同期总持仓下降约 30,707 张。投机多头在减仓，但仍未转为净空。IEA 对 2026 年全球石油供需的预测仍偏向供应增长快于需求，且库存增加风险存在；不过地缘供应中断仍是显著反向风险。
+CFTC 12 月 1 日 WTI Financial Crude Oil 合约的 Other Reportables 净多约 30,081 张，较前周减少约 10,540 张；该分类并非 Managed Money，不能与传统非商业净仓混用。[CFTC Petroleum COT](https://www.cftc.gov/dea/futures/petroleum_sf.htm)。投机多头在减仓，但仍未转为净空。IEA 对 2026 年全球石油供需的预测仍偏向供应增长快于需求，且库存增加风险存在；不过地缘供应中断仍是显著反向风险。
 
 **交易含义：** 油价中期基本面偏弱，但当前 SC 的 OI 大幅下降意味着追空容易遇到短线平仓反弹；需要等待反弹失败、库存继续累积及 OI 重新增加后再评估。
 
-参考：[IEA Oil Market Report](https://www.iea.org/reports/oil-market-report-november-2026)、[CFTC Petroleum COT](https://www.cftc.gov/dea/futures/petroleum_sf.htm)。
+参考：[IEA 2026 年 11 月 Oil Market Report](https://www.iea.org/reports/oil-market-report-november-2026)、[CFTC Petroleum COT](https://www.cftc.gov/dea/futures/petroleum_sf.htm)。
 
 ## 3. 贵金属：单日反弹不足以确认趋势反转
 
