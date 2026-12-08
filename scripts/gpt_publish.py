@@ -8,6 +8,7 @@ import base64
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal
 import hashlib
+from html import escape
 from io import BytesIO
 import json
 import os
@@ -391,6 +392,22 @@ class GitStore:
         require(re.fullmatch(r'[a-f0-9]{40}', commit), 'Missing submission commit')
         return {'path': path, 'commit': commit, 'submitted_at_utc': iso(utc(stamp))}
 
+    def push_submissions(self, before, after):
+        require(all(re.fullmatch(r'[0-9a-f]{40}', ref) for ref in (before, after)) and after != '0' * 40,
+                'Expected the before and after commit IDs of a branch push')
+        if before == '0' * 40:
+            before = self.git('hash-object', '-w', '-t', 'tree', '--stdin', stdin=b'').decode().strip()
+
+        def changed(start, end, *filters):
+            raw = self.git('diff', '--no-renames', '--name-only', '-z', *filters, start, end,
+                           '--', ':(top,glob)inbox/gpt/*.md')
+            return set(raw.decode('utf-8', errors='backslashreplace').split('\0')[:-1])
+
+        paths = changed(before, after, '--diff-filter=AMT')
+        # A queued run can see a newer checkout. Never credit newer bytes to this push.
+        superseded = paths & changed(after, 'HEAD') if paths else set()
+        return paths - superseded, superseded
+
     def historical_receipt(self, path):
         # Older failed receipts did not retain their original archived identity.
         commits = self.git('log', '--no-renames', '--diff-filter=AM', '--format=%H', '--', path).splitlines()
@@ -502,6 +519,15 @@ def order(record):
     return utc(stamp), record['run_id']
 
 
+def verify_receipt(store, index, receipt):
+    manifest = check_archived(store, receipt['manifest'], receipt['archive_format'])
+    row = index.by_id.get(receipt['run_id'])
+    require(row is not None and row['manifest'] == receipt['manifest'], 'Published receipt missing from run index')
+    require(manifest['run_id'] == receipt['run_id'] and
+            manifest['submission_sha256'] == receipt['submission_sha256'] == row['submission_sha256'],
+            'Published receipt does not match the archived submission')
+
+
 def make_receipt(manifest, manifest_ref, source_hash):
     archive_format = manifest['archive_format']
     verified = {EQUITY_FORMAT: 'two', FORMAT: 'six', FULL_FORMAT: 'eight'}
@@ -573,10 +599,7 @@ def publish(store, path, *, index=None, source=None):
     if index is None:
         index = RunIndex(store)
     if archived is not None:
-        check_archived(store, archived['manifest'], archived['archive_format'])
-        row = index.by_id.get(archived['run_id'])
-        require(row is not None and row['manifest'] == archived['manifest'],
-                'Published receipt missing from run index')
+        verify_receipt(store, index, archived)
         if current != archived:
             store.commit({receipt_name: encode(archived)}, 'Restore GPT receipt after successful archive recheck')
         return archived
@@ -652,11 +675,12 @@ def record_failure(store, path, error):
     return failure
 
 
-def process_inbox(store):
+def process_inbox(store, *, submissions=None):
     names = store.git('ls-files', '-z', '--', 'inbox/gpt/*.md').decode('utf-8', errors='backslashreplace')
+    paths = names.split('\0')[:-1]
     errors, receipts, sources = [], [], []
     # Scan all pending files so a superseded queued workflow cannot lose a submission.
-    for path in names.split('\0')[:-1]:
+    for path in paths:
         try:
             receipt_path(path)
             sources.append(store.source(path))
@@ -669,12 +693,66 @@ def process_inbox(store):
         for source in sorted(sources, key=lambda s: (s['submitted_at_utc'], s['path'])):
             path = source['path']
             try:
-                receipts.append(publish(store, path, index=index, source=source))
+                receipt = publish(store, path, index=index, source=source)
+                if submissions is None:
+                    receipts.append(receipt)
+                elif path in submissions:
+                    receipts.append({'submission': path, **receipt})
             except GitError:
                 raise
             except (ValueError, KeyError) as exc:
                 errors.append(record_failure(store, path, exc))
-    return {'receipts': receipts, 'errors': errors}
+    if submissions is None:
+        return {'receipts': receipts, 'errors': errors}
+    current_errors = [row for row in errors if row['submission'] in submissions]
+    current_errors.extend({'status': 'failed', 'submission': path, 'error': 'Submission not found'}
+                          for path in sorted(submissions.difference(paths)))
+    return {'receipts': receipts, 'errors': current_errors,
+            'other_errors': [row for row in errors if row['submission'] not in submissions]}
+
+
+def reconcile_superseded(store, after, paths, result):
+    index = RunIndex(store)
+    for path in sorted(paths):
+        try:
+            _, receipt = receipt_history(store, receipt_path(path))
+            if not receipt or digest(store.git('cat-file', 'blob', f'{after}:{path}')) != receipt['submission_sha256']:
+                result.setdefault('superseded', []).append(path)
+                continue
+            verify_receipt(store, index, receipt)
+            result['receipts'].append({'submission': path, **receipt, 'archived_before_replacement': True})
+        except GitError:
+            raise
+        except (ValueError, KeyError) as exc:
+            result['errors'].append({'status': 'failed', 'submission': path, 'error': str(exc)})
+
+
+def write_job_summary(result):
+    target = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not target:
+        return
+    scoped = 'other_errors' in result
+    title = '本次收件' if scoped else '全队列复核'
+    lines = [f'## {title}', '', f"已归档 {len(result['receipts'])} 份，失败 {len(result['errors'])} 份。"]
+    if scoped and result['receipts']:
+        lines.append('')
+        for receipt in result['receipts']:
+            path = receipt['submission']
+            root = f'https://github.com/{REPOSITORY}/blob/main/'
+            label = '原稿已归档，随后同名改稿' if receipt.get('archived_before_replacement') else '已归档'
+            lines.append(f"- {label} [{path}]({root}{receipt_path(path)}) · [该版归档清单]({root}{receipt['manifest']['path']})")
+    for title, rows in (('收件错误', result['errors']), ('其他收件待处理', result.get('other_errors', []))):
+        if rows:
+            lines += ['', f'### {title}（{len(rows)}）', '', '<ul>']
+            for row in rows:
+                lines.append(f"<li><code>{escape(row['submission'])}</code> — {escape(row['error'])}</li>")
+            lines.append('</ul>')
+    if result.get('superseded'):
+        lines += ['', '### 推送后已被后续提交改写或移除', '', '<ul>']
+        lines.extend(f'<li><code>{escape(path)}</code></li>' for path in result['superseded'])
+        lines.append('</ul>')
+    with Path(target).open('a', encoding='utf-8') as stream:
+        stream.write('\n'.join(lines) + '\n')
 
 
 def smoke_test():
@@ -706,6 +784,9 @@ def smoke_test():
         git('-C', seed, 'remote', 'add', 'origin', remote)
         git('-C', seed, 'push', 'origin', 'main')
         store = GitStore(root / 'publisher', str(remote))
+        initial = store.git('rev-parse', 'HEAD').decode().strip()
+        require(store.push_submissions('0' * 40, initial) == (
+            {'inbox/gpt/' + source.name, 'inbox/gpt/' + equity_source.name}, set()), 'Incomplete initial branch push')
         first = process_inbox(store)
         require(not first['errors'] and len(first['receipts']) == 2, 'Synthetic publication failed')
         again = GitStore(root / 'retry', str(remote))
@@ -726,6 +807,26 @@ def smoke_test():
         for refs in pointer['reports'].values():
             for ref in refs.values():
                 require(digest(again.read(ref['path'])) == ref['sha256'], 'Latest readback mismatch')
+
+        original = 'inbox/gpt/' + source.name
+        revision = 'inbox/gpt/synthetic-v2.md'
+        base = again.git('rev-parse', 'HEAD').decode().strip()
+        changed = again.commit({original: again.read(original) + b'\n'}, 'Edit archived inbox under the same name')
+        posted = again.commit({revision: source.read_bytes() + b'\nRevision.\n'}, 'Submit a new revision')
+        require(again.push_submissions(base, posted) == ({original, revision}, set()), 'Incomplete multi-commit push')
+        focus, superseded = again.push_submissions(changed, posted)
+        require(focus == {revision} and not superseded, 'Wrong submissions for push')
+        result = process_inbox(again, submissions=focus)
+        require(not result['errors'] and [row['submission'] for row in result['receipts']] == [revision]
+                and [row['submission'] for row in result['other_errors']] == [original],
+                'A previous rejected edit hid the current archive')
+        again.commit({revision: source.read_bytes()}, 'Replace the revision after its push')
+        require(again.push_submissions(changed, posted) == (set(), {revision}), 'Wrong receipt for superseded push')
+        later = process_inbox(again, submissions=set())
+        reconcile_superseded(again, posted, {revision}, later)
+        require(not later['errors'] and later['receipts'][0]['archived_before_replacement']
+                and later['receipts'][0]['run_id'] == result['receipts'][0]['run_id'],
+                'Lost verified receipt for the original push')
     return {'test': 'passed', 'scope': 'disposable_local_git_remote', 'production_reports_written': False}
 
 
@@ -733,8 +834,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', type=Path, help='Check a new submission locally, without publishing')
     parser.add_argument('--publish-inbox', action='store_true')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--push-range', nargs=2, metavar=('BEFORE', 'AFTER'),
+                       help='Report the submissions added or modified by this push')
+    scope.add_argument('--submission', help='Report one inbox file while processing the queue')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
+    if args.push_range or args.submission is not None:
+        require(args.publish_inbox and not args.check and not args.self_test, 'Submission scope requires --publish-inbox')
+    if args.submission is not None:
+        receipt_path(args.submission)
     if args.self_test:
         print(json.dumps(smoke_test()))
         return 0
@@ -748,9 +857,17 @@ def main():
             with tempfile.TemporaryDirectory(prefix='radar-publish-') as directory:
                 require(Path(directory).resolve().is_relative_to(Path(tempfile.gettempdir()).resolve()),
                         'Unexpected temporary publisher path')
-                result = process_inbox(GitStore(directory))
+                store = GitStore(directory)
+                submissions = {args.submission} if args.submission is not None else None
+                superseded = set()
+                if args.push_range:
+                    submissions, superseded = store.push_submissions(*args.push_range)
+                result = process_inbox(store, submissions=submissions)
+                if superseded:
+                    reconcile_superseded(store, args.push_range[1], superseded, result)
             print(json.dumps(result, ensure_ascii=False, indent=2))
-            return 1 if result['errors'] else 0
+            write_job_summary(result)
+            return int(bool(result['errors'] or result.get('superseded')))
         except GitError as exc:
             message = f'Attempt {attempt + 1}/3: {exc}'
             if not exc.retryable or attempt == 2:

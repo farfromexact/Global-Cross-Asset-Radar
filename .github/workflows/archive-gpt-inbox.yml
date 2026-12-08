@@ -11,6 +11,10 @@ on:
         type: choice
         options: [check, publish]
         default: check
+      submission:
+        description: 'Optional inbox/gpt/...md path for publish. Leave blank to audit the whole queue.'
+        type: string
+        required: false
 
 concurrency:
   group: gpt-inbox-archive
@@ -34,10 +38,17 @@ jobs:
         env:
           RADAR_ARCHIVE_TOKEN: ${{ github.token }}
           ARCHIVE_MODE: ${{ github.event_name == 'push' && 'publish' || inputs.mode }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+          SUBMISSION: ${{ inputs.submission }}
         shell: bash
         run: |
           if [ "$ARCHIVE_MODE" = "check" ]; then
             python scripts/gpt_publish.py --self-test
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/gpt_publish.py --publish-inbox --push-range "$PUSH_BEFORE" "$PUSH_AFTER"
+          elif [ -n "$SUBMISSION" ]; then
+            python scripts/gpt_publish.py --publish-inbox --submission "$SUBMISSION"
           else
             python scripts/gpt_publish.py --publish-inbox
           fi
