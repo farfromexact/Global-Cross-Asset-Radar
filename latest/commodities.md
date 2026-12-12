@@ -1,149 +1,165 @@
-# 商品 Radar｜甲醇结算领涨，为什么收盘后不追多
+# 商品 Radar｜沪铝库存回升，能交割的货增加了吗？
 
-北京时间信息截点为 2026-12-12 22:57。采用 [China-Commodities-Engine 固定版 a4914369983c7700cd5045065bd28ee6ffd5ea1e](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/radar_manifest.json)，日盘为 12 月 11 日，周五晚至周六凌晨的交易计入 12 月 14 日。公开资料于 12 月 12 日 22:59—23:11 回查，仅使用截点前已发布内容。
+北京时间信息截点为2026年12月13日00:26。中国行情取自 [China-Commodities-Engine 本批清单](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/manifest.json)，固定提交 `a4914369983c7700cd5045065bd28ee6ffd5ea1e`，12月12日22:45发布。外部资料于12月13日00:29起回查，仅使用截点前已公开的内容。下文时间均为北京时间，国外交易日另注。
 
 ## 1. 一句话结论
 
-**继续空仓。** 甲醇 MA703 结算领涨，收盘和夜盘却都下跌，港口去库又集中在华南。周一只在三月合约反弹失败且近月升水回落时考虑做空，近端再紧就放弃。[价格及月份](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json) · [隆众资讯，12 月 9 日](https://finance.eastmoney.com/a/202612093951069522.html)
+**继续空仓。** [沪铝两库增货却没增仓单](https://market.cnal.com/shfe/2026/12-11/1796974201673695.shtml)。等仓单恢复、社库止降且1月仍贵375—385元/吨，再考虑空AL2701、多AL2702，近端继续收紧就撤。
 
 ## 2. 数据质量与覆盖数表
 
-| 范围 | 本期可用证据 | 判断边界 |
-|---|---|---|
-| [日盘与历史](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/radar_screen.json) | 77 个品种、806 份期货，逐行检查六组产品、4 个主力换月标记和 10 个曲线换对标记。各用当前合约自身的历史 | 20 日窗口截至 12 月 11 日，5 个主力当天零成交，结算持平不能视作供需均衡 |
-| [分月持仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json) | [10 日快照](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/snapshots/2026-12-10.json)和 11 日 806 个合约均可配对，无进出和持仓缺项 | 匹配的是合约，不跟踪同一交易人的移仓 |
-| [夜盘记录](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-001.json) | 806 份中 526 份有成交记录，280 份标记无夜盘成交。77 个主力中 55 个有末值 | 采用最后一根有成交的完整五分钟线，最晚 12 日 02:30。无夜盘持仓，不推断开平仓 |
-| [结算复核](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/field_quality/part-001.json) | [期货字段](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-021.json)更新至 12 日 10:50。11 日期货 806 份有结算，尚无下一交易日昨结反核。商品期权 428 份有结算、38 份缺失 | 待核不同于错价，原始零结算不参与定价 |
-| [商品期权](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_quality/part-001.json) | 11 日 64 品种、466 份样本中，IV、Delta、Gamma 有效数依次 381、438、439。有成交的 381 份三者均为 381，成交量未知 0 份 | 每品种仅抽样一个系列，不能构造期限结构或认定全市场对冲方向 |
+**可以比较相同月份的价格、持仓和库存，单月增仓无法说明整个品种的资金方向。** 仓内77个品种与另行核查的挂牌品种分开统计。
 
-港口、产量、海外库存来自各机构发布，按各自观测期使用。仓单不能代替社会库存，供应商基差缺少交货条款时不作交易信号。
+|范围|可用证据|如何使用|
+|---|---|---|
+|[12月11日日盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/radar_screen.json)与[10日前值](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/snapshots/2026-12-10.json)|两日806份期货合约一一对应，无进出或缺仓，11日昨结全部匹配10日结算。[期货字段](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-021.json)更新至12日10:50|同合约算收益。玻璃、瓶片、PTA、多晶硅换主，[10组近月配对变动、6个品种凑不齐两腿](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json)，不续接旧价差|
+|[周五夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-001.json)|526份合约有正成交五分钟末值，主力55个。另280份没有正成交夜线，含无夜盘品种。12日08:46生成，交易日为14日|主力末值在11日23:00、12日01:00或02:30，非交易所终收。55个主力对日收21涨33跌1平。夜盘持仓未知|
+|[期权样本](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_quality/part-001.json)及[成交与盘口](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-007.json)|11日64个品种，从[5,194份目录合约](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_index/part-002.json)中抽取466份，IV、Delta、Gamma有效数分别381、438、439。有成交381份，三项均381/381，零成交85份，量未知0。日盘末次双边421、单边35、无记录10|[纯碱SA705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_index/part-001.json)、[动力煤ZC702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_index/part-002.json)与期货代表月不同，剩450份对应主力，其中376份有成交。盘口补录至12日11:05，不代表夜盘报价|
+|[结算核查](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/field_quality/part-001.json)及[参数](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/contract_meta/part-001.json)|11日期货806份和期权428份结算仍待下一同约昨结印证，另38份期权原始零值按缺值处理。合约参数源日最晚11月9日|待验证与冲突分开，零结算不估价。铝的手数、限幅和资金占用另查交易所与期货公司|
+
+**挂牌范围另有差异。** [长江期货11月10日通知](https://www.cjfco.com.cn/main/a/20261110/83507.shtml)和[华泰期货11月25日通知](https://www.htfc.com/main/a/20261125/80182819.shtml)确认葵花籽油、氢氧化锂已上市，两者均在这批期货和期权样本之外。第三方[葵花籽油SO705](https://www.iweiai.com/hangqing/SO705)11日22:59:59报9,804元/吨，较日收9,811跌0.07%、较结9,849跌0.46%。[氢氧化锂LI2706](https://www.chemall.com.cn/mobile/news/show-269951.html)11日报74,360元/吨，与[14:59:59报价](https://www.iweiai.com/hangqing/li2706)相符，但[分钟汇总](https://data.bywl.top/intraday-structure/)记74,340。同页的胶合板BB2703只录得5个有成交的分钟，纤维板FB2702滞后一天。四项均不纳入收益排序。期权覆盖只对上述样本成立。
 
 ## 3. 商品仪表盘
 
-**最有用的变化是收盘表现比结算排名弱得多。**[全表](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/radar_screen.json)按结算比前结算为 30 涨、40 跌、7 平，按同月收盘比前收为 12 涨、59 跌、6 平。30 个结算上涨的品种里有 22 个收盘低于前收。按仓库含集运欧线的能化组，26 个里结算涨 16 个，收盘却跌 23 个。有夜盘末值的 23 个里，20 个低于当日日收。即使剔除集运、零成交的动力煤和组内两个换月主力，剩余 22 个里仍有 21 个收盘下跌，夜盘可比的 21 个里有 18 个低于当日日收（其中 17 个日收本就低于前收）。全市场可比夜盘则为 33 跌、21 涨、1 平。[同月两套基准及夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json)
+**五日压力最集中在黑色，夜盘则转向油化。** [全表](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/radar_screen.json)按日结算30涨40跌7平，剔除五个零成交代表月仍有40跌。五日27涨45跌5平，黑色建材10个中9个下跌。沿用原分组，能源化工23个有夜价的主力中20个低于日收。
 
-下表为 11 日结算和收盘，日、五日均按同合约结算比较。除注明外，单位为元/吨。持仓为该月较 10 日增减，单位为手。合约链接指向日盘原始行。结算收益见[甲醇、苹果](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/report/part-016.json)、[大商所](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/report/part-018.json)、[能源中心及金属](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/report/part-019.json)与[钢材](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/report/part-020.json)。
+表内价格为11日结算，变化为同合约对10日、4日结算的百分比。末列先列夜价，再列对日收／日结变化百分比。破折号表示无可用夜价。价格单位为人民币元/吨，白银为元/千克，铂、钯为元/克，原油为元/桶，集运为点。品种链接指向当日期货，变动与夜价链接指向对应历史与夜盘分片。
 
-| 品种及月份 | 结算 / 收盘 | 日 / 五日 | 该月增减仓 |
-|---|---:|---:|---:|
-| 甲醇 [MA703](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-009.json) | 3194 / 3149 | +2.50% / +3.07% | +76,045 |
-| 原油 [SC2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-005.json)，元/桶 | 573.5 / 558.2 | −1.24% / −3.92% | +4,672 |
-| 苯乙烯 [EB2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-005.json) | 8799 / 8621 | +0.42% / +1.75% | −43,615 |
-| 丁二烯橡胶 [BR2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-002.json) | 16600 / 16265 | +1.87% / +7.34% | +5,048 |
-| 铝 [AL2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json) | 19365 / 19225 | −2.20% / −6.06% | +19,662 |
-| 氧化铝 [AO2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json) | 2630 / 2626 | +0.84% / +0.08% | +7,595 |
-| 白银 [AG2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)，元/千克 | 10567 / 10199 | −3.44% / −2.40% | +8,474 |
-| 钯 [PD2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json)，元/克 | 210.95 / 213.45 | −5.64% / −7.15% | −571 |
-| 铂 [PT2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-012.json)，元/克 | 314.60 / 317.25 | −5.21% / −3.47% | −100 |
-| 碳酸锂 [LC2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json) | 81320 / 83720 | −2.09% / −3.76% | +11,112 |
-| 铁矿石 [I2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-006.json) | 638.5 / 633.5 | −1.08% / −2.67% | +43,461 |
-| 螺纹钢 [RB2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-003.json) | 2982 / 2969 | −0.93% / −2.52% | +75,832 |
-| 棕榈油 [P2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-007.json) | 8910 / 8838 | +1.63% / +0.25% | −16,197 |
-| 苹果 [AP705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json) | 4812 / 4817 | +0.12% / −7.28% | +7,988 |
-| 集运欧线 [EC2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-004.json)，点 | 3541.5 / 3636 | +2.40% / +4.89% | +796 |
+|板块|品种与合约|日结|日／五日 %|夜盘末值及变动 %|
+|---|---|---:|---:|---:|
+|有色|[沪铝 AL2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)|19,365|[-2.20／-6.06](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)|[18,965（-1.35／-2.07）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-002.json)|
+|有色|[氧化铝 AO2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)|2,630|[+0.84／+0.08](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)|[2,629（+0.11／-0.04）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-002.json)|
+|有色|[沪铜 CU2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-002.json)|92,820|[-0.93／-0.31](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-013.json)|[91,830（-0.38／-1.07）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-006.json)|
+|贵金属|[白银 AG2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)|10,567|[-3.44／-2.40](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)|[10,339（+1.37／-2.16）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-001.json)|
+|贵金属|[钯 PD2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json)|210.95|[-5.64／-7.15](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-010.json)|[—](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-015.json)|
+|贵金属|[铂 PT2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-012.json)|314.6|[-5.21／-3.47](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-010.json)|[—](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-018.json)|
+|新能源|[碳酸锂 LC2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json)|81,320|[-2.09／-3.76](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-010.json)|[—](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-011.json)|
+|黑色|[铁矿石 I2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-006.json)|638.5|[-1.08／-2.67](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-007.json)|[635.5（+0.32／-0.47）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-009.json)|
+|黑色|[螺纹钢 RB2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-003.json)|2,982|[-0.93／-2.52](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-014.json)|[2,962（-0.24／-0.67）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-018.json)|
+|油化|[原油 SC2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-005.json)|573.5|[-1.24／-3.92](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)|[547.6（-1.90／-4.52）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-020.json)|
+|油化|[甲醇 MA703](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-009.json)|3,194|[+2.50／+3.07](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-002.json)|[3,057（-2.92／-4.29）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)|
+|油化|[PTA TA703](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json)|5,964|[+0.47／+1.02](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-005.json)|[5,714（-1.92／-4.19）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-024.json)|
+|农产品|[豆粕 M2705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-007.json)|2,919|[-0.44／+0.17](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-008.json)|[2,908（+0.41／-0.38）](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)|
+|农产品|[苹果 AP705](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json)|4,812|[+0.12／-7.28](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-001.json)|[—](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-002.json)|
+|航运|[集运欧线 EC2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-004.json)|3,541.5|[+2.40／+4.89](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-011.json)|[—](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-007.json)|
 
-[苯乙烯](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-006.json)和[丁二烯橡胶](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-004.json)23:00 分别为 8359、15955，较日收跌 3.04%、1.91%，周内强势不足以抵御当晚能化重估。白银[夜末](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-001.json)反弹到 10339，仍低于结算。铂钯无对应夜盘末值，不能照搬白银反弹去抄底。锂五月增仓但各月合计减 5,508 手，等仓单与远月同步验证。苹果五日跌幅和棕榈油单日涨幅均突出，缺可比交割果率和出口增量支持，不做方向外推。
+贵金属看起来有分歧，实则基准不同。白银夜盘收复140元/千克，离日结仍差228元。钯和铂的主力分别减571和100手，各月合计分别减471和增2手，先等下一日同月量价验证。碳酸锂5月增11,112手，各月合计反减5,508手，收盘83,720还在昨结83,060上方，不能把结算下跌解成尾盘抛售。苹果五日跌幅突出，1月与3月结算差仍有957元/吨，近月品质和交割约束需另核，不能把5月跌幅直接外推到现货。[分月持仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json) · [苹果近月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json)
 
 ## 4. 当前供需与合约定价的分歧
 
-**甲醇要分清三个问题。港口哪里缺货，哪个月份相对更弱，最新价格离前低还有多远。** [隆众资讯 12 月 9 日发布，东方财富转载](https://finance.eastmoney.com/a/202612093951069522.html)显示，样本港库降 1.77 万吨至 61 万吨。华南减少 2.32 万吨，华东却增加 0.55 万吨。若剔除华南去库，港口样本就会转为累库。江苏局部提货改善仍是空头需要尊重的反证。
+**沪铝要验证的是入库铝锭能否及时转成仓单。** 只看总库存会高估1月供给改善的程度。世铝网转列的上期所[12月4日](https://market.cnal.com/shfe/2026/12-04/1796371141673356.shtml)和[11日15:30分仓周表](https://market.cnal.com/shfe/2026/12-11/1796974201673695.shtml)给出了一项直接检验。
 
-[隆众资讯 12 月 11 日周评，新浪转载](https://finance.sina.com.cn/money/future/roll/2026-12-11/doc-inkcufxm4876826.shtml)报国内周产 210.87 万吨、产能利用率 91.47%，华东甲醇制烯烃（MTO）亏损，北方雨雪抬升汽运成本。同一周评估计周进口仅 8.1 万吨，环比降 48.08%，这是做空面临的主要反证。它与 9 日港库报告的显性外轮 8.01 万吨统计范围未必相同，两者不相加。产地供应充足与沿海到货紧张可以同时发生。[太仓 12 月 10 日报价](https://qhweb.eastmoney.com/news/202612113953034764.html)为 3685 元/吨（隆众 11 日晨报），只说明沿海货源昂贵。与周五夜盘月份、时点和交货条件不同，不能相减当套利空间。
+|铝，吨|12月4日|12月11日|周变化|
+|---|---:|---:|---:|
+|指定库库存小计|81,527|88,008|+6,481|
+|其中注册仓单|27,025|26,403|−622|
+|小计扣除仓单|54,502|61,605|+7,103|
+|中储无锡与中储巩义小计|10,976|17,891|+6,915|
+|其余仓库小计|70,551|70,117|−434|
 
-| 甲醇两腿价差，元/吨 | 10 日结算 | 11 日结算 | 11 日收盘 | 11 日 23:00 |
-|---|---:|---:|---:|---:|
-| MA701 − MA703 | 213 | 155 | 179 | 196 |
-| MA703 − MA705 | 205 | 247 | 253 | 223 |
-| MA701 − MA705 | 418 | 402 | 432 | 419 |
+中储无锡增4,079吨，仓单仍274吨。中储巩义增2,836吨，仓单仍为零。剔除这两库，**其余仓库合计减少434吨**。周仓单下降来自中储广元523吨、五矿无锡99吨。[Wind日度数据](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-001.json)为26,552降至26,403，[爱择12月11日分地区表](https://www.azchina-cn.com/e/action/ShowInfo.php?classid=67&id=326425)显示当天149吨降幅全在四川。按[上海有色网12月10日调查](https://news.smm.cn/news/V2TNIFHQESWAINPN5T6UH3DNKB5NXYHCBBP7ZOY)，全国电解铝社会库存43万吨，低于前周四。43万吨的精度只够判断有无进一步明显下降。各口径可能交叠，不能相加。
 
-由[一月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json)、[三月和五月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-009.json)、[同刻夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)逐腿相减。23:00 三个月分别为 3253、3057、2834。日收至夜末，一三走阔 17 元、三五收窄 30 元，一五反而收窄 13 元。**三月相对两边更弱，整条曲线没有一起变紧。** MA612 日成交仅 43 手，其对一月的结算升水不代表三月能获得同等支撑。
+卖近月最有力的理由是货已在库，注册尚有时滞。对照[长江有色12月11日周报](https://m.ccmn.cn/mnewsinfo/32950c5b2a034bddbe8ca1fc1ada9256.html)，A00铝20,180减[当月AL2612收盘20,015](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)只剩165元/吨，前周五为485。若改减2月收盘19,225，差额变成955元，其中790元只是合约月份不同。另一个[Wind代理差](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-007.json)为935，隐含现货20,160。报价时刻、仓库与品牌未全部对齐，两种算法都不足以锁定套利收益。
 
-[MA703 日夜原件](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)显示夜盘 24 根五分钟线全部有成交，合计 1,055,225 手，开 3115、高 3124、低 3029、末 3057。连最高价都低于日收，排除单笔尾价造成整段下跌的解释。日收 3149 较前收 3180 跌 0.97%，夜末又跌 2.92%，相对日结 3194 跌 4.29%，后两数不能叠加。
+**1月的紧张程度仍高于2月。** 1月减2月，10日结算400、收盘340，11日结算330、收盘335。[12日01:00末值](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-002.json)分别19,350和18,965，月差回到385。1月较日收跌210，2月跌260，铝价下跌的同时近月反而相对走强。2月减3月仅30，两组月差相差355元。12月合约末个有成交的五分钟时段止于23:10，不能拿它接01:00的价。若下周仓单仍未恢复，或交割后继续注销，这种近端紧张足以否决卖近买远。
 
-[同月核对](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json)显示三月主力未切换，持仓增 76,045 手，但一月减 114,821 手，12 个月从 2,352,346 降至 2,308,391 手，净减 43,955 手。移仓足以解释相当部分单月增量，也可能有新仓，无法由净数辨别具体交易者。若到港持续偏少且华东转去库、三五重回 253 以上，就要撤回三月相对疲弱的判断。
+**欧线运费的门槛在后两期。** [上海航交所12月7日上海出口集装箱结算运价指数（SCFIS）欧洲线](https://www.sse.net.cn/index/singleIndex?indexType=scfis)为2,268.80点，周升3.6%。[EC2612与EC2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-004.json)11日结算2,878、3,541.5点，1月比12月还贵23.05%。按[上期能源交割规则](https://www.ine.cn/products/futures/index_f/ec_f/manual/202308/P020250812538017993692.pdf#page=39)、[12月28日到期记录](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/contract_meta/part-005.json)与[上海航交所2025年12月5日公布的日历](https://www.sse.net.cn/cninfo/notice/index/202512/t20251205_1411580.jsp)，正常发布时12月合约看14、21、28日三期平均。要兑现2,878，若14日只到2,500，后两期须平均3,067。若到2,800，则仍需2,917。7日指数不参与这次交割。订舱提价若迅速变成结算运价，做空可能被挤压。近月日成交仅178手，不能把高溢价当作安全垫。
 
 ## 5. 产业链图
 
-**煤制甲醇 → 港口 → 烯烃。** 高开工让内地有货可运，运价上升拖慢套利，沿海采购成本先由下游毛利吸收。[11 日仓单记录](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-003.json)与前次同为 4,988 个原始计量单位，缺少分库变化，不能替代港口样本。[郑商所 2024 年 2 月 6 日业务细则](https://www.czce.com.cn/cn/uploadfile/2024/02/07/20240207154824122.pdf)规定非通用仓单、基准库汽车板含税交货，货到指定地点前费用由注册人负担。[2026 年 11 月 6 日新版](https://www.czce.com.cn/cn/content_file/flfg/zcjywgz/pzxz/2026/11/c82b1ca79d25459bb3536cf5693c6a22.pdf)适用于 2711 及以后月份。运力恢复可能先压低沿海溢价，若运输持续受限且装置提高采购，则三月空头承担补库挤压。
+**五条链中，铝和原油的远月价格都在下跌，近月相对价格仍坚挺。**
 
-**原油 → 炼厂 → 化工品。** [IEA 12 月 11 日月报](https://www.iea.org/reports/oil-market-report-december-2026)中，11 月全球可观察库存减少 3800 万桶，水上减少 9500 万桶，陆上反增 5700 万桶，但陆上仍比战前低 4.19 亿桶。同期供给月降约 230 万桶/日，炼厂加工量增 140 万桶/日，欧洲和新加坡汽油裂解价差转负。炼厂多加工并不等于终端能消化，成品利润压力会反过来压制采购。[美国 EIA 12 月 9 日数据](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1)显示截至 4 日商业原油周增 236.1 万桶，时间和范围不同，不再叠加到全球变化里。
+**氧化铝 → 电解铝 → 铸造合金。** [同为2月的三份合约](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-001.json)中，氧化铝AO2702结算2,630，日涨0.84%，电解铝跌2.20%，铸造铝合金AD2702跌2.07%。按每吨电解铝假设消耗1.9吨氧化铝，仅扣这一项的期价差从14,844.8降至14,368元/吨，缩476.8元。电价、阳极、长单和套保会改变利润结果，铸造合金还受废铝制约。若加工端补库或成本挤压引发减产，仓单更难回流，远月先跌反会抬高卖近月的风险。
 
-国内 SC2701 减 SC2702 从[收盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-005.json)的 569.2−558.2＝11.0 走到[02:30](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-020.json)的 559.8−547.6＝12.2 元/桶。二月较收跌 1.90%、较结跌 4.52%，一月却相对抗跌。近月实货约束限制追空，油价下跌为聚烯烃替代路线降本，会进一步削弱外购甲醇的支付能力。运费与原料供给各异，不据此断言甲醇与油价由同一事件驱动。
+**铜精矿 → 精炼铜 → 完税与保税交割。** 默认最近配对会把强弱看反。[沪铜CU2612减CU2701](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-002.json)按远腿结算计升水4.148%，高于[国际铜BC2701减BC2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-004.json)的2.521%。都固定1月和2月，沪铜92,820对90,880只升2.135%。12日01:00，[沪铜91,830对89,750](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-006.json)升2.318%，[国际铜82,530对80,290](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-003.json)升2.790%，后者更高47.23个基点。[沪铜仓单](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-002.json)从7,379增至11,280吨，近端紧张可能缓和，但[上期所10月29日已暂停沪铜、沪铝保税交割](https://www.shfe.com.cn/publicnotice/notice/202610/t20261029_833879.html)。不同税区的货源和资金条件不能互换。若两种铜同月升水一起缩窄，才支持更广的现货紧张缓和，当前不做跨市场套利。
 
-**氧化铝 → 电解铝。** [二月铝与氧化铝夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-002.json)01:00 分别为 18965、2629 元/吨，较日收 −1.35%、+0.11%。按固定耗用量，销售端跌价同时原料反升，压缩未锁价冶炼利润。但[仓单](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_details/part-001.json)铝由 26552 降至 26403，氧化铝从 191728 增至 192030，仅看各自方向恰好反向。若近端铝持续去库，成品价格可能回升。未核实电价、长协及实际单耗，直接做空铝、多氧化铝难复制企业利润。
+**原油 → 化工原料 → 聚酯与烯烃。** [CME刊载的12月9日美国能源信息署周报摘要](https://www.cmegroup.com/education/events/econoday/672432)显示，截至4日商业原油增加240万桶至4.246亿桶，馏分油增590万桶，但四周成品油需求同比仍增1.4%。库存给供应改善提供依据，需求崩塌的证据不足。[原油SC2701减SC2702](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-005.json)从日收11元/桶到[02:30的12.2元/桶](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-020.json)，两腿均跌，近端价差没有同步回落。[PTA的1月与3月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-011.json)分别减74,584手、增25,719手，各月合计反减4,210手。[甲醇1月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json)减114,821手，[3月](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-009.json)增76,045手，各月合计减43,955手，[23:00月差](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)从日收179扩大到196元/吨。油价回落会影响原料成本与烯烃替代选择，煤制甲醇还有独立供给约束。看到港增加、近月升水缩小再讨论追空。就国内同口径最新到港量，外部检索未获得可靠数据。
 
-**铁矿 → 钢厂 → 螺纹。** [东亚期货 12 月 11 日周报转引钢联样本](https://www.eafutures.com/storage/file/20261211/b3fd434050cc4163f733aa8f37888c03.pdf)显示 247 家钢厂日均铁水周增 1.62 至 226.80 万吨，螺纹厂库增 2.31 万吨。复产先支撑矿耗，成材出货决定能否持续。[铁矿](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-009.json)与[螺纹](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-018.json)23:00 分别为 635.5 和 2962 元/吨，较收 +0.32%、−0.24%。若厂库继续增加，利润约束可能促使钢厂减产，不能直接外推矿强钢弱。
+**矿石 → 铁水 → 螺纹钢。** [新华财经12月11日08:48转引钢联](https://search.cnfin.com/synthesis?q=Mysteel)及[生意社当日14:40数据](https://www.rawmex.cn/ppinews-892609.html)均显示，45港矿石库存周降106.06万吨至16,689.82万吨，日均疏港却减少10.91万吨至310.77万吨。按七日折算，港口流出量少约76.37万吨，去库不能单凭钢厂提货加快解释。两源在港船数不同，不用来估算待卸量。5月铁矿与螺纹周跌幅接近，钢材降价与原料下跌同时发生。要看疏港回升时成材能否继续去库，才能区分钢厂补料与终端需求恢复。
 
-**集运欧线 → 运价兑现。** [上海航交所 12 月 7 日欧洲航线结算运价指数](https://www.sse.net.cn/index/scfisTrace)为 2268.80 点，较 11 月 30 日涨 3.56%。[EC2701 与 EC2703](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-004.json)结算相差 1435.5 点，一月已反映较强的短期运力或装运压力。周度指数与一月交割窗口不同，不能把两者之差当作可收取的贴水。若后续提价未进入实际结算，追多一月将面对预期回落。
+**进口大豆 → 压榨 → 豆粕和油脂。** [新华财经12月11日转引钢联油厂调查](https://www.cnfin.com/kx/detail/20261211/4508124_1.html)报周压榨191.15万吨，环比少3.89万吨。短期联产供应减少，但[豆粕1月减129,181手、5月增81,179手](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-007.json)，各月合计净减15,223手。[1月与5月夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json)相差250元/吨，恰等于日结月差。5月棕榈油减仓上涨，较[同月豆油](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/futures/part-008.json)的结算溢价由410增到525元，23:00按[棕榈油](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-014.json)和[豆油](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-026.json)末值为510元。替代需求可能转向豆油，不能把油强粕弱直接写成压榨利润上行。若压榨回升且粕端近月溢价不退，应重查饲料提货。
 
 ## 6. 统一机会榜
 
-本期只保留一个能把产业判断和可承受价差联系起来的方向。分项上限依次为 25、25、20、15、15，评价最近参考价的研究优先级。
+**只有一个值得设条件的组合，现价仍排在空仓之后。** 分项依次为逻辑25、赔率25、催化20、价格与期限15、拥挤与技术15。评分只衡量目前的研究优先级。
 
-| 排位与工具 | 参考价、时点及期限 | 逻辑 | 赔率 | 催化 | 价格 | 拥挤 | 总分 | 当前行动 |
-|---|---|---:|---:|---:|---:|---:|---:|---|
-| 1 · 反弹失败后空甲醇 MA703（2027 年 3 月） | [11 日 23:00 末值](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/night/part-012.json) 3057 元/吨，最多 3 个交易日 | 18 | 7 | 11 | 6 | 9 | 51 | 不追空，等待第 7 章条件 |
+|候选|参考价及持有期|五项评分|现价判断|
+|---|---|---|---|
+|1 空AL2701、多AL2702各1手|12日01:00为19,350−18,965＝385元/吨。仅16或17日考虑，22日日盘结束前退|17/14/11/9/7=58|近月溢价可观，但仓单尚在减少，未触发|
 
-两层证据偏空。第一层是三月跌破日盘低点并弱于一月和五月，第二层是华东累库叠加下游利润压力。月差在此用来辨别同一次价格冲击，不能再给一层支持。油价只作背景，期权不支持方向。供应仍受运输制约，下次港库可能更新但时间未定。持仓有移仓干扰，夜末离低点仅 28 元，主要扣在赔率和价格。
+当前只计期限结构一层，限59分。1月相对2月的溢价远高于2月相对3月的溢价，给出可压缩空间。月差夜间扩大、仓单减少和社会去库都反对立刻入场。分仓集中削弱供给逻辑，仅回到日收则利润薄，交割也可能只换货权。没有独立的期权或海外信号支持收窄。[沪铝12个月持仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/commodity_context.json)从859,030增到880,862手，1月减11,825、2月增19,662、3月增10,634，剔除这三月仍增3,361手。总持仓增长无法辨认谁在押注价差，故技术项偏低。铜的税区差异、油化的共同油价风险、欧线的近月流动性均不足以换来更好的风险回报。
 
-若第 7 章条件全满足，以 3100 重新衡量为 19、18、11、10、10，合计 68，仍属观察级。较高入场价改善空间，近月溢价回落缓和挤压风险，尚不能证明供需已转宽。原油仍有近月支撑，直接空一月甲醇更暴露于交割约束，空三月多五月则要支付两腿成本，且三五价差已缩 30 元。三者都没有胜过等待。
+## 7. 完整研究卡｜空沪铝1月、多2月
 
-## 7. 最多三张完整研究／交易卡
+**只有货转成仓单而溢价仍在，才值得接下近月挤压风险。** 1月比2月贵385元/吨，即约2.03%，2月比3月只贵约0.16%。提前取得现货的价值需足以抵消资金和仓储成本，才能维持这样的反向市场。即使库存转松，两个不同交割月份也没有必须回归零差的约束。
 
-**甲醇 MA703 反弹失败空，先看支撑来自哪里。** 夜价已回到[12 月 7—9 日结算区间](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-002.json) 3050—3071，弱势延续与沿海买盘托底均说得通。更可信的基准是这一带先反复。直接在 3057 承担跳空，跌到 3011 净赚 370—420 元/手，反抽到 3150 净亏 970—1020 元/手。继续空仓盈亏为零，也保留等待反弹的选择。
-
-| 要素 | 本期条件，价格均为元/吨 |
+|事项|条件与依据|
 |---|---|
-| 工具与窗口 | 仅 12 月 14 日日盘观察，MA703 空 1 手，10 吨，最小变动 1 元/吨，参数依据见[郑商所细则](https://www.czce.com.cn/cn/uploadfile/2024/02/07/20240207154824122.pdf) |
-| 先后顺序 | 先反弹至 3116—3124（10 日结算至夜盘高），再回落至 3100—3110，且同时可比的 MA701−MA703 不高于 179、MA703−MA705 不高于 223，才考虑卖出。按不利端 3100 估算 |
-| 放弃与失效 | 先上破 3124、未反弹即下破 3029、条件未齐或错过区间，均取消。入场后触及 3150（11 日收盘上方一跳）即退出。若一三回到 196 以上且三五回到 253 以上，或确认到港骤减并出现华东去库，提前退出 |
-| 目标与时限 | 3011 对应 12 月 1 日结算，须再破夜低。触及退出，否则最晚 16 日日盘收市前平仓，不展期、不进入交割 |
+|信息先行|12月16日用14、15日仓单，17日用15、16日仓单。两天已发布的上期所铝仓单均须至少27,025吨，后一天至少29,175吨。另须12月10日后最新同口径SMM全国社库不低于43万吨。未发布或只有三地数据不算确认|
+|价差与时序|从14日日盘起逐笔跟踪交易所连续竞价的同步双边报价，含后续夜盘。可卖差为1月买一减2月卖一，可买回差为1月卖一减2月买一。入场前可卖差≤200、可买回差≥440、记录中断无法还原顺序，均取消。只有16、17日日盘两项数据齐、可卖差375—385、可买回差低于440时才考虑一组|
+|两腿成交|核当日组合目录、交易端及两腿深度，限一组1:1跨期套利指令立即全部成交否则撤销（FOK）。最低可接受差为375，若报价已超过385则不发起。不分腿追价。17日未成即撤，窗口内只做一次|
+|退出|可买回差≤200止盈、≥440止损。入场后新公布的仓单总量低于27,025吨或全国社库低于43万吨，首个可交易时段退出。其余最迟22日日盘结束前平仓，两腿按[11月9日合约资料](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/contract_meta/part-001.json)分别在2027年1月15日、2月15日最后交易，临近时以新日历为准。不展期、不交割。无法成交时风险继续存在|
 
-[11 月 9 日合约参数](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/contract_meta/part-010.json)已经滞后。[CEC 12 月 11 日交易参数转录](https://chinaexchangecirculars.com/zh/parameters/czce/ma/)列一般保证金 7%、限幅 6%、开平各万一。其三月持仓比 Wind 多 2 手，量仓统一取 Wind，不拼接。14 日有效标准、指令限制及可成交深度须再核，未核前仅作条件研究。按 3194 日结算，保证金约 2236 元/手，经纪商可加收。正常往返预算 40—90 元/手，含约 6 元交易所费用、双边合计 2—6 跳滑点及约 14—24 元佣金、资金成本等预留。
+仓单占指定库库存的比例从33.15%降至30.00%。若固定88,008吨，回到上周比例需29,173.36吨，向上取29,175作为检验线，较当前需净增2,772吨。若其他库不变，仅靠中储两库就要把本周增量的约40%转成仓单。即使达到该数，后续周总库存上升也会稀释占比，18日新周表要再验。这个条件比补回一周的622吨更能排除交割前临时注册。
 
-| 自 3100 卖出后先发生的情形 | 每手净损益 |
-|---|---:|
-| 顺利，下破夜低后在 3011 回补 | +800 至 +850 元 |
-| 僵持，16 日在 3100 附近按原价平 | −90 至 −40 元 |
-| 失败，反抽至 3150 且正常止损 | −590 至 −540 元 |
+**价差条件有交集，但可能错过最顺利的回落。** 固定2月卖一18,965，1月买一须在19,340—19,350。若消息一出即压回335，即使库存完全如愿也不追。11日两腿成交173,737和360,572手，夜盘73,300和199,626手，不能据此假定同刻组合深度。[上期所10月23日通知](https://www.shfe.com.cn/publicnotice/notice/202610/t20261023_833816.html)把铝纳入套利指令，[交易管理办法第三十二条](https://www.shfe.com.cn/regulation/exchangerules/otherrules/202609/t20260914_833388.html)允许FOK，禁止套利指令参加集合竞价。盘口仅为筛选，FOK也不保证能退出。
 
-盈亏平衡买回价为 3091—3096，按实际费用确定。上述情景互斥，提前退出按实际价格重算。若受运输中断冲击封板，以 3194 为基数机械上浮 6%，一板约亏 2856 元/手。假设首板结算在高位、第二日扩大至 9%，两板约亏 5903 元/手，均未计费用和取整。若第一板后保证金升至 15%，占用约 5078 元/手，另有盯市亏损。以上为压力假设，实际规则和结算可变，无法平仓时损失可继续扩大。
+按[上期所铝合约](https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/al_f/manual/201909/P020240320684498511385.pdf#page=30)每手5吨、每跳5元/吨。以一组往返150元为预算，含四笔各一跳的执行余量100元、假设手续费共30元、资金成本20元（按37,107元、年化3%、六天约18.3元取整）。若实际成本较高就重算并收紧报价范围。以入场差E、买回差X计，净损益为5×(E−X)−150元，盈亏平衡为E减30元/吨。
+
+|22日或此前先到的退出情景|买回差，元/吨|385参考入场，元/组|375最差允许入场，元/组|
+|---|---:|---:|---:|
+|货源恢复，1月额外溢价约减半|200|+775|+725|
+|仅回到11日日收水平|335|+100|+50|
+|再次挤压，先止损|440|−425|−475|
+|跳过止损，到500才买回|500|−725|−775|
+
+目标200取1月额外溢价回吐约半、仍保留近端溢价的主观情景。止损440比夜间参考高55元，约等于日收至夜间扩大的50元再加一跳。要求目标净利至少为止损额1.5倍，解得E≥374，故取375。若成本升至200元，门槛升至384，只剩385档。若仓单回升却维持375不动，从375入仍亏150元。若成本超过205元，385及以下都达不到1.5倍，本次放弃。提前失效按当时可得买回差计算，不再获得后续目标收益。
+
+[海证转引上期所6月30日通知](https://m.hicend.com.cn/h5/CommonArticleDetail/15619)列两腿一般持仓保证金11%、限幅9%。[中信期货12月11日公布的14日标准](https://www.citicsf.com/e-futures/content/000205/827475)为两腿各19%、限幅9%。以11日结算价、不抵扣保证金计算，双腿名义额195,300元，按19%占37,107元，若升到24%要多9,765元。16、17日须重核标准。用11日结算作统一压力参照，假定近月涨9%、远月跌9%，两腿再沿各自不利方向走同样幅度一次，385入场的一轮、两轮累计损失约17,452、35,042元，375入场均再加50元。未按最小价位取整，未模拟扩板和实际结算锚变化。临交割挤压或单腿无流动性可能让损失和追加资金更高。
+
+**最强替代仍是空仓。** 为比较同一持有期，固定2月18,965，令1月从19,340升到19,405。卖差亏475元，同数量反向买差仅赚175元。若1月反降到19,165，卖差赚725元，买差亏1,025元。若只空一手2月、按半组成本75元，以上两条路径均亏75元，遇两腿同涨500元则亏2,575元。反向组合买差需溢价再扩30元才回本，还要看到持续去库才值得考虑，当前没有足够证据。空仓在这些情景中损益均为零，也避开追加保证金。
 
 ## 8. 商品期权专项
 
-**甲醇期权暂时不能为期货方案锁定风险。** [MA703 样本](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_CZCE_MA/part-001.json)中 8 份有 6 份成交。以日结 3194 最近的 3200 档为例，Wind 认购、认沽 IV 分别为 34.31%、34.12%，均值约 34.22%。[同月 20 个结算收益](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-002.json)样本标准差乘 √252 为 27.98%。最接近 −0.25 的认沽 Delta 为 −0.1887，距离 0.0613 超过 0.05，不报标准偏斜。更关键的是，样本到期日写为 2027 年 2 月 11 日，落在[国务院办公厅 11 月 5 日公布的 2 月 5—13 日春节假期](https://www.zhangye.gov.cn/zyszfxxgk/zfwj_5652/zfwj/aztfl_8925/zhzw_8927/202611/t20261116_1607507.html)内。未核得交易所调整后的日期，不能沿用该剩余期限给期权估价，也不能靠两种波动率之差卖波动。
+**沪铝看跌期权保护的是绝对价格下跌，不能替代月差。** [12月11日AL2702期权](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_SHFE_AL/part-001.json)为2027年1月25日到期的美式期权，14份样本中12份有成交。按期货结算19,365选19,400执行价，认购、认沽IV分别19.11%、20.20%，均值19.66%。[同一标的11月16日至12月11日](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)20个单日结算收益按样本标准差乘√252，年化17.35%，最近五日15.24%。价格跌得急，波动率买方仍需未来振幅足够覆盖权利金。
 
-原油能较清楚地展示方向判断与权利金的冲突。[SC2702 日终抽样](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/options_INE_SC/part-001.json)有 10 份、9 份成交。按结算 573.5 最近的 570 档，认购、认沽 IV 均值 41.72%，[同月 20 日实现波动](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/market_state/part-012.json)为 31.99%。610 购与 520 沽的 Delta 为 +0.2678、−0.2704，两翼均合格，购减沽 IV 为 43.05%−43.07%＝−0.02 个百分点。该期限样本没有明显看跌倾斜。夜末标的已降至 547.6，日盘平值和两翼不能照搬。
+本篇对稀疏商品样本采用较严的0.03容差。按绝对Delta距0.25不超过0.03筛选，20,200认购为0.2337，18,000认沽为−0.2038，18,600认沽为−0.3248，两只认沽均不合格。下方18,600认沽IV 22.71%高于上方20,000认购18.86%，只能描述不同执行价的报价，不报标准25Delta风险逆转，也无法仅凭这一到期月推断期限结构。若放宽至0.05，18,000认沽可入样，以20,200认购减该认沽得到18.53%−23.81%=−5.28个百分点。换容差才有结果，故不把它当作独立的方向证据。
 
-**以 SC2702P550 测试买入保护的成本。** 日收 24.15 元/桶、结算 21.95，两者都早于夜盘跌势。按[上海国际能源交易中心 2021 年 6 月原油期权合约](https://www.ine.cn/upload/20210611/1623405556554.pdf)，每手 1000 桶、美式行权。按样本 2027 年 1 月 13 日到期，与一月倒数第 13 个常规交易日相符。以 547.6、该档日盘 IV 42.16%、剩余 32 日，采用 1200 步期货美式二叉树、年利率假设 1.5%，得到约 28.50 元/桶的理论参考。下表为 12 月 16 日剩余 28 日时的模型价值，非市场报价。
+夜盘后19,000认沽（AL2702P19000）已从略虚值转为略实值。11日14:59:56.501买卖450/456元，日结389、日收456，成交4,234手，IV 20.94%、Delta −0.4216。旧卖价不能移到夜盘。用零利率Black期货模型近似美式期权，按365日、波动率21%和夜间标的18,965，余44日估值约570元/吨，Delta约−0.496。模型忽略利率、跳跃和提前行权摩擦。
 
-| 退出标的，元/桶 | IV 降至 32% | 维持 42.16% | 升至 52% |
-|---|---:|---:|---:|
-| 520 | 37.53 | 42.69 | 47.96 |
-| 547.6 | 20.60 | 26.75 | 32.69 |
-| 575 | 9.82 | 15.55 | 21.30 |
+假设17日入场时标的仍18,965，余39日模型价约537，按最多支付540元/吨另预留往返费用、滑点及资金成本共15元/吨，22日剩34日重估。下表为一手5吨的净损益，人民币元，按每种情景重新定价。
 
-假设总成本另加 1—3 元/桶（双边价差、滑点、费用及持有成本），净损益等于表值减实际权利金和成本再乘 1000。若按理论价 28.50 买入，若标的平盘、事件消退使 IV 降至 32%，约亏 8900—10900 元/手。即便跌至 520，若波动回落，支付的权利金加成本仍须低于 37.53 才盈利。到期每桶毛支付为 max(550−到期标的价，0)，与中途估值分开。行权转成期货后另有保证金风险。没有可确认的事件幅度和同步报价，暂不买入，也不裸卖以承受跳空。
+|22日AL2702|IV回落至16%|IV维持21%|IV升至26%|
+|---:|---:|---:|---:|
+|18,465|+690|+1,191|+1,717|
+|18,965|−837|−260|+317|
+|19,465|−1,839|−1,306|−754|
+
+即使标的跌200至18,765，若事件后IV掉到16%，估值只剩约497元/吨，买方仍亏289元/手。该路径允许的买价约482元/吨。若持至到期，按相同成本假设，净损益为5×[max(19,000−到期标的价，0)−555]元，平衡点18,445，期权本身最差损失含预算2,775元，不含行权后期货敞口。基准方案只看到22日。没有覆盖时间损耗的独立事件优势，也不卖出看跌承担跳空风险。
 
 ## 9. 下一合法交易窗口风险地图
 
-[郑商所 2025 年 12 月 17 日休市通知转载](https://info.texnet.com.cn/detail-1062304.html)、[能源中心休市安排](https://www.ine.cn/services/calenderandholidays/holiday/)及当批交易日历对应的下一窗口为 **12 月 14 日周一 09:00**，甲醇和原油接续已发生的夜盘。甲醇 23:00 已停止交易，原油继续至次日 02:30。两者不能视为同刻定价。
+**下一观察窗口是12月14日周一09:00日盘，沪铝此时只观察。** 按[上期所交易时段](https://www.shfe.com.cn/services/calenderandholidays/tradinghours/)与[2026年休市表](https://www.shfe.com.cn/services/calenderandholidays/holiday/)，11日21:00至12日01:00的沪铝夜盘归14日。铝月差较日收已扩大50元，隔夜判断必须以此为起点。
 
-[新华社 12 月 12 日 04:35 收盘报道](https://www3.xinhuanet.com/20261212/54cf862f174547bf8ada2ab1c5fb7437/c.html)给出的 11 日纽约一月原油为 77.20 美元/桶，跌 5.75%，布伦特二月为 84.77 美元/桶，跌 6.00%。[路透 11 日报道](https://www.reuters.com/world/middle-east/oil-falls-after-us-house-vote-curb-iran-war-netanyahu-ouster-2026-12-11/)列出降温预期及需求担忧。海外整日变动与国内夜盘部分重叠，不能把跌幅再扣一遍。没有同步汇率、品级和运费，无法由布伦特直接推出 SC 开盘价。若政策逆转或运输中断造成跳空，第 7 章条件不成立就不追。
+[世铝网12日06:30转列的伦敦11日电子盘](https://market.cnal.com/lme/2026/12-12/1797028201673711.shtml)三月铝收2,755.5美元/吨，跌7.5美元。海外跌势较温和，但没有上海01:00时刻的同口径伦铝报价，不能推算关盘后增量。若汇率或海外供给冲击令2月先跌，1月仍紧，月差会进一步扩大。
+
+[证券时报12日07:41转新华社](https://www.stcn.com/article/detail/4378530.html)报11日纽约1月轻油收77.20美元/桶、跌5.75%，伦敦2月布伦特收84.77、跌6.0%。上海2月原油已在02:30回落到547.6元/桶。这些全日跌幅时间重叠，不能推断上海关盘后又跌6%。若航道风险重燃，能源和化工空头可能同时遭遇跳空。不同品级、税费、运费、汇率未对齐，不按内外价比建立套利。
 
 ## 10. 未来24小时／7天事件
 
-| 北京时间 | 可能改变行动的结果 |
+**最早能改变沪铝仓位的是交割前后连续两天的仓单与新一期社库。** 未来24小时涵盖周日，未核到能满足这组条件的例行发布。航运中断、临时风控或交割规则调整一旦公布，先重估敞口。
+
+|北京时间|什么结果会改变判断|
 |---|---|
-| 至 13 日 22:57 | 观察海湾装运中断、国内雨雪封路和运费。仅有政治表态不足以确认供货恢复，若有实际运输中断则暂停空头计划 |
-| 14 日 09:30、15 日 10:00 | [国家统计局 2026 发布安排](https://www.stats.gov.cn/sj/fbrc/bnxxfb/)列上旬生产资料价格和 11 月工业、能源、地产数据。若化工价格强且终端改善，削弱需求疲弱解释。旬均价不能匹配周五时点基差 |
-| 14 日内 | [上海航交所 2025 年 12 月 5 日公告](https://www.sse.net.cn/cninfo/notice/index/202512/t20251205_1411580.jsp)安排更新欧线指数。若较 2268.80 回落，削弱一月高溢价依据。同日为按郑商所第十个交易日规则推算的 MA612 最后交易日，避开临近交割的异常价差 |
-| 16 日前后 | 按隆众周频留意华东库存和外轮到港，具体发布时间未确认。华东转降且到港持续受阻比全国单独去库更不利于空头 |
-| 16 日 23:30 | [EIA 周报日程](https://www.eia.gov/petroleum/supply/weekly/schedule.php)为美国东部周三 10:30。若商业原油去库且成品同降、近端升水仍扩，降低油价下跌延续判断。不为等待数据延长甲醇持仓 |
+|14日，SCFIS欧洲线发布日|按第4章用实际首期倒推余两期。涨到2,500仍需要后续大幅提价，若贴近或超过2,878，12月空头的安全垫明显缩小|
+|15日10:00，[国家统计局工业生产及投资数据](https://www.stats.gov.cn/sj/fbrc/bnxxfb/)，当日亦为[AL2612最后交易日](https://github.com/farfromexact/China-Commodities-Engine/blob/a4914369983c7700cd5045065bd28ee6ffd5ea1e/data/chat/contract_meta/part-001.json)|铝产量若强而加工需求偏弱，只提高转仓单的可能性。若钢材需求回暖并见疏港回升，降低黑色偏空判断|
+|16、17日日盘及18日周报|按第7章核仓单与社库。18日查新增库存是否仍集中在两库，若库存继续只增在非仓单部分，降低对快速收敛的信心，不再新开。同期用下一次油厂压榨和豆粕提货核验供给收缩|
+|16日23:30，[美国能源信息署常规周报](https://www.eia.gov/petroleum/supply/weekly/schedule.php)|若原油与馏分油从同增转为同降、国内1月溢价同时扩大，放弃仅靠海外累库追空的解释|
+|18日09:00及21:00|上期所11月27日公告的[瓦楞原纸期货](https://www.shfe.com.cn/publicnotice/notice/202611/t20261127_834270.html)和[期权](https://www.shfe.com.cn/publicnotice/notice/202611/t20261127_834271.html)分别挂牌。首日先看深度与买卖价差，不能套用纸浆的波动历史|
 
 ## 11. 最终行动四行
 
-A. **继续空仓**，MA703 夜末 3057 离低点近，沿海供应又有反向风险。  
-B. 榜 1 只在 14 日日盘反弹失败且两段月差满足第 7 章时考虑空 MA703，缺一则放弃。  
-C. 观察 16 日前后华东库存与到港，若同步转紧则撤销空头假设。  
-D. 回避交割月 MA612、期限有疑问的甲醇期权，以及把国外整日跌幅重复计入的 SC2702 追空。
+A. **继续空仓**，沪铝两库增货尚未带来可交割供给改善。  
+B. 只保留榜1，16或17日满足第7章仓单、社库和375—385元/吨同步价差条件，才考虑空AL2701、多AL2702各一手。  
+C. 14日核欧线首期，18日看沪铝分仓周表，若新增库存仍集中且没有注册，继续防范近月挤压。  
+D. 回避追空近月原油、按旧报价买沪铝看跌和把不同月份的铜升水直接做成套利。
