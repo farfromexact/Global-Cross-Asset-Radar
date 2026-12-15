@@ -1,167 +1,159 @@
-# 全球跨资产 Radar｜实际利率下降，长债还有多少上涨空间？
+# 全球跨资产 Radar｜美债反弹，为什么持有成长股的风险反而变大？
 
-北京时间信息截点为 2026 年 12 月 15 日 08:38。日盘取中美各自 12 月 14 日收盘，国内已结束的夜盘归属 15 日。使用 [China-Equity-Engine](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/chat/radar_manifest.json) 提交 `9e8d064b1cacb3febd322cbdfa11f2059f8c2c14` 和 [China-Commodities-Engine](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/radar_manifest.json) 提交 `fc1fcf413fd30e74c89f8d3f04248661b12daa00`。公开原件于 15 日 08:39—08:57 查阅，动态页只用截点前的已完成观测。
+北京时间 2026-12-15 17:12 信息截点。使用 [China-Equity-Engine](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/radar_manifest.json) `9a84e0e6df290cb6069a3ca504e81c11cf869ca0` 和 [China-Commodities-Engine](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/radar_manifest.json) `23b98381268258b21b94ceaabbd364ea3abda39b`。仓内为 Wind 及标明的模型数据。公开资料于北京时间 12 月 15 日 17:14–17:30 查阅，限截点前可见内容，下文时刻均为北京时间，另标当地时间者除外。
 
 ## 1. 结论
 
-**继续空仓。** 未来两个美股常规交易日，最值得重新定价的是美国长期国债 ETF（TLT）。[美国财政部名义曲线](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv)与[实际曲线](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv)显示，十年利率一周降 15 个基点，其中 11 个来自实际利率。长债已经反弹，[TLT 正式收盘](https://api.nasdaq.com/api/quote/TLT/info?assetclass=etf) 82.34 美元，离可比前高只有约 0.14 美元。即使今晚核心 PPI 偏弱，直接上涨也没有合算的买点。仅在数据偏弱、价格先回落又企稳时复核，触及或跌破 81.76 或核心不弱即取消。对不追价的判断强于对利率方向的判断。
+**继续空仓。** 未来 1–5 个交易日，先看信用与市场参与度能否跟上国债反弹。美国[十年实际利率](https://fred.stlouisfed.org/series/DFII10)在 7–11 日降了 10 个基点，[高收益债利差](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)却扩大 17 个基点。中国最值得复核的是中证500相对沪深300，今天的[两腿收盘价](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_daily/trade_date=2026-12-15/part-8c8109283a250d99be17.parquet)已经吃掉一部分空间。暂不追价，确信度中等。16 日收盘若同业比较仍占优，再按新价核算，优势消失就撤回偏好。今晚先看美国生产者价格数据后美元、利率和股票广度是否同向。
 
 ## 2. 全球仪表盘
 
-美债为美东 14 日约 15:30 的平价曲线，比较 11 日和 7 日。利率为年率，变化为基点。盈亏平衡通胀用同期限名义减实际近似，包含流动性及风险补偿。
+**美元走强与风险资产承压相互印证，长端收益率下行却没有令信用和科技股同步修复。** 美元资产以 14 日纽约交易日为准，日、周基期为 11 日与 7 日。见[当日跨资产原行](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-14/part-6ace46a005b9b723dffd.parquet)、[上日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-11/part-3a021ccb52f8515a5a5d.parquet)、[上周](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-07/part-1fdbfe1dc4d0b2aba2e0.parquet)，15 日 15:22–15:23 取得。海外换日按源日，下面的亚洲收盘单列。
 
-|期限或利差|14 日|日变 / 周变|含义|
+|指标|最近可核值|日 / 周变化|如何读|
 |---|---:|---:|---|
-|美国 2 年 / 5 年|4.72% / 4.70%|−2 / −7，−3 / −14|中段降得更快|
-|10 年 / 30 年|4.86% / 5.24%|−2 / −15，−2 / −13|长端仍需较高补偿|
-|10 减 2 / 30 减 2|14 / 52 基点|0 / −8，0 / −6|周内变平|
-|5 年 / 10 年实际|2.63% / 2.78%|−1 / −10，−1 / −11|真实资金价格回落|
-|5 年 / 10 年通胀补偿|2.07% / 2.08%|−2 / −4，−1 / −4|通胀重估只占部分|
+|美债 2 / 5 / 10 / 30 年|4.72 / 4.70 / 4.86 / 5.24%|−2 / −3 / −2 / −2 bp，周 −7 / −14 / −15 / −13 bp|[财政部曲线转引](https://www.econlearn.org/economy-today/treasury-yields)，[5 年](https://fred.stlouisfed.org/series/DGS5)及[30 年历史](https://fred.stlouisfed.org/series/DGS30)。10−2 为 14 bp，30−2 为 52 bp，周收窄 8、6 bp|
+|十年实际 / 隐含通胀|2.78 / 2.08%|日各 −1 bp，周 −11 / −4 bp|[14 日 TIPS 曲线转引](https://spotthemoney.com/rates/tips/)，名义减实际为近似盈亏平衡通胀|
+|美元指数 / 美元兑离岸人民币|105.9195 / 6.6983|+0.40 / +0.19%，周 +1.21 / +0.46%|离岸人民币相对抗跌，人民币计价商品受部分缓冲|
+|欧元兑美元 / 美元兑日元|1.07680 / 161.65|−0.38 / +0.25%，周 −0.57 / +0.62%|日银东京 17 时买卖中点，[14 日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261214.pdf)、[11 日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261211.pdf)、[7 日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261207.pdf)|
+|标普500 / 纳斯达克100|6984.58 / 25951.63|−1.15 / −1.37%，周 −3.29 / −1.90%|[纳指公司历史](https://indexes.nasdaq.com/Index/History/NDX)，[路透收盘稿，15 日 08:20 转发](https://www.klsescreener.com/v2/news/view/1842711/wall-street-indexes-fall-1pct-as-ai-concerns-persist)费城半导体跌 3.10%，纽交所新高 38、新低 402|
+|韩国综合 / 日经225|5010.04 / 58198.21|−2.36 / −0.83%，周 −5.97 / −3.02%|[15 日 15:25 亚洲记录](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-15/part-e5cff380cd8d424d27d9.parquet)，周比[8 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-08/part-d8f4ce343ecac83a4f34.parquet)。跨区承压，不能仅归因芯片|
+|COMEX 黄金 / 铜连续|3686.5 美元/盎司，5.2995 美元/磅|−1.78 / −3.44%，周 −3.13 / −4.97%|金铜同跌削弱避险全面启动的解释，连续价仅作背景|
+|NYMEX WTI 连续|77.31 美元/桶|+0.47%，周 −4.83%|[路透 14 日结算报道](https://uk.marketscreener.com/news/oil-rebounds-from-four-month-lows-on-fear-of-more-houthi-attacks-ce7850d9dd8af421)的 WTI 77.52、布伦特 84.78 另列，不接续连续收盘|
+|股票与债券波动率|VIX 24.61，[MOVE 92.36](https://ca.investing.com/indices/ice-bofaml-move-historical-data)|VIX +5.85%，MOVE +5.45%|风险对冲同时变贵。两者均无持有人方向信息|
 
-|汇率、权益与风险|参考值|日变 / 周变|时点和判断|
-|---|---:|---:|---|
-|[美元指数](https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1d&range=1mo)|105.93|+0.40% / +1.23%|14 日供应商日线，[纽约尾盘报道](https://finance.eastmoney.com/a/202612153955128346.html) 105.92，时点略异|
-|[欧元兑美元、美元兑日元](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261214.pdf)|1.0768 / 161.65|−0.38% / −0.57%，+0.25% / +0.62%|东京 17 时买卖中值，对[11 日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261211.pdf)及[7 日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261207.pdf)|
-|[美元兑离岸人民币](https://finance.eastmoney.com/a/202612153955128346.html)|6.6983|+0.0123 / 周值未核|15 日 07:29 报道纽约尾盘，人民币偏弱|
-|[标普500](https://apnews.com/article/e3bcc15def76e6735c90f45b11f08d9e)、[纳斯达克综合](https://api.nasdaq.com/api/quote/COMP/info?assetclass=index)|6,984.58 / 23,308.75|−1.15% / −3.29%，−1.18% / −2.17%|美东 16 时。标普编制方动态表未完整读出，以美联社收盘与[历史序列](https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=1mo)互核|
-|[费城半导体](https://api.nasdaq.com/api/quote/SOX/info?assetclass=index)、[罗素2000](https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?interval=1d&range=1mo)|8,886.08 / 2,620.58|−3.07% / −1.18%，−0.97% / −3.84%|芯片当日领跌，小盘周跌更深。没有全美逐股广度，不推全面强平|
-|[九日](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv) / [三月波动率](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv)|25.27 / 25.06|+1.98 / −0.11，+0.84 / +1.26 点|14 日短端略倒挂，周前差距更大|
-|[美债 MOVE 二手序列](https://macromoveanalytics.com/volatility/move-index)|92.36|日 +5.44%，周值未核|债价反弹仍伴随利率风险|
-|[美国高收益](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2) / [投资级 OAS](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM)|380 / 99 基点|+4 / +25，+2 / +5|可核至 11 日，风险溢价反而上升|
-|[WTI 一月](https://www.cnfin.com/dz-lb/detail/20261215/4508883_1.html) / [二月黄金](https://uk.marketscreener.com/news/gold-falls-on-dollar-strength-higher-energy-prices-stir-hawkish-fed-bets-ce7850dedb88f023)|77.52 美元/桶，3,689.60 美元/盎司|+0.41% / −4.99%，−1.45% / −2.52%|14 日美盘结算，周内油金均跌，一月原油当日小幅回升|
+**一处会改变判断的前值。** 仓内 VIX 11 日为 26.23，与[10 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/cross_asset/trade_date=2026-12-10/part-11e212759a6f80b3aab3.parquet)重复，照此会算成 −6.18%。[Cboe 经 FRED 发布的 11 日值](https://fred.stlouisfed.org/series/VIXCLS)及[两日收盘记录](https://ca.investing.com/indices/volatility-s-p-500-historical-data)支持 23.25→24.61，故用 +1.36 点。即使剔除 VIX，纽约新低与信用利差仍支持谨慎。15 日[路透亚盘](https://au.investing.com/news/economy-news/dollar-at-oneyear-high-pressure-ahead-from-central-bank-rate-moves-4833718)美元指数一度过 106，欧元 1.0733、日元 161.83，均非 17:12 同步报价。
 
-中国部分以[14 日现货](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/index_daily/trade_date=2026-12-14/part-25f99fb1d45ec10331d3.parquet)和[12 月期指基差](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/futures_basis_spread/trade_date=2026-12-14/part-477e9274c59dc36b9afa.parquet)为准，基差为期货收盘减现货。[Wind 近月 IV](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/analysis/option_expiries/trade_date=2026-12-14/part-ded9488186ebe96f5fc4.parquet)为 18 日到期最近现货执行价的配对均值。
+**中国收盘有明显分层。** [15 日现货](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/index_daily/trade_date=2026-12-15/part-ac92909773405e7d0513.parquet)及[基差](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_basis_spread/trade_date=2026-12-15/part-2e4cc2135f780538cde9.parquet)以 15:00 收盘计算，另列[期指结算与量仓](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-001.json)，商品仓[17:01 修订](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-006.json)，权益仓 IM 结算于 17:02 补入。点数，基差为期货收盘减现货。两仓 16 份期指的收盘、结算、成交、持仓一致，近月基差率经小数转百分数一致。权益仓对昨收，商品仓对昨结。
 
-|市场|收盘|日 / 五日 %|12 月基差点 / 平值 IV|
-|---|---:|---:|---:|
-|上证50|2,795.67|−0.14 / −0.94|IH −7.87 / HO 10.81%|
-|沪深300|3,998.25|+0.21 / +0.10|IF −8.45 / IO 14.50%|
-|中证500|6,522.50|+0.55 / +2.64|IC −9.50 / 无同标的中金所期权|
-|中证1000|6,173.74|+0.62 / +3.24|IM −6.14 / MO 28.62%|
+|现货|收盘 / 日涨跌|12 月期指收 / 结|基差|[12 月期权 Wind 平值 IV](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/analysis/option_expiries/trade_date=2026-12-15/part-f7d3c83a1947fc22eef8.parquet)|
+|---|---:|---:|---:|---:|
+|上证50|2777.92 / −0.64%|IH2612 2770.8 / 2774.42|−7.12|HO 2800，10.465%|
+|沪深300|3991.33 / −0.17%|IF2612 3986 / 3990.71|−5.33|IO 4000，15.46%|
+|中证500|6556.75 / +0.53%|IC2612 6558.2 / 6570.68|+1.45|无同标的中金所期权|
+|中证1000|6195.61 / +0.35%|IM2612 6199.4 / 6208|+3.79|MO 6200，28.76%|
 
-[中金所 2027 年 3 月国债期货](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/treasury_futures/part-001.json)两、五、十、三十年 TS / TF / T / TL 收 102.872、107.240、110.665、119.830，较昨结 +0.030、+0.075、+0.105、+0.310 净价点。没有同一最便宜交割券和转换因子对照，不换算成收益率变化。[14 日回购，15 日 07:34 刷新](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/funding/part-001.json)中，存款类 DR001 / DR007 为 1.2307% / 1.2811%，银行间 R001 / R007 为 1.2514% / 1.3196%，交易所 GC001 / GC007 为 1.030% / 1.275%。七天三者日变 +0.33、+0.44、−0.50 基点，五日 −0.14、+0.79、0。R007 超 DR007 仅 3.85 个基点，看不出广泛融资挤压，也不能据此推断央行净投放。
+[国债期货 15 日 15:15 收盘](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/treasury_futures/part-001.json)，按 2027 年 3 月合约、每百元面值净价计，TS、TF、T、TL 分别 102.882、107.250、110.695、119.900，较昨结 +0.014、+0.030、+0.045、+0.140 点，持仓各减 207、1474、4680、2718 手。价格普涨伴随减仓，不据此推断新增长久期买盘。缺最便宜可交割券与 DV01，点数不能当收益率基点。
+
+[回购 14 日收盘，15 日 07:34 生成](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/funding/part-001.json)，DR001/007 为 1.2307%/1.2811%，日变 −1.16/+0.33 bp，R001/007 为 1.2514%/1.3196%，日变 +0.02/+0.44 bp。银行间七天差 3.85 bp，交易所 GC001/007 为 1.030%/1.275%（−4.5/−0.5 bp）。没有同日资金骤紧的直接证据，也不能借此认定 15 日有资金流入股票。
 
 ## 3. 当前定价与关键分歧
 
-**长端下行能否直接解释成宽松？** [美联储 12 月 9 日决定](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)加息 25 个基点至 4.00%—4.25%，[预测表一](https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20261209.pdf#page=2)今年、明年、后年政策利率中位数为 4.1%、4.6%、4.1%。这是委员判断。[纽约联储 ACM Daily 工作表](https://www.newyorkfed.org/medialibrary/media/research/data_indicators/ACMTermPremium.xls)中，4 日至 11 日拟合十年零息利率 4.9773% → 4.9065%，期限溢价 62.95 → 55.81 基点，预期短率部分只从 4.3478% 变为 4.3484%。模型把这一周的下降几乎全放在期限溢价上。14 日同版分解未取得，不能与另一周的实际利率分解相加。若核心价格走弱而长端升、曲线变陡，优先检查期限补偿重建。
+**先区分避险买债与融资条件真正放松。** [联储 12 月 9 日决议](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2)加息 25 bp 至 4%–4.25%，[预测表](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm)对 2027 年底的官员中位数为 4.6%，不能当市场共识。7–11 日十年名义利率下行 13 bp，高收益债 OAS 从 363 升至 380 bp。两者久期不同，不能直接相加估企业融资成本。若这轮反弹真能改善融资，信用利差应回到 363 bp 一带，股票新低也应明显收敛。若实际利率反升过 7 日的 2.89% 且利差继续扩张，成长股将同时承受贴现和融资压力。这两个基准是上周起点，未校准成买卖线。[联储十年期限溢价模型](https://fred.stlouisfed.org/series/THREEFYTP10)只到 4 日的 90.48 bp，无法据此分解 14 日行情。
 
-[美国财政部拍卖记录](https://www.treasurydirect.gov/TA_WS/securities/announced)列 7、8、10 日拍出的三年、十年和三十年券分别 580、390、220 亿美元，中标 4.819%、4.977%、5.300%，投标倍数 2.74、2.64、2.57。15 日合计 1,190 亿美元是已定价的毛交割量。若交割后美元融资偏紧且长端回吐，才有新的压力证据。美元走强既可能来自高息持有收益，也可能来自风险收缩。没有同步远期点，无法把名义利差当作可锁定套息。离岸人民币走弱还会缓冲美元商品下跌对进口成本的利好。
+以联邦基金目标中点对[欧洲央行 10 月 29 日存款利率 2.50%](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html)及[日银 10 月 30 日隔夜目标 1.25%](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf)，年差 162.5、287.5 bp，按 7/365 静态仅约 3.1、5.5 bp。欧日央行各一次意外足以抵消这点息差。缺实际掉期点及基差，不把政策差认作可锁定收益。
 
-**能源价格下跌是否已足够消除通胀风险？** [12 月 10 日美国 CPI](https://www.bls.gov/news.release/archives/cpi_12102026.htm)显示 11 月总项环比 −0.1%、同比 +3.7%，能源环比 −4.6%，核心仍 +0.2%。[WTI 一月](https://query1.finance.yahoo.com/v8/finance/chart/CLF27.NYM?interval=1d&range=1mo)减[二月](https://query1.finance.yahoo.com/v8/finance/chart/CLG27.NYM?interval=1d&range=1mo)由 7 日 0.94 收至 14 日 0.64 美元/桶。按[汽油](https://query1.finance.yahoo.com/v8/finance/chart/RBF27.NYM?interval=1d&range=1mo)和[取暖油](https://query1.finance.yahoo.com/v8/finance/chart/HOF27.NYM?interval=1d&range=1mo)一月报价估算，3∶2∶1 裂差为 14 × (2 × 2.3373 + 3.1581) − 77.52 = 32.14 美元/桶，11 日为 33.85。14 日的[二月油 76.88](https://query1.finance.yahoo.com/v8/finance/chart/CLG27.NYM?interval=5m&range=1d)、[一月汽油](https://query1.finance.yahoo.com/v8/finance/chart/RBF27.NYM?interval=5m&range=1d)和[一月取暖油](https://query1.finance.yahoo.com/v8/finance/chart/HOF27.NYM?interval=5m&range=1d)取下一交易时段供应商快照的 previousClose，历史比较用同一合约日线，未计运费和收率差异。
+**油运受扰如何传到通胀，关键在到岸库存。** [IEA 12 月 11 日月报](https://www.iea.org/reports/oil-market-report-december-2026)显示 11 月供应环比降约 230 万桶/日，全球观测库存少 3800 万桶，但水上少 9500 万桶，陆上反多 5700 万桶，布伦特近月升水收窄。[美国 EIA 12 月 9 日](https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm)截至 4 日商业原油周增 236.1 万桶至 4.24555 亿桶，战略储备降 338.6 万桶，合并反降 102.5 万桶。汽油、馏分油各增 441.5、589.4 万桶，[开工率](https://www.eia.gov/dnav/pet/pet_sum_sndw_dcus_nus_4.htm)升至 97.2%。[EIA 14 日市场表](https://www.eia.gov/TODAYINENERGY/prices.php)列 11 日美湾 LLS 裂解约 22 美元/桶，日降 3.1%。
 
-[EIA 12 月 9 日周报](https://ir.eia.gov/wpsr/summary.txt)截至 4 日原油商业库存增 240 万桶至 4.246 亿桶，汽油和馏分各增 440 万、590 万桶。炼厂开工 97.7%，四周产品供应仍同比增 1.4%。高负荷生产也会累库。布伦特二月 84.78 美元与 WTI 一月月份不同，地缘和航道风险不能用两者相减定价。国内[77 品种结算筛选](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/radar_screen.json)中能源化工日变中位数 −3.69%，但[上海原油 SC2702](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/night/part-020.json)日收 546.4 到 02:30 仅再跌 3.1 元/桶。若馏分转去库且月差扩大，低通胀交易应降级。
+[15 日 15:48 路透盘中](https://in.marketscreener.com/news/oil-slips-on-surplus-concerns-even-as-saudi-arabia-cuts-output-ce7850dedc81f323)布油与 WTI 为 84.83、77.49 美元，仅取价位，报道涨额与上列前结不合。[上海原油 SC2701/2702](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/futures/part-005.json)结算 559.3/543.8 元，近月贵 15.5 元。地区紧张与美国补库可并存。若成品转去库、裂解走强、近月升水扩大，再提高通胀冲击权重。海外同月同步价差外部检索未获得可靠数据，不能从两地异时价格做套利。
 
 ## 4. 统一机会榜
 
-|候选工具与方向|14 日美东常规收盘、观察期|五项评分及总分|现价判断|
-|---|---|---|---|
-|多美国长债 ETF TLT|82.34 美元，至 16 日美东 15:45|总分留空，前高调整后空间不足，反向回落路径未经支持|只复核，不追|
-|多美国中期国债 ETF IEF|[92.035 美元](https://api.nasdaq.com/api/quote/IEF/info?assetclass=etf)，同一窗口|总分留空，缺中段独涨的触发依据|期限溢价反弹时相对占优|
-|买黄金 ETF GLD 2027 年 3 月 335/360 看涨价差|标的 [335.38 美元](https://api.nasdaq.com/api/quote/GLD/info?assetclass=etf)，同一事件窗口|总分留空，两腿缺同步时间且温和上涨也可能亏损|不同驱动的替代，见第 6 章|
+按研究价值排序。以下只比较新仓，空仓为表外基准。参考均为[15 日 15:00 收盘](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_daily/trade_date=2026-12-15/part-8c8109283a250d99be17.parquet)，每组各一手，计划观察未来 1–5 个交易日。五项依次为逻辑、赔率、催化、价格、拥挤，上限 25、25、20、15、15。
 
-逻辑上长债直接承接实际利率回落，赔率和当前价格却最受前高约束。PPI 与零售提供催化，期限溢价已经压缩，缺少可验证的拥挤解除证据。IEF 同属利率风险。拿掉整个债券方向，黄金有独立的储备需求，却在实际利率下行时仍跌，美元和期权成本两道障碍都在。A 股承接也未确认。表中排序表示复核顺序，无法从保本门槛推断胜率。
+|候选工具与方向|参考价|五项判断及总分|吸引力与行动|
+|---|---:|---|---|
+|中盘相对大盘，多 IC2701、空 IF2701|6494 / 3954|同业占优，前高余量窄，待扩散，基差修复过快，移仓混杂。两状态所需胜率无依据，总分留空|先观察，拒绝按现价追入|
+|中证1000相对大盘，多 IM2701、空 IF2701|6144.4 / 3954|近期有韧性，回吐仍可亏，待外围行业参与，折价优势小，增仓方向未知。缺持续性与赔率依据，总分留空|替代观察，暂不建仓|
 
-## 5. 最多三张完整研究／交易卡
+500 相对 300 的同业优势在两个起点都成立，1000 的行业外参与度偏弱。海外新低偏多使我更重视两腿的残余方向风险，未提供中国中盘上行的独立确认。剔除权益风险后，欧线运价具独立交割机制，但[EC2612 收 2853.5](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/futures/part-004.json)，对[已定的 2497](https://www.sse.net.cn/index/scfisTrace)，余两次均值要到 3031.75。下一次发布还在 21 日，五日内无法锁定最后一期，不能用到期盈利替代同期退出价。长债与黄金则可能同时受实际利率回升打击。
 
-**TLT 的剩余空间太小，最顺利的利率路径反而买不到。** [iShares 12 月 11 日资料](https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf)显示，跟踪剩余期限超过二十年的美国国债，有效久期 14.97，平均到期 26.04 年，组合到期收益率 5.34%。[近二十日未复权价格](https://query1.finance.yahoo.com/v8/finance/chart/TLT?interval=1d&range=3mo&events=div)最高 82.81 在 11 月 25 日，跨过 12 月 1 日每股 0.325283 的除息。用当日调整收盘与原收盘之比，82.81 × 81.91209 / 82.24 ≈ **82.48**。这只是已有价格阻力的可比估计。
+## 5. 研究卡｜买中盘、卖大盘还剩多少空间
 
-|检验|每股美元，持有至多跨一夜|
-|---|---|
-|信号与顺序|北京时间 15 日 21:30 看美国 11 月最终需求剔食品能源 PPI 季调环比，低于[12 月 14 日世界黄金协会转引彭博调查表第 5 页](https://www.gold.org/download/file/21479/WMM_14_Dec_2026_False_claims.pdf#page=5)的 +0.2% 才重估。总项预期 −0.2%，仅能源走低不够|
-|价格与放弃|22:30 后仅看常规盘，原研究区间 81.90—82.10 围绕 14 日开盘 82.11 下方，保留离当日低点 0.14 的主观缓冲。至少两根五分钟线结束，后者收盘在合算区间且不低于前一根，再核下一笔卖价也在区间内。若数据不弱、从公布至确认期间触及或跌破 81.76，或当天常规盘未出现，放弃。未发生的信号不挂单|
-|目标与退出|回到 82.48 或触及 14 日低点 81.76，最晚北京 17 日 04:45 按可得价退出。若 16 日美国零售剔汽车环比不低于调查的 −0.1%，不再押第二轮走弱，在北京 16 日 22:30 常规盘开盘后以首个可得价退出|
-|持有成本|美元现金全额买一股，无融资杠杆。按来回摩擦 0.08、三个月美债 4.39% 的一夜现金成本约 0.01，合计 0.09，压力 0.12。下一[除息日 18 日](https://www.ishares.com/us/literature/shareholder-letters/isharesandblackrocketfsdistributionschedule.pdf#page=2)在退出之后|
+**不承担这组风险。** 令组合价格 S＝200×IC2701−300×IF2701，单位元。按[合约乘数和时段](https://www.htfc.com/wz_upload/png_upload/20240904/1725431432314230b7a.pdf#page=28)，收盘名义多 129.88 万、空 118.62 万，仍净多 11.26 万。两腿等幅跌 1% 会先亏 1126 元。没有估计贝塔中性。用 1 月合约避开 12 月 18 日到期。
 
-以 1.5 倍为主观最低净盈亏比，入价上限为 (82.48 + 1.5 × 81.76) / 2.5 − 0.09 = 81.958，按整美分取 81.95。原区间只剩 **81.90—81.95**。按 82.34 参照，目标净赚 0.05、计划亏 0.67，目标与止损净比 0.075，保本胜率 93.06%。假定确认后能以 81.95 成交，依次为 +0.44、−0.28，净比 1.57、保本 38.89%，时间到价格不动亏 0.09，跳至 81 亏 1.04。若仅回 14 日高 82.415 且成本 0.12，上限 81.902。若仅回 82.34，上限 81.872，交集消失。
+[14 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_daily/trade_date=2026-12-14/part-0355c742a64ccdc344aa.parquet)至 15 日两腿各贡献 +10080、+1380 元，共 11460 元。扣掉现货变动 8928 元，基差贡献 2532 元，约占 22.1%。[两日基差起点](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_basis_spread/trade_date=2026-12-14/part-477e9274c59dc36b9afa.parquet)分别为 −78.9034、−39.6548 点。假定 300 不动、500 领先 0.20 个百分点（取接近第 8 章 500 对 1000 三日相对收益绝对值的压力尺度），基差不动净得 2223 元，若两腿点数基差退回原位则净亏 309 元。按全程摩擦 400 元反推，至少要领先 0.224 个百分点才持平。IM 替代组相同假设净赚 2078 或净亏 128 元，保本需 0.210 个百分点。小幅领先并不足以稳选工具。
 
-这笔交易要求长期收益率先从参考水平反升约 3.2—3.6 个基点，再迅速转降。若长端不动，利好本身创造不了折价。若上升来自财政期限补偿，可能继续升穿止损。数据后缺连续报价时不判断触发，零售跳空也会越过止损。**保留复核窗口，撤回开仓。**
+以下只检验值不值得等。往返 400 元假设含四次单腿各一跳共 200 元，另留 200 元给手续费、资金与额外滑点，成本翻倍另测。目标取[15 日两腿同时间戳五分钟收盘组合最高值](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_intraday_5m/trade_date=2026-12-15/part-a6661dc6a2b86572bb77.parquet)，失效取 14 日收盘，时间退出取不迟于第五个交易日。这些是近期价格锚，未验证能以两腿同时成交。损益为每组人民币。
 
-[IEF](https://www.ishares.com/us/products/239456/ishares-710-year-treasury-bond-etf)持七至十年美债，久期 6.92。1 股 TLT 与 2 股 IEF 每基点敏感度约 0.1233 和 0.1274 美元，占款 82.34 和 184.07。按相同每股成本，平行降 4 个基点约赚 0.40 与 0.33，升 4 个基点亏 0.58 与 0.69。若中段降 4 而长端不动，则为 −0.09 与 +0.33。以美元计，未兑换人民币。未对冲持有人若同期美元对人民币跌 1%，会损失约 0.82 美元等值的 TLT 本金折算，足以覆盖目标收益。空仓相对现金基准为零。
+|组合|当前 S|回到日内高位，净利|回到前收，净损|时间退出时不动|盈亏比 / 两状态保本胜率|
+|---|---:|---:|---:|---:|---:|
+|IC 对 IF|112600|117180，4180|101140，11860|−400|0.35 / 73.9%|
+|IM 对 IF|42680|46700，3620|34020，9060|−400|0.40 / 71.5%|
+
+两组都不及空仓的零新增风险。若 16 日确认同业优势后才重估 IC 组，要求净利至少等于计划损失，须满足 101140＜S≤108760，成本升至 800 元时上界降至 108360。保持 IF＝3954，前者意味着 IC 在 6436.8 至 6474.8 之间（按 0.2 点取整），直接续涨反而无法参与。在上界入场，目标净赚与计划净损均 8020 元，保本门槛 50%，横盘仍亏 400 元。该区间仅是算术必要条件。若回落源自行业优势消失、先触失效值或确认后已越过目标，取消原假设。以收到验证数据后第一组能同时成交的多腿卖价与空腿买价计算 S，不能沿用 15 日收盘。失效或越过目标优先取消，无顺序记录不认定触发。即使变便宜，也缺少回升概率依据。
+
+用[中金财富 14 日客户表](https://www.ciccfutures.com.cn/bzjjzdtb/93745.jhtml)的 15% 和 10% 作压力参数。IC 组按收盘名义双边约占 37.28 万元，按 15 日两腿结算则约 37.33 万元，不计组合优惠。若从当日结算起多腿连续跌停、空腿连续涨停，忽略取整、以板价再结，较收盘入场一板、两板分别约损 24.81、49.59 万元，含 400 元。跳空、追保及单腿失去流动性会使计划退出落空。海外科技再跌、美元再升且国内中盘补跌时，两个组合都可能受损，不能叠加。
 
 ## 6. 黄金专题
 
-**美元走强和短期去风险，比实际利率下降更能解释这一周。** 纽约黄金 ETF GLD 14 日收 335.38，日跌 1.59%，比[7 日 346.38](https://query1.finance.yahoo.com/v8/finance/chart/GLD?interval=1d&range=1mo)低 3.18%。[国内黄金 AU2702](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/night/part-003.json)从日收 799.68 跌至 02:30 的 792.06 元/克。若市场主要在买实际利率下行或无差别避险，本应看到金、债同涨。风险资产和黄金同跌、美元走强也可能来自流动性需求，缺直接杠杆数据，不能断言被迫卖出。
+**短线更像美元走强下的风险压缩，避险需求仍有局部证据。** 14 日美国实际利率降 1 bp，黄金连续却跌 1.78%。即使不看实际利率，金、铜、科技股同时下跌也不支持资金全面转向黄金。不能仅凭共跌认定强制平仓。[路透 15 日 14:27 观察](https://ca.marketscreener.com/news/gold-prices-climb-with-us-inflation-data-in-focus-ce7850dedf80f723)现货金 3695.36 美元/盎司，脱离前日低位 3653.89，仍未证明趋势反转。
 
-最强反证来自慢资金。[世界黄金协会 12 月 14 日周报第 2、3、19、24 页](https://www.gold.org/download/file/21479/WMM_14_Dec_2026_False_claims.pdf)记录韩国官方持金增 0.35 吨至 104.75 吨，黄金 ETF 流入以欧洲为主。COMEX 管理资金截至 8 日净多 317.2 吨，较 1 日多 29.3 吨，早于此后下跌。11 日 GLD 一个月、三个月期限的平值隐波 27.49%、26.72%，对应 30、90 日历史波动 33.12%、27.19%。[Cboe GVZ](https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv)14 日升 1.11 至 30.58。这些证据支持保留黄金的保险需求，不能证明今天付出的保险费划算。
+[世界黄金协会 12 月 3 日](https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october)所列 10 月央行净买入 40 吨是慢变量。[11 月全球黄金 ETF](https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12?report=november2026)减持约 21 吨，但[12 月 14 日周报，第 19、21、26 页](https://www.gold.org/download/file/21479/WMM_14_Dec_2026_False_claims.pdf#page=19)显示，截至 11 日当周增加 8.8 吨，欧洲增 10.7 吨，北美、亚洲各减 1.1、0.9 吨，其他增 0.1 吨。同期伦敦下午定盘周跌 0.9%。截至 8 日 COMEX 期货净多 487 吨，周增 5 吨由基金减 4、其他增 9 合成。买盘有地区与账户差异，不能与月度央行购金直接相加。
 
-[纳斯达克 2027 年 3 月 19 日 GLD 链](https://api.nasdaq.com/api/quote/GLD/option-chain?assetclass=etf&fromdate=2027-03-19&todate=2027-03-19&limit=300&money=all)标的日期 14 日，335 购报 20.15/20.55，360 购报 9.70/10.00，成交各 142、178 张。买低卖高一比一，跨价差支付 10.85 美元，反向立刻平只有 10.15。腿无同步分钟，以下只作估值。[OCC 标准美式 ETF 期权](https://www.theocc.com/clearance-and-settlement/clearing/etf-options)每张 100 股，到期不计费用的损益为 100 × min(max(GLD−335, 0), 25) − 1,085 美元。保本 345.85，最大收益 1,415，最大净支出 1,085，短腿提前指派可能临时占用现金。
+同一周报的黄金期货 1、3 月期限平值 IV 为 26.73%、26.15%，三个月 25Δ 购、沽约 26.63%、26.67%，差 −0.04 个百分点。只作供应商概览，未见显著看涨溢价。若美元守住 106 且实际利率反升，现货金仍守前低、ETF 申购扩至北美，才提高避险解释权重。若美元和实际利率都回落而金价破低，取消该假设。
 
-以 95 天、年率 4.39%、无分红作欧式近似，由中点反解两腿波动率 26.82% 和 26.06%。估至美东 16 日 15:45，退出扣每股 0.35 半价差合计，往返每腿每边 1 美元，另计权利金两天资金成本。若再加一张[相同到期 TLT 82 沽](https://api.nasdaq.com/api/quote/TLT/option-chain?assetclass=etf&fromdate=2027-03-19&todate=2027-03-19&limit=300&money=all)，报 1.87/1.91，买入占款另加 191 美元。用 SEC 收益率 5.27% 近似连续派息，反推 IV 11.89%，退出扣 0.02 半价差并计双边费用及利息。未精确建模提前行权与离散分红。
+三至六个月看涨价差能降低净支出，也会封住极端上涨收益，横盘降波时净支出仍可能损失。加买长债看涨期权会重复押注实际利率下行。[微型黄金 MGC](https://www.schwab.com/futures/futures-markets)每手 10 盎司，逆向 50 美元即亏 500 美元，另有交割约束。反向追空又面临避险跳涨。外部检索未获得可靠数据为同到期两腿和期货同步定价，暂不选其中任何一种。
 
-|至计划估值时点的假设|黄金价差净损益 美元|再加长债沽后的合计 美元|
-|---|---:|---:|
-|金 +2%、隐波降 3 点，债 −1%、隐波升 1 点|+69|+119|
-|金债平盘、波动率不动|−77|−86|
-|金 −2%、隐波升 3 点，债 +1%、隐波降 1 点|−196|−256|
+## 7. AI 专题
 
-金只涨 1% 且隐波降 3 点，价差仍亏约 11 美元。若金跌债涨，附加保护反会扩大损失。[微型黄金二月合约 MGCG27](https://query1.finance.yahoo.com/v8/finance/chart/MGCG27.CMX?interval=5m&range=1d)前结参考 3,689.60，[每手 10 盎司](https://www.cmegroup.com/content/dam/cmegroup/market-regulation/files/gold-futures-and-options-fact-card.pdf#page=4)，1% 变动约 369 美元，需承受跳空与追保。反手做空又直接暴露于美元转弱和储备买入。等美元回落时黄金能否重新跟上长债，再决定是否值得付波动费。
+**芯片商的增量收入已经转成现金，云厂商多收的现金还追不上机房投入。** 两家财季末不同，以下各自对上年同季，单位百万美元，营业利润率按未四舍五入收入计算。
 
-## 7. AI专题
-
-**供应商已经收到了钱，云厂商的现金回报仍取决于下一轮利用率。** 下面用各自同比相同财季，单位十亿美元，现金资本开支只计现金购建。两家公司财季错开，不能把一个季度的采购与另一个季度的收入逐项配对。
-
-|公司与报告期，去年 → 今年|收入|营业利润|经营现金流|现金资本开支|经营现金流减资本开支|
+|公司、财季|收入|营业利润 / 利润率|经营净现金|现金购建|自由现金流|
 |---|---:|---:|---:|---:|---:|
-|[微软截至 9 月 30 日财季，10 月 28 日发布](https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast)|77.673 → 92.279|37.961 → 45.915|45.057 → 58.000|19.394 → 39.367|25.663 → 18.633|
-|[博通截至 11 月 1 日财季，12 月 9 日 SEC 附件](https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm)|18.015 → 35.442|7.508 → 19.436|7.703 → 14.289|0.237 → 0.945|7.466 → 13.344|
+|[英伟达 11 月 17 日，FY27 Q3 截至 10 月 25 日](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/)|57006→115844|36010→77520，63.17%→66.92%|23750→48253|1637→4422|22089→43777|
+|[微软 10 月 28 日，FY27 Q1 截至 9 月 30 日](https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast)|77673→92279|37961→45915，48.87%→49.76%|45057→58000|19394→39367|25663→18633|
 
-微软 Azure 收入从 22.384 增至 33.165，贡献集团收入增量 14.606 中的 10.781。营业利润率从 48.87% 升至 49.76%，GAAP 净利还受 OpenAI 投资损益从负 30.86 亿到正 2.07 亿美元影响。现金流增长 12.943 仍小于资本开支增量 19.973。若现金开支不降，经营现金流还要增加 **70.30 亿美元**才能回到去年同期的扣投资后水平，相当于本季经营现金流再增 12.1%。若经营现金流不变，现金开支需降至 323.37 亿。这些是保持现金回报不下降的边界。经营资产负债变化及租赁会改变兑现时点，缺少按机房拆分的利用率，不将差额全算作 AI 亏损。
+英伟达按公司自由现金流定义，购建含无形资产，另扣本金支付 24→54。经营现金多 24503，来自净利增 33377，应收和存货分别多占 12469、3325，其余项目合计贡献 6920。数据中心收入约 1076 亿美元。下一季指引 1300 亿美元上下 3%，未假定中国数据中心计算收入。中点环比涨 12.2%，但下季多一周，按 13 周转 14 周折成周均只增 4.2%。若交付与验收推迟，账面收入增长仍可能伴随现金增速走慢。
 
-博通半导体解决方案增量 154.62 亿美元，基础软件增量 19.65 亿，合计解释全部收入增长。AI 半导体收入 223 亿、同比 +245%，倒推约贡献 158 亿增量，超过半导体整体增量，其他芯片合计略降，受披露取整影响。公司下一季 AI 口径指引 260 亿，较本季再增约 16.6%，为管理层目标。网络互连和定制芯片直接受益，软件需看续签和付费席位。设备二线要经过产能利用、扩单、设备验收，数据中心还受并网、供电与折旧约束。若扩建推迟而云端现金差额收窄，上游与云端的股价影响可能相反。
+微软以经营现金减现金购建，未扣非现金租入资产。Azure 收入增长 48%，经营现金多 12943，现金购建却多 19973，自由现金少 7030，降 27.4%。若购建不降，单季经营现金要升至 65030，即再增 12.1% 才能追回上年同期水平。若现金流不变，则要把购建压到 32337。软件续费和云使用量要兑现到回款，才能分辨投资高峰与单位回报恶化。
 
-本次没有同日可信的远期盈利一致预期及二线设备订单映射。费城半导体跌 3.07% 说明价格承压，不能拆成估值压缩和盈利下修各占多少。若供货商兑现 260 亿且云端现金缺口缩小，才增强共同盈利解释。不把两种半导体 ETF 当成天然的供需配对。
+**按市价倒推回款容错。** [英伟达](https://stockanalysis.com/stocks/nvda/history/?period=daily)和[微软](https://stockanalysis.com/stocks/msft/history/?period=daily)14 日美东 16 时收 123.62、428.19 美元。按[英伟达 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm)12 月 7 日约 240 亿股与微软 9 月末 74.27 亿股近似。英伟达[上财年末季](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/)自由现金 34902 加本年前九个月 113672，滚动收益率约 5.01%。微软按[7 月 29 日年报口径](https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast)182935−115948＋18633−25663＝59957，约 1.89%。以美债十年 4.86% 作静态压力尺，英伟达多出的约 15 bp 只需滚动现金额外少 43.84 亿美元就会消失。已入账的应收占用不能再扣一次。增长、股权风险及现金流期限不同，这个比较无法单独推出合理股价。
+
+更隐蔽的共同风险见上述英伟达 10-Q 注 10。供应及产能承诺 3900 亿美元，部分可调。担保最高毛额 1180 亿中，SB Energy 占 1050 亿，约 89%。相关建设须融资、电力与机房交付、租约启动，担保才逐步生效。项目延后会同时推迟设备、网络交付和担保生效，不能把上限直接认作当期损失。龙头有现金缓冲，客户集中的二线设备及网络商对单个验收节点更敏感。若融资改善且应收占用回落，才支持从估值压缩转向修复。没有核到可隔离这两类风险的 ETF 权重组合，放弃用两只半导体基金互相对冲。
 
 ## 8. 中国股指与公司专题
 
-**指数反弹的起点和成交分布，比股指贴水更重要。** 按[权益仓指数日表](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/index_daily/trade_date=2026-12-14/part-25f99fb1d45ec10331d3.parquet)、[期指日表](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/futures_daily/trade_date=2026-12-14/part-0355c742a64ccdc344aa.parquet)和[期限基差](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/futures_basis_spread/trade_date=2026-12-14/part-477e9274c59dc36b9afa.parquet)逐品种对照。现货变化按同一指数收盘，量仓按 2612、2701、2703、2706 四个月合计，跨期为 1 月减 12 月。
+**中盘胜大盘比中盘胜小盘可靠。** [现货多窗口](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/index_daily/trade_date=2026-12-15/part-ac92909773405e7d0513.parquet)截至 15 日。表中每格依次为 1、3、5、20 交易日。期指量、仓按各日全部挂牌月份合计，成交比较单日总量，跨挂牌周期只能描述市场规模。基差始终取 2612 同代码。原始对照为 [14 日](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-048.json)、[10 日](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-045.json)、[8 日](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-042.json)、[11 月 17 日](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-023.json)及[本日](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-049.json)。
 
-|指数|现货 1 / 3 / 5 / 20 日 %|12 月期货收 / 结|四个月合计成交 / 持仓 / 日变，手|跨期点|
-|---|---|---|---|---:|
-|50|−0.14 / −0.99 / −0.94 / +1.05|IH 2,787.8 / 2,789.4|47,696 / 105,807 / −2,187|−22.2|
-|300|+0.21 / +0.06 / +0.10 / +0.46|IF 3,989.8 / 3,989.4|110,375 / 297,864 / −1,598|−31.2|
-|500|+0.55 / +0.44 / +2.64 / +3.58|IC 6,513 / 6,507.2|162,138 / 296,129 / −192|−69.4|
-|1000|+0.62 / +0.95 / +3.24 / +0.15|IM 6,167.6 / 6,158.4|350,169 / 529,341 / −2,292|−59.6|
+|指数|现货收益 %|成交量变化，手|持仓变化，手|近月基差变化，点|
+|---|---|---|---|---|
+|50|−0.64 / −1.59 / −1.51 / +0.35|−3211 / −7355 / +3945 / −10558|−340 / −6750 / +1041 / −852|+0.75 / +1.12 / +7.26 / +31.64|
+|300|−0.17 / −0.64 / −0.56 / +0.37|+3032 / −12467 / +14803 / −5162|−519 / −11640 / −592 / −22753|+3.13 / +5.02 / +13.52 / +52.94|
+|500|+0.53 / −0.07 / +0.51 / +4.36|+28285 / −19277 / +6566 / −19552|+3147 / −18634 / −4086 / −11380|+10.95 / +21.90 / +22.04 / +89.66|
+|1000|+0.35 / +0.12 / +0.33 / +1.69|+37456 / −42353 / −19461 / −8177|+6991 / −22679 / −11077 / −26664|+9.93 / +20.88 / +6.85 / +73.18|
 
-[商品仓原始期指](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/index_derivatives/part-001.json)和[同日基差](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/index_radar/part-001.json)显示，16 份合约的收结、成交持仓与权益仓一致，主力基差率按小数乘 100 后一致。IC、IM 十二月各减 14,653、29,814 手，后三月合计各增 14,461、27,522 手。跨期主要面对交割迁移。现货涨而贴水扩大也能让多头跑输。美元走高、海外科技承压与国内债券上涨并未提供额外的风险偏好确认。
+[IH、IF、IC、IM 一月减十二月](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/futures_daily/trade_date=2026-12-15/part-8c8109283a250d99be17.parquet)为 −20.6、−32、−64.2、−55 点。IC、IM 十二月各减 13244、19275 手，远三月合计增 16391、26266 手。远月回补近月减量后仍有净增，但五日总仓均降。交割收敛和移仓都能产生这种现象，不能推为净多。人民币走弱、国债走高及前日回购分层，没有提供同步增量买盘证据。
 
-[全 A 广度](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/market_breadth/trade_date=2026-12-14/part-6e8729d3571d222fc22a.parquet)为 3,743 涨、1,673 跌、162 平。[申万一级](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/sector_rotation/trade_date=2026-12-14/part-366c3ffa78a8c7e61db8.parquet)26/31 上涨，汽车 +2.27%、电子 −0.65%。以[11 日](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/stock_daily/trade_date=2026-12-11/part-d065e7e2c0bd9c1de7f9.parquet)和[14 日](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/stock_daily/trade_date=2026-12-14/part-225336297390903cb138.parquet)标记固定 14 日行情，500 对 1000 的上涨家数与上涨股成交占比从旧名单 340/499、56.79% 对 698/1000、62.23%，变成留样 326/449、66.12% 对 638/900、64.53%，新名单为 352/499、63.16% 对 658/1000、58.84%。两组各换 50、100 家。留样剔汽车后成交占比仅 64.38% 对 64.52%，再去掉行业缺失的一只，前者为 64.71%。市值最小千家与中证1000 重合为零。[8 日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/index_daily/trade_date=2026-12-08/part-0eda4559c0fb8e432a75.parquet)至今两指数均微跌，多 IC 空 IM 的风格收益缺稳健支持。
+[全 A](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/market_breadth/trade_date=2026-12-15/part-2793adad609d462d0ce0.parquet)只涨 2147/5578，上涨股占成交 50.30%。中证500为 271/499、59.61%，1000 为 539/1000、58.98%。[市值后千名与中证1000交集为零](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/radar_screen.json)。用[11 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/stock_daily/trade_date=2026-12-11/part-d065e7e2c0bd9c1de7f9.parquet)、[14 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/stock_daily/trade_date=2026-12-14/part-e4c228a436b972275c7f.parquet)、[15 日](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/stock_daily/trade_date=2026-12-15/part-ce9c3aaa3606d89d9d31.parquet)代码交集控制调样，保留后两天都有成交和收益、三指数各至少 3 只的 22 个共同申万一级行业。行业内等权再跨行业等权，300、500、1000 当日分别 −0.216%、+0.291%、+0.069%。500 胜 300 达 18 个行业，胜 1000 达 16 个，改用两日复利则为 18、10 个。今天的[汽车、电子、机械设备](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/sector_rotation/trade_date=2026-12-15/part-f337a45a3eb3ce061587.parquet)领涨，剔除这三类和行业缺失值，1000 固定留样 677 家仅 302 家上涨，占成交 44.57%。换成剔除[前一天领涨组](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/sector_rotation/trade_date=2026-12-14/part-07ede54d1c194959661c.parquet)则为 425/821、56.85%，绝对强弱对选择敏感。
 
-[11 日跟踪 ETF](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/etf_flow/trade_date=2026-12-11/part-dd74cf1c6f3b165f36f3.parquet)五只一组，500 和 1000 估算净申购 16.19、57.46 亿元，最大单只占各组绝对额 89.1%、96.4%，分别剔除后仅余 1.77、2.07 亿。[同日融资共同样本](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/margin_financing/trade_date=2026-12-11/part-3142659cbf4148f23de3.parquet)3,896 家余额减少 68.94 亿，不能与申购相抵。[14 日份额净值](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/etf_flow/trade_date=2026-12-14/part-0106a326a19b34bb879b.parquet)未确认，[同日融资余额](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/margin_financing/trade_date=2026-12-14/part-e0bbf447bc34f5ebca22.parquet)没有可比值，无法证明机构净流入。
+[14 日 ETF 份额变化乘净值](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/etf_flow/trade_date=2026-12-14/part-db31da3ca039c8f306c7.parquet)在 15 日 15:22 确认，35 只合计估增 45.83 亿元，单只 588080 贡献 37.29 亿，占绝对额 29.50%，剔除后仅 8.53 亿。去掉整组科创50则为 −17.49 亿。500、1000 各约 −14.88、−14.79 亿。[14 日融资](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/margin_financing/trade_date=2026-12-14/part-0e7ebe333d766b790bfd.parquet)中证1000账面少 79.96 亿，按 11、14 日都可比的 847 家反多 8.35 亿，进出样本差 −88.31 亿。15 日[申赎未确认](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/etf_flow/trade_date=2026-12-15/part-a805191af1dfa44549f3.parquet)、[两融未齐](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/margin_financing/trade_date=2026-12-15/part-cfb96305fd64e5b6691a.parquet)，不外推。
 
-**同价的波动率可以一升一降。** [11 日](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/options_surface/trade_date=2026-12-11/part-1c182eae40b79bd4e0b0.parquet)至[14 日](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/options_surface/trade_date=2026-12-14/part-5a0d81ad0dc14f59da17.parquet)，MO2612 固定 6200 购沽 Wind IV 均值 31.275% → 28.62%，滚动平值从 6100 的 31.98% 下行。14 日 6200 购沽收 73.6、110.2，6500 购持仓 15,407 手，仅代表该行。[商品仓 11 日](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/index_history/part-046.json)和[14 日](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/index_history/part-047.json)同版 separate_prices_v3 各 14 腿，按收盘反推远期的平值 IV 却从 33.196% 升至 35.141%，结算为 32.786% → 35.136%。模型按日历 7 天转 4 天，乘剩余年限平方根后幅度 4.60% → 3.68%。Wind 若按 5/242 转 4/242 亦得近似结果，只作解释性模拟。日历假设已足以消除主要分歧。
+### 同样四笔期权收盘价，换一只时钟就改变排序
 
-[商品仓模型两翼](https://github.com/farfromexact/China-Commodities-Engine/blob/fc1fcf413fd30e74c89f8d3f04248661b12daa00/data/chat/index_derivatives/part-005.json)按 6300 购减 6000 沽，收盘 Delta +0.2843、−0.2381，结算 +0.2842、−0.2383，均在 0.05 容差内，RR25 各为 −1.246、−1.196 个波动率点。11 日收盘购 Delta 0.1935 超差，不做跨日变化。Wind 同两腿为 −1.10 点，不能拼接。近月 HO、IO 缺合格两翼，1 月 HO、IO、MO 平值分别 12.245%、16.865%、30.16%。用 510500 期权替代 IC 还要承担到期错位与 ETF 跟踪误差。没有足够依据卖尾险。
+[权益仓 Wind 逐腿](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/options_surface/trade_date=2026-12-15/part-b27ffb77d0539c84b7fd.parquet)2196 份中 1983 份有 IV。[商品仓 84 份重叠样本](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-003.json)（另见[首段](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-001.json)、[中段](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-002.json)）逐代码比收盘、量、仓、乘数均相符。看中证1000的 MO2612 与 MO2701，各取 6200 购沽，收 80/78.4、202/251 点。Wind 两腿均值为 28.76%、30.41%。[另一套 Black-76](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_derivatives/part-005.json)按平价远期 6201.19、6146.24，利率假设 1.5%，固定远期与报价逐腿反解再平均。3/365 与 31/365 年得到 35.32%、31.47%，近月高 3.85 个百分点。改成 3/252、22/252，得到 29.35%、31.04%，远月按 23 天也有 30.36%。22–23 天是休市敏感性，不能视为 Wind 的算法说明。
 
-### 两个方向相反的计算机股
+按自然日模型，若远月有 22 个开市日、9 个休市日，休市日方差取交易日的 w 倍。令两段每单位有效日方差相等，22＋9w＝31×(31.4683/35.3209)²，临界 w 约 0.29。跳空足以让它偏离零，固定执行价又未固定远期虚实度。没有独立的休市方差估计，不能凭倒挂卖近买远。[近月买一](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_books/part-001.json)合计 157.2、[远月卖一](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_books/part-002.json)合计 460.6，假设按这两组报价，较收盘组合还要多付 8.8 点即 880 元，盘口时间未验证。
 
-[数据仓全量筛选，本轮核对原始行值](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/chat/radar_stock_candidates.json)。5,582 只排除 4 只停牌，5,217 只有行业及市值对照。要求 12 月 8—14 日五日收益、此前五日平均成交有效，且当日成交至少 1 亿，余 2,642 只。单日同时跑赢或跑输两组中位至少 5 个百分点各有 131、66 只。按成交额各取一只，均属计算机和最高市值五分位，基准分别 −0.284%、+0.576%。
+[14 日历史](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_history/part-047.json)和[15 日模型](https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/chat/index_radar/part-001.json)均为 separate_prices_v3 收盘口径。MO 近月同档从 35.14% 至 35.32%，远月滚动平值从 6100 换到 6200，不能当固定腿。近月 6300 购、6100 沽 Delta 为 0.314、−0.307，均越过 0.05 容差，不报 RR25。1 月 6600 购、5800 沽为 0.224、−0.262，购减沽 −3.46 个百分点。近月样本绝对 Gamma 最大在 6200，不代表做市商净方向。近月买跨付 158.4 点，[18 日最后两小时均价](https://cfc108.com/zxjtqh/2026-12/10/article_2026121013504137110.shtml)须出 6041.6–6358.4 才有费前利润，提前小涨小跌也可能输给耗时与降波。
 
-[常山北明 000158，第 59 行](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/chat/stock_rows/01.csv#L59)收 25.18 元，日涨 5.709%，超行业和市值组 5.994、5.134 个点，五日涨 6.16%，市值约 402.53 亿元。[10 月 28 日三季报](https://static.cninfo.com.cn/finalpage/2026-10-28/1225628746.PDF)显示单季收入 16.10 亿，归母 −0.413 亿、扣非 −0.455 亿。前三季收入 53.07 亿，归母 −1.547 亿，扣非 −1.671 亿，非经常净增约 0.123 亿，含搬迁补助。合并净利 −1.574 亿，经营现金流 −17.547 亿，差额 −15.973 亿，不能全归为利润损失。
+### 两家公司的现价需要怎样的利润
 
-公司解释预收款减少。合并现金流量表能验证的是，销售收现同比少 10.896 亿、采购支出少 2.001 亿、其他净贡献约 +2.118 亿，合计经营现金流恶化 6.777 亿。购建长期资产现金却由 10.070 降至 1.075 亿，扣除后缺口反从 20.84 亿收窄至 18.62 亿。[去年四季度](https://static.cninfo.com.cn/finalpage/2026-04-03/1225077613.PDF#page=3)归母 1.888 亿、扣非 1.272 亿、经营现金流 14.949 亿。即便复制，全年归母可小幅转正，扣非和经营现金流仍各差 0.399、2.598 亿。要一起转正，后两者需分别比去年同期多 31.3%、17.4%。[12 月 5 日公告](https://static.cninfo.com.cn/finalpage/2026-12-05/1225708933.PDF)中昇腾服务器采购占比 2.30%，没有销售毛利和回款的对应证据。
+**全 A 的两条异常，指向了不同的问题。** 数据仓全量筛选，本轮核对原始行值。[六期行情及筛选](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/radar_stock_candidates.json)分八片，共 5,582 家，最晚取数 17:02:41。剔除 4 家停牌后 5,578 家有效，均可按正总市值分五组，362 家缺行业。要求 12 月 9–15 日五日复利和相对 8–14 日前五日均额可算、当日成交至少 1 亿元，双可比样本从 5,216 缩至 2,440。日收益同时高于或低于申万一级和市值组中位数至少 5 个百分点，正向 130 家、负向 105 家。各取成交额最大者。
 
-[华胜天成 600410，第 421 行](https://github.com/farfromexact/China-Equity-Engine/blob/9e8d064b1cacb3febd322cbdfa11f2059f8c2c14/data/chat/stock_rows/05.csv#L421)收 23.48 元，日跌 7.340%，落后两组 7.056、7.916 个点，五日跌 17.59%，市值约 257.46 亿。[10 月 30 日三季报](https://static.cninfo.com.cn/finalpage/2026-10-30/1225643798.PDF)前三季收入 38.33 亿、归母 −2.592 亿、扣非 −2.191 亿，非经常净影响约 −0.400 亿。合并亏损 3.503 亿含少数股东亏损 0.911 亿。资产减值损失 5.392 亿为税前合并口径，不能整项加回归母。经营现金流 +4.311 亿，同比多 5.952 亿，其中销售多收 6.057 亿，采购多付 0.335 亿，其余约 +0.230 亿，扣购建现金还剩 1.952 亿。项目收款改善与利润修复可不同步。
+[北方华创 002371](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/stock_rows/02.csv#L187)成交 79.56 亿元，为前五日均额 1.32 倍，涨 7.87%，超电子及最高市值组 7.33、7.78 个百分点。五日涨 3.63%，超额缩至 4.84、3.09 点。[拓维信息 002261](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/stock_rows/02.csv#L84)成交 55.12 亿元，仅为均额 0.60 倍，跌 6.44%，落后计算机和同一市值组 5.10、6.53 点。五日跌 26.86%，落后 25.10、27.40 点。改用[申万二级](https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/stock_daily/trade_date=2026-12-15/part-ce9c3aaa3606d89d9d31.parquet)，后者日差只有 4.948 点。一个对期限敏感，一个对行业分组敏感。同属最高市值组的科技股分化，单日信号不足以选股。
 
-第三季度收入 13.31 亿、归母 −0.141 亿、扣非 +0.784 亿、经营现金流 +1.958 亿，构成反对追空的证据。扣非改善也包含股票期权激励成本调整，第四季度扣非需达第三季度约 2.80 倍才能补全年缺口。[12 月 3 日公告](https://static.cninfo.com.cn/finalpage/2026-12-03/1225704243.PDF)称前三季向华为采购智算服务器不足 1,000 万元，向其供货不足 100 万元。
+**北方华创，收 557.70 元。** [10 月 30 日三季报](https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-30/9c7b26ce-8152-48ac-ace6-9b7d4e7ad0b9.PDF)前三季归母 53.92 亿、扣非 53.21 亿，差 0.71 亿。合并经营现金从 −25.66 亿到 55.91 亿，销售多收 103.64 亿、采购少付 7.12 亿，其余净减 29.19 亿。应付账款较年初增 62.16 亿、存货增 52.72 亿，毛利率从 41.41% 降到 39.44%。[12 月 15 日股东会公告转载](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12760471&stockid=002371)涉及审计机构，无法验证订单增速。按市值 4059.80 亿，若以全年扣非 60 倍作压力尺，四季度须 14.45 亿，低于第三季 19.80 亿，却高于[去年末季 2.34 亿](https://static.cninfo.com.cn/finalpage/2026-04-18/1225122917.PDF#page=3)。换成 50 倍就须 27.99 亿。若折让延续，销量增加仍可能过不了门槛。
 
-两股都未入榜。即便只用假设的 20 倍稳定市盈率倒推，分别需年归母约 20.13 亿和 12.87 亿。该倍数只测试量级，无法替代市场预期。下一次改判取决于第四季度扣非与回款能否同时改善。直接持股承担个别项目交付风险，行业 ETF 会把两个相反的信号混合，股指期货更难捕获单个公司的现金差额。
+**拓维信息，收 26.01 元。** [10 月 26 日三季报](https://disc.static.szse.cn/disc/disk03/finalpage/2026-10-26/5cd733ee-e6f1-4da0-88e6-80960a9bb359.PDF)前三季归母 9935 万元，非经常净额 8813 万，其中单项应收减值转回 8011 万，扣非 1122 万。合并经营现金 2.99 亿，同比少 4.77 亿，销售多收 2.53 亿、采购多付 6.56 亿，其余净减约 0.74 亿。第三季度单季扣非 2554 万，已扭转[上半年](https://static.cninfo.com.cn/finalpage/2026-08-10/1225463999.PDF)亏损，构成反证。但[12 月 3 日异动公告](https://static.cninfo.com.cn/finalpage/2026-12-03/1225704459.PDF)称相关新业务贡献有限。按市值 328.17 亿，即便给全年扣非 100 倍，末季也要 3.17 亿，约第三季度的 12.4 倍，[上年末季](https://static.cninfo.com.cn/finalpage/2026-04-28/1225218106.PDF#page=5)亏 4621 万元。
+
+倍数都是敏感性假设。两家公司均未入榜。前者等验收、毛利与付款后回款相互印证，后者等规模订单兑现为经常性利润。直接持股要承担单一公司的兑现风险，行业 ETF 稀释该风险也削弱表达，期指叠加大量无关行业，均不如暂不参与。
 
 ## 9. 未来24小时／7天风险与下一窗口地图
 
-- 截点相当于美东 14 日 19:38。[纳斯达克延长时段](https://www.nasdaq.com/market-activity/stock-market-holiday-schedule)还剩 22 分钟，20:00 至 21:00 休息，北京时间 15 日 10:00 再开。只采用美东 16:00 正式收盘作参考。芝加哥 14 日 18:38，微黄金本交易段已开，常规维护前约余 21 小时 22 分。两市场时钟独立。
-- 北京时间 15 日 09:00 国内金属日盘恢复，09:30 A 股及股指期货连续交易恢复。[国家统计局 10:00](https://www.stats.gov.cn/xw/tjxw/tzgg/202512/t20251224_1962137.html)看工业、投资与消费能否同向，15:00 后复核中证500留样股收高于开盘的成交占比。过半、去汽车后两种缺失处理均领先 1000，且 IC2701 基差不低于 −78.9034 点，才重算工具。
-- [15 日 21:30 美国 PPI](https://www.bls.gov/schedule/2026/12_sched.htm)后，第 5 章最早采用纽约 09:30 即北京 22:30 开始的连续五分钟观察。至少两根结束才复核下一笔，不能用盘前价代入。[16 日 21:30 美国零售](https://www.census.gov/retail/release_schedule.html)与[23:30 能源库存](https://www.eia.gov/petroleum/supply/weekly/schedule.php)分别检验需求和能源。若零售强而成品油去库，债券和黄金可能同时承压。
-- [欧洲央行 17 日](https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html)[决议窗口](https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html)北京时间 21:15，[日本央行 18 日](https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm)时间浮动。黄金协会所引调查均指向加息 25 个基点，意外主要来自幅度和措辞。18 日中国股指衍生品近月到期，换月量不支持独立的风格判断。[美国财政部发行日程](https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf)17 日关注二十年和五年抗通胀债发行预告，实际拍卖在本窗口之后。
+截点为美东 15 日 04:12，冬令时。中日韩已收盘。[美盘微型黄金](https://www.schwab.com/futures/futures-markets)处在电子交易时段，按美东 17 时日间停盘计，距北京时间次日 06:00 尚有 12 小时 48 分。[美股常规盘](https://www.nyse.com/trade/hours-calendars)为美东 09:30–16:00，今晚 22:30 至次日 05:00。[境内金油](https://www.shfe.com.cn/services/calenderandholidays/tradinghours/)今晚 21:00 开始连续交易，归 16 日。按[中金所休市表转载](https://news.bjd.com.cn/2025/12/17/11469627.shtml)及第 5 章合约时段，股指期货 16 日 09:30–11:30、13:00–15:00。当天收盘后的验证结果最早 17 日才能重新询价。
 
-共同压力是美元再涨、实际利率回升、海外成长股估值再压缩。长债、金价与中国高弹性股票能同时亏损，不能把三个方向当成分散。以一股 TLT 对一组黄金价差无法天然配平，保留各自单位损益，不建议叠加。
+|北京时间|信息与可能改变的判断|
+|---|---|
+|15 日 21:30|[美国劳工统计局 11 月 PPI](https://www.bls.gov/schedule/2026/12_sched_list.htm)。若美元、实际利率同时升且股票新低增多，放弃单靠利率筑顶做多科技。若收益率下行而广度仍弱，维持谨慎|
+|16 日收盘后 / 23:30|固定第 8 章的行业与样本复查扩散。[美国 EIA 周报](https://www.eia.gov/petroleum/supply/weekly/schedule.php)若成品同步去库，重估运力扰动对通胀的影响|
+|17 日 21:15 / 22:00|[欧洲央行决议](https://www.ecb.europa.eu/press/calendars/weekly/html/index.da.html)看息差和欧元反应。[美国参院出口管制听证](https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/)看订单与许可适用范围，不预判禁令|
+|18 日 05:30 / 亚洲交易时段|[美光电话会](https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx)核价格与交货。[日本银行 17–18 日会议](https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref250731a.pdf)未设精确决议分钟。股指 2612 到期不把移仓算作新方向|
+|美东 17 日公告窗口至 22 日|[财政部 11 月再融资声明](https://home.treasury.gov/news/press-releases/sb0678/)与[拍卖暂表](https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf)指向 20 年国债 130 亿美元、5 年 TIPS 240 亿美元。先看公告规模，拟 22、23 日拍卖均越过本次七天截点，未用得标结果|
 
 ## 10. 最终行动四行
 
-A. 继续空仓，长债已接近可比前高，黄金和中国股票没有给出独立的追价理由。
-
-B. 仅当核心 PPI 环比低于 0.2%、TLT 未触及 81.76 且常规盘在 81.90—81.95 企稳时按第 5 章重估，当日无信号即取消。
-
-C. 15 日看中国收盘参与面及美国核心 PPI，16 日看零售能否证实需求转弱。
-
-D. 回避追高 TLT、用不同日历口径做空 MO 波动率，以及把 GLD 看涨与长债看跌当成无条件保护。
-
+A. 继续空仓，信用利差与股票广度还不支持把长债反弹当作全面宽松。  
+B. 等 16 日收盘验证，若 22 个行业等权后中证500仍胜沪深300，17 日再按第 5 章重估 IC2701 对 IF2701，优势消失即撤。  
+C. 今晚先看 PPI 与美股新低，随后看高收益债利差能否回到 363 bp 附近。  
+D. 回避仅凭期限倒挂卖 MO2612 买 MO2701，也不把两个中小盘组合叠加。
