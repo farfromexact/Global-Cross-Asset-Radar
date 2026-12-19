@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+from urllib.parse import urlsplit
 
 REPOSITORY = 'farfromexact/Global-Cross-Asset-Radar'
 REMOTE = 'https://github.com/' + REPOSITORY + '.git'
@@ -79,7 +80,7 @@ def parse_submission(raw):
 SCORE_DIMENSIONS = ('逻辑', '赔率|凸性', '催化', '价格|期限|波动', '拥挤|技术')
 SCORE_LIMITS = (25, 25, 20, 15, 15)
 NUMBER = r'-?\d{1,3}(?:\.\d{1,3})?'
-SCORE_VECTOR = re.compile(rf'(?<![\d./+])({NUMBER}(?:\s*[/+]\s*{NUMBER}){{4}})(?:\s*=\s*({NUMBER}))?(?![\d.]|\s*[/+])')
+SCORE_VECTOR = re.compile(rf'(?<![\d./+])({NUMBER}(?:\s*[/+]\s*{NUMBER}){{4}})(?:\s*=\s*({NUMBER})(?:\s*/\s*100)?)?(?![\d.]|\s*[/+])')
 EMPTY_RANK = re.compile(r'空榜|(?:无|没有)(?:合格|合适|可入榜的)?(?:候选|机会)|no[ -]trade', re.I)
 RANK_REF = re.compile(r'榜\s*(?:第|#)?\s*([0-9]+|[一二三四五六七八九十]+)')
 WAIT = re.compile(r'^(?:本期|当前|今日|本轮|暂时|暂|继续|保持|维持|先)*'
@@ -103,7 +104,9 @@ UNTRACKED_QA_PATH = re.compile(r'(?<![A-Za-z0-9_])qa/gpt/')
 
 def visible_markdown(body):
     text = FENCED_OR_COMMENT.sub('', body.replace('\r\n', '\n'))
-    return unicodedata.normalize('NFKC', text).replace('**', '').replace('`', '')
+    # A full-width bar is content, even in a Chinese table cell.
+    text = '｜'.join(unicodedata.normalize('NFKC', piece) for piece in text.split('｜'))
+    return text.replace('**', '').replace('`', '')
 
 
 def report_section(text, title, *, include_title=False):
@@ -309,14 +312,197 @@ def decision_issues(body):
     return issues
 
 
-def check_submission(raw):
+# The table is the record. A reference reuses the exact decision without another attachment.
+V26_FILE = re.compile(r'[-_]v26[-_.]', re.I)
+V26_MARK = re.compile(r'(?:规则\s*v26|on_demand_\d{4}-\d\d-\d\d_v26)\b', re.I)
+PLAN_COLUMNS = ('方案号', '工具与方向', '参考价及时点', '持有期', '五项评分', '证据可信度', '执行状态', '触发与撤销')
+PLAN_ID = r'[A-Z]{1,8}[0-9]{1,8}'
+PLAN_TAG = re.compile(rf'【({PLAN_ID})(?:｜([^【】\n]+))?】')
+LEVELS = ('低', '中', '较高', '高')
+INSTRUMENT = r'[A-Za-z0-9][A-Za-z0-9._:/-]{0,63}'
+LEG = re.compile(rf'({INSTRUMENT})\s*(多|空)\s*(\d+(?:\.\d+)?)')
+QUOTE = re.compile(rf'({INSTRUMENT})=(-?\d+(?:\.\d+)?)([^×@;,\d.][^×@;]*)×(\d+(?:\.\d+)?)'
+                   r'@(\d{4}-\d\d-\d\d)(\d\d:\d\d)?([^\d;].*)')
+
+
+def link_issues(body, strict):
+    # Never fetch arbitrary inbox links in CI. Support literal parentheses inside a URL.
+    links = re.compile(r'\]\(\s*<?(https?://(?:[^\s()<>]|\([^\s()<>]*\))*)', re.I)
+    for match in links.finditer(FENCED_OR_COMMENT.sub('', body)):
+        url = match[1]
+        try:
+            parsed = urlsplit(url)
+            host = (parsed.hostname or '').lower().rstrip('.')
+            if ('.' not in host or host.endswith('.invalid') or parsed.username is not None
+                    or parsed.port == 0 or re.search(r'%(?![\da-fA-F]{2})', url)):
+                raise ValueError
+        except ValueError:
+            return ['来源链接格式无效，请从原件复制直达地址']
+        if strict and (host == 'vertexaisearch.cloud.google.com' or '/grounding-api-redirect/' in parsed.path):
+            return ['请将搜索跳转链接换成已核原件直达地址']
+    return []
+
+
+def plan_legs(tools, quotes, unscored):
+    legs = []
+    for leg in tools.split(';'):
+        match = LEG.fullmatch(leg.strip())
+        require(match and Decimal(match[3]) > 0, '逐腿写代码、多或空和正数量')
+        legs.append((match[1].upper(), match[2], Decimal(match[3])))
+    if unscored and quotes == '缺价':
+        return tuple(legs), ()
+    values = []
+    for item in quotes.split(';'):
+        match = QUOTE.fullmatch(re.sub(r'\s+', '', item))
+        require(match and Decimal(match[4]) > 0, '逐腿写代码=价格单位×乘数@日期时间口径')
+        code, price, unit, multiplier, day, clock, basis = match.groups()
+        datetime.fromisoformat(day + ('T' + clock if clock else ''))
+        values.append((code.upper(), Decimal(price), unit, Decimal(multiplier), day, clock, basis))
+    require([v[0] for v in values] == [leg[0] for leg in legs], '报价腿与工具代码、次序不符')
+    return tuple(legs), tuple(values)
+
+
+def plan_record(row, domain):
+    key, tools, quotes, horizon, score, confidence, state, trigger = (row[name] for name in PLAN_COLUMNS)
+    require(re.fullmatch(PLAN_ID, key) and horizon, '缺有效方案号或持有期')
+    require(state in ('可行动', '待触发', '受限', '放弃'), '执行状态须为可行动、待触发、受限或放弃')
+    vector = SCORE_VECTOR.fullmatch(score)
+    if vector and vector[2]:
+        points = tuple(Decimal(v) for v in re.split(r'\s*[/+]\s*', vector[1]))
+    else:
+        require(re.fullmatch(r'未评分\([^)]+\)', score) and state in ('受限', '放弃'),
+                '五项评分须给分项与合计，或未评分(具体原因)并受限或放弃')
+        points = None
+    evidence = re.fullmatch(r'(?:商品([0-5])层|非商品)/(低|中|较高|高)(/夜盘待核)?', confidence)
+    require(evidence and (evidence[1] or domain != 'commodities'), '证据可信度须写商品层数和档位或非商品/档位')
+    if evidence[1]:
+        count = int(evidence[1])
+        require(count or not points, '零层支持不得赋方向总分')
+        require(LEVELS.index(evidence[2]) <= (0 if count < 2 else 1 if count == 2 else 3),
+                '商品可信度超过独立支持层数上限')
+    if evidence[3]:
+        require(evidence[1] and evidence[2] != '高' and state in ('受限', '放弃'), '夜盘待核须限制可信度及执行')
+    tag = PLAN_TAG.fullmatch(trigger)
+    require(tag and tag[1] == key and re.fullmatch(r'触发[^;]+;撤销.+', tag[2] or ''),
+            '按本行方案号写【方案号｜触发条件；撤销条件】')
+    legs, values = plan_legs(tools, quotes, points is None)
+    return dict(工具与方向=legs, 参考价及时点=values, 持有期=horizon, 五项评分=points,
+                证据可信度=confidence, 执行状态=state, 触发与撤销=tag[2])
+
+
+def v26_issues(reports):
+    issues, plans, prices, multipliers, scenarios = [], {}, {}, {}, {}
+    for domain in ('global', 'commodities'):
+        if domain not in reports:
+            continue
+        text = visible_markdown(reports[domain])
+        if not V26_MARK.search(text[:1500]):
+            issues.append(f'{domain} 开头注明规则 v26')
+        rank = report_section(text, r'机会(?:排行)?榜|机会排[名序]', include_title=True)
+        headers, rows = ranking_table(rank)
+        if not rows:
+            if not justified_empty_rank(rank):
+                issues.append(f'{domain} 补统一机会榜或本期空榜说明')
+            continue
+        if any(headers.count(name) != 1 for name in PLAN_COLUMNS):
+            issues.append(f'{domain} 机会榜缺列或重复列，须含 ' + '、'.join(PLAN_COLUMNS))
+            continue
+        local = {}
+        for i, cells in enumerate(rows[:5], 1):
+            if len(cells) != len(headers):
+                continue  # decision_issues reports this row
+            row = dict(zip(headers, cells))
+            key = row['方案号']
+            try:
+                require(key not in local, '同篇方案号重复')
+                record = plan_record(row, domain)
+            except ValueError as error:
+                issues.append(f'{domain} 榜{i} {error}')
+                continue
+            local[key] = record
+            previous = plans.setdefault(key, record)
+            for field, value in record.items():
+                if previous[field] != value:
+                    issues.append(f'{key} 跨篇{field}不一致')
+            for code, price, unit, multiplier, day, clock, basis in record['参考价及时点']:
+                if multipliers.setdefault((code, unit), multiplier) != multiplier:
+                    issues.append(f'{code} 同报价单位乘数不一致')
+                if prices.setdefault((code, day, clock, basis), (price, unit)) != (price, unit):
+                    issues.append(f'{code} 同时点同口径参考价或单位不一致')
+            scenario = (record['工具与方向'], record['持有期'])
+            other = scenarios.setdefault(scenario, key)
+            if other != key and not re.search(rf'异案【{key}】[^。\n]+', rank):
+                issues.append(f'{key} 与 {other} 同工具方向配比和期限，复用方案号或在榜后写异案【{key}】及理由')
+        if not local:
+            continue
+        for tag in PLAN_TAG.finditer(text):
+            if tag[1] not in local:
+                issues.append(f'{domain} 引用了榜外方案 {tag[1]}')
+            elif tag[2] is not None and tag[2] != local[tag[1]]['触发与撤销']:
+                issues.append(f'{domain} {tag[1]} 触发与撤销不一致')
+        summary = report_section(text, r'^1[.、)\s].*结论')
+        actions = report_section(text, r'最终行动')
+        summary_ids = {tag[1] for tag in PLAN_TAG.finditer(summary) if tag[2] and tag[1] in local}
+        if not summary_ids:
+            issues.append(f'{domain} 首章结论须复制重点方案的完整触发与撤销')
+        if not any(tag[1] in local for tag in PLAN_TAG.finditer(actions)):
+            issues.append(f'{domain} 最终行动须引用本篇【方案号】')
+        action = re.search(r'(?m)^\s*(?:[-*] )?A[.、)]\s*(?:现在做什么\s*:\s*)?([^\n]+)', actions)
+        if not action:
+            issues.append(f'{domain} 缺最终行动 A 行')
+        elif not WAIT.match(action[1]):
+            ids = [tag[1] for tag in PLAN_TAG.finditer(action[1])]
+            if len(ids) != 1 or local.get(ids[0], {}).get('执行状态') != '可行动':
+                issues.append(f'{domain} A 行开仓只能选一项榜内可行动方案')
+            elif ids[0] not in summary_ids:
+                issues.append(f'{domain} A 行开仓须与首章结论对应')
+            else:
+                legs = local[ids[0]]['工具与方向']
+                side = re.match(r'(做多|做空|买入|卖空)', action[1])
+                if len(legs) == 1 and side and (side[1] in ('做多', '买入')) != (legs[0][1] == '多'):
+                    issues.append(f'{domain} A 行开仓方向与方案不一致')
+    return issues
+
+
+def comparable_legacy_issues(reports):
+    """Only compare unambiguous, single-leg, timestamped v25 rows. Do not infer triggers from prose."""
+    seen = {}
+    issues = []
+    for domain in ('global', 'commodities'):
+        text = visible_markdown(reports.get(domain, ''))
+        headers, rows = ranking_table(report_section(text, r'统一机会榜'))
+        for cells in rows:
+            row = dict(zip(headers, cells))
+            tool = next((v for k, v in row.items() if k.startswith(('具体工具', '具体合约'))), '')
+            quote = re.sub(r'[,\s]', '', row.get('参考价及时点', ''))
+            term = re.sub(r'\s+', '', row.get('持有期', '').split('(')[0])
+            codes = re.findall(r'\b(?:SHFE|DCE|CZCE|INE|GFEX|CFFEX):[A-Z]+\d{3,4}\b', tool)
+            sides = re.findall(r'做[多空]', tool)
+            lot = re.search(r'(\d+)\s*(吨|桶|克|千克|元)\s*/\s*(手|点)', tool)
+            price = re.match(r'(\d+(?:\.\d+)?)([^()]+)\(([^();]*?\d\d-\d\d\d\d:\d\d)', quote)
+            vector = next((SCORE_VECTOR.match(v) for k, v in row.items() if '五项' in k), None)
+            if not (len(codes) == len(sides) == 1 and price and term and lot and vector and vector[2]):
+                continue
+            key = (codes[0], sides[0], term, price[3])
+            value = dict(乘数=lot.groups(), 参考价=(Decimal(price[1]), price[2]),
+                         五项评分=tuple(Decimal(v) for v in re.split(r'\s*[/+]\s*', vector[1])))
+            prev = seen.setdefault(key, value)
+            issues.extend(f'{key[0]} 同方案{field}不一致' for field in value if value[field] != prev[field])
+    return issues
+
+
+def check_submission(raw, *, v26=False):
     reports = parse_submission(raw)
+    strict = v26 or any(V26_MARK.search(body[:1500]) or ('方案号' in body and '证据可信度' in body)
+                        for body in reports.values())
     issues = []
     for domain, body in reports.items():
         domain_issues = structure_issues(domain, body)
+        domain_issues.extend(link_issues(body, strict))
         if domain in ('global', 'commodities'):
             domain_issues.extend(decision_issues(body))
         issues.extend(f'{domain}：{issue}' for issue in domain_issues)
+    issues.extend(v26_issues(reports) if strict else comparable_legacy_issues(reports))
     require(not issues, '请补正后重提。' + '。'.join(issues))
     return reports
 
@@ -611,7 +797,7 @@ def publish(store, path, *, index=None, source=None):
         store.commit({receipt_name: encode(receipt)}, 'Record identical GPT submission receipt')
         return receipt
 
-    bodies = check_submission(raw)
+    bodies = check_submission(raw, v26=True) if V26_FILE.search(path) else check_submission(raw)
     archive_format = next(key for key, domains in FORMAT_DOMAINS.items() if tuple(bodies) == domains)
     if source is None:
         source = store.source(path)
@@ -833,6 +1019,7 @@ def smoke_test():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', type=Path, help='Check a new submission locally, without publishing')
+    parser.add_argument('--v26', action='store_true', help='Require the v26 decision table with --check')
     parser.add_argument('--publish-inbox', action='store_true')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--push-range', nargs=2, metavar=('BEFORE', 'AFTER'),
@@ -840,6 +1027,8 @@ def main():
     scope.add_argument('--submission', help='Report one inbox file while processing the queue')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
+    if args.v26 and not args.check:
+        parser.error('--v26 requires --check')
     if args.push_range or args.submission is not None:
         require(args.publish_inbox and not args.check and not args.self_test, 'Submission scope requires --publish-inbox')
     if args.submission is not None:
@@ -848,7 +1037,8 @@ def main():
         print(json.dumps(smoke_test()))
         return 0
     if args.check:
-        reports = check_submission(args.check.read_bytes())
+        strict = args.v26 or bool(V26_FILE.search(args.check.name))
+        reports = check_submission(args.check.read_bytes(), v26=strict)
         print(json.dumps({'valid': True, 'characters': {d: len(t) for d, t in reports.items()}}, ensure_ascii=False))
         return 0
     require(args.publish_inbox, 'Choose --check FILE or --publish-inbox')
