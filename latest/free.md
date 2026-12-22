@@ -1,43 +1,67 @@
-# Free Report｜水泥申报排放更高，欧盟进口商为何反而少付钱？
+# SOFR 高出的 4 个基点，有多少来自剔除低息交易？
 
-信息截点为北京时间 2026-12-21 16:21。本文只用公开原件，未引用数据仓。
+北京时间信息截点为 2026-12-22 08:31。仅使用公开一手资料，未使用数据仓。
 
-比较两份进口水泥报价，**只按每吨申报排放量排序，可能选中碳成本更高的一份**。欧盟碳边境调节机制（CBAM）还要扣掉与欧盟免费配额对应的量。某些原料既增加申报排放，也增加扣减额。扣减增加得更多，账单就会下降。[欧委会《水泥指南》2026-08-14，第10—11页及第4.3节](https://taxation-customs.ec.europa.eu/document/download/f87a2022-9dcb-45cb-a415-4c460e5ad672_en?filename=Guidance+No.+5a+-+Sector-specific+guidance+document+on+cement.pdf#page=11)给出了这两笔账的计算依据。
+12 月 18 日，用美国国债作抵押借隔夜美元，广义一般抵押品回购利率 BGCR 报 4.14%，覆盖面更广的 SOFR 报 4.18%。假设把 SOFR 计算时删去的低息成交全部放回去，得到两个看似矛盾的结果。**单看进入计算范围的指定券回购，按成交金额算的中位利率仍在 4.18% 这一档或更高。把两类回购混在一起，取消剔除却足以让 4 个基点的差距全部消失，也可能保持不变。** 两种结果都符合纽约联储 2026 年 12 月 21 日公布的[SOFR](https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json)和[BGCR](https://markets.newyorkfed.org/api/rates/secured/bgcr/last/5.json)数据。这里的“放回”是依据[纽约联储 2024 年 11 月 25 日实施公告](https://www.newyorkfed.org/markets/opolicy/operating_policy_241125)推算可能范围，无法从公开数据还原逐笔成交。
 
-仅看 2026 年进口的安哥拉水泥算例，每吨水泥用 100 公斤煅烧高岭土替换粉煤灰，申报排放多计 27.5 公斤二氧化碳当量，按[欧委会 2026-10-05 公布的三季度进口证价](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en)每张 82.32 欧元，进口商的证书成本反而少 **3.08 欧元/吨**。这是特定申报方式下的价差，无法据此判断哪种水泥实际更低碳。
+这一区别对借钱买债的人很实际。一般抵押品市场里拿得到的利率，对指定券回购的借款人可能过于乐观。反过来，拿两项定盘之差估交易商赚了多少，还得知道同一家交易商两边的实际成交价。
 
-## 同样七成灰熟料，差在另外一成
+## 低息交易全算上，哪一边仍占多数？
 
-选安哥拉有两个依据。[Cimangola 的产品技术页（2023 年 4 月）](https://www.cimangola.com/www/docs/ficha_tecnica/8.%20Ficha%20tecnica%20do%20cimento%20CEM%20II%20B-M%20%28S-V-L%29%2032%2C5N.pdf#page=1)列出一款复合水泥的熟料占比为 65%—79%，可用粉煤灰等掺合料。[设备商 IPIAC 的里斯本技术报告（2024 年 5 月）](https://ipiac.com/wp-content/uploads/2024/11/Retrofitting-Existing-Kiln-Clinker-to-Calcined-Clay-300-000-Tons_Year.pdf#page=4)展示了当地旧窑改烧黏土的项目及工业试验。它们支持在当地比较这两种原料，未证明具体配方等效、已向欧盟供货或工厂实际排放。
+一般抵押品回购可以先谈好借款条件，再从合格券中选券。另一组交易通过美国固定收益清算公司 FICC 的券款对付服务（DVP）清算，成交时约定具体债券。现金出借人有时特别想拿到某只券，愿意少收利息。为降低这类交易的影响，纽约联储先按规则排除部分关联交易等，再从合格 DVP 成交中按利率从低到高剔除 **20% 的金额**，再与 BGCR 全部成交合并，按金额取中位数。这就是 SOFR。下文“剔除前”只撤销这一步 20% 处理。[纽约联储现行计算说明](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates)还规定，定盘取整至 1 个基点，金额取整至 10 亿美元。下文比较的是公布精度下的利率档位。
 
-设两家独立粉磨厂在 2026 年各只生产一种配方，成品和外购原料均产于安哥拉。两种成品假设满足同一采购规格，均归入其他灰色水硬性水泥（TARIC 2523 90 00 90）。每吨用 700 公斤灰熟料、200 公斤相同的非前体辅料，余下 100 公斤甲用粉煤灰，乙用煅烧高岭土。先设两家的干燥、粉磨等工序排放相同，均无境外碳价抵扣。
+把 SOFR 和 BGCR 公布的成交额分别记为 S 和 B，单位均为十亿美元。以 12 月 18 日的交易为例，先按公布金额推算。
 
-按[欧委会《水泥指南》第 2.2.2 节](https://taxation-customs.ec.europa.eu/document/download/f87a2022-9dcb-45cb-a415-4c460e5ad672_en?filename=Guidance+No.+5a+-+Sector-specific+guidance+document+on+cement.pdf#page=11)，需要单独核算上游排放的原料称为前体。灰熟料和煅烧高岭土（2507 00 80 80）都在名单上。粉煤灰只计本厂使用它产生的排放。依据[欧委会 2025/2547 号条例第 15 条（2025-12-22）](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?qid=1788097119373&uri=OJ%3AL_202502547#page=11)，两厂对自身工序按经核实的实际数据申报，对[核证资料不全的外购前体（附件二 E）](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?qid=1788097119373&uri=OJ%3AL_202502547#page=60)用默认值。
+- 剔除前合格 DVP 成交约为 (3266 − 1337) ÷ 0.8 = **2411.25**，其中删去 482.25。
+- SOFR 是中位数，至少 1633 的成交落在 4.18% 档或以上。BGCR 的第 75 百分位只有 4.15%，所以 BGCR 最多贡献 1337 ÷ 4 = 334.25。
+- 剩下至少 1298.75 来自 DVP。即使把删去的金额全部算进分母，1298.75 ÷ 2411.25 仍约为 **53.86%**。高息的一侧单凭留下的成交就已超过原来全体的一半。
 
-- **计入多少排放。** [欧委会 2026-07-31 更正条例附件一](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32026R1740#page=4)指定用总排放栏，2026 年水泥类加成 10%。[安哥拉表](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32026R1740#page=56)中灰熟料每吨 1.260，煅烧高岭土 0.250，加成后分别为 1.386 和 0.275 吨二氧化碳当量。
-- **可扣减多少。** [欧委会 2025/2620 号条例附件式 2、4 和第 10 页基准表（2025-12-22）](https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj/eng/pdf#page=10)规定成品工序按 A 栏取零，外购前体采用默认值时按 B 栏取基准，两种前体均为 0.666。乘[欧洲议会和欧盟理事会规定的 2026 年因子 97.5%（2023-05-16）](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32023L0959#page=36)和[欧委会确定的跨行业修正系数 100%（2026-07-24）](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202601862#page=3)，每吨前体可扣 0.64935 吨。[欧委会《免费配额调整指南》2026-08-14，第 22—23 页](https://taxation-customs.ec.europa.eu/document/download/3aa2c730-4f1b-4524-8f71-d9cfe4880ac7_en?filename=Guidance+No.+4+-+CBAM+calculation+of+the+free+allocation+adjustment+to+the+number+of+CBAM+certificates+to+be+surrendered.pdf#page=22)解释，煅烧高岭土能与灰熟料竞争，因此沿用后者的基准。
+同一算法也适用于此前四天。表中末列为 (S/2 − B/4) ÷ [(S − B)/0.8]，估计剔除前 DVP 成交中，利率达到当日 SOFR 档或更高的金额占比下限。
 
-下表按每吨成品计算。用 g 表示两厂相同的工序直接和间接排放，单位为吨二氧化碳当量。证书量按取整前的单位负担列示。
+| 美国交易日 | S / B（十亿美元） | SOFR | BGCR | BGCR 第 75 百分位 | 占比下限约 |
+|---|---:|---:|---:|---:|---:|
+| 12 月 14 日 | 3270 / 1334 | 4.14% | 4.12% | 4.13% | 53.78% |
+| 12 月 15 日 | 3336 / 1334 | 4.20% | 4.17% | 4.18% | 53.33% |
+| 12 月 16 日 | 3297 / 1345 | 4.18% | 4.15% | 4.16% | 53.78% |
+| 12 月 17 日 | 3257 / 1350 | 4.17% | 4.14% | 4.15% | 54.16% |
+| 12 月 18 日 | 3266 / 1337 | 4.18% | 4.14% | 4.15% | 53.86% |
 
-| 余下 100 公斤的用料 | 计入排放（吨） | 免费配额调整量（吨） | 净需证书（张） |
+纽约联储[SOFR](https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json)、[BGCR](https://markets.newyorkfed.org/api/rates/secured/bgcr/last/5.json)滚动接口，按有效日对齐，分别于 2026 年 12 月 15、16、17、18、21 日公布，均无修订标记。按最不利舍入把 S 加 0.5、B 减 0.5，五天中最低的下限仍超过 53.3%。12 月 21 日的交易尚未定盘披露。
+
+## 两本都对得上公开数字的账
+
+为什么还能说那 4 个基点可能全部来自剔除？因为合并样本的中位数恰好取决于低息一侧离总金额的一半还有多远。纽约联储公布的分位数之间留着一段空白。
+
+以下是为检验这个问题构造的两种成交分布，**均为假设**。两种情形共用同一组 BGCR 数据，DVP 任选甲或乙。金额单位仍为十亿美元。
+
+| 年利率 | BGCR | 剔除前 DVP 甲 | 剔除前 DVP 乙 |
 |---|---:|---:|---:|
-| 甲用粉煤灰 | 0.9702 + g | 0.454545 | 0.515655 + g |
-| 乙用煅烧高岭土 | 0.9977 + g | 0.519480 | 0.478220 + g |
+| 4.06% | 16 | 0 | 0 |
+| 4.11% | 0 | 482.25 | 482.25 |
+| 4.12% | 0 | 24 | 24 |
+| 4.14% | 980 | **380** | **350** |
+| 4.15% | 20 | 0 | 0 |
+| 4.18% | 304 | **580** | **610** |
+| 4.20% | 17 | 0 | 0 |
+| 4.22% | 0 | 900 | 900 |
+| 4.24% | 0 | 45 | 45 |
 
-乙多计 27.5 公斤，同时多扣 64.935 公斤，每吨少交 0.037435 张。[欧委会排放计算指南第 22 页（2026-08-14）](https://taxation-customs.ec.europa.eu/document/download/29b9eec7-1a4b-4eb6-ab85-96a0c9e35fd0_en?filename=Guidance+No.+3+-+CBAM+methods+for+the+calculation+of+emissions+embedded+in+goods.pdf#page=22)要求将报告期总排放按整吨申报。假设各进口 20 万吨，工序排放总量相同，乙多计 5,500 吨、多扣 12,987 吨，仍少交 7,487 张。小批量需重算取整影响。
+两组各删去 4.11% 的 482.25，再与 BGCR 合并，均复现 12 月 18 日[SOFR 的第 1、25、50、75、99 百分位](https://markets.newyorkfed.org/api/rates/secured/sofr/last/5.json)（4.12%、4.14%、4.18%、4.22%、4.24%）。共同的 BGCR 也符合[对应五个分位](https://markets.newyorkfed.org/api/rates/secured/bgcr/last/5.json)（4.06%、4.14%、4.14%、4.15%、4.20%）。两组 DVP 在剔除前的中位数都是 4.18%。
 
-两种成品净额均为正，扣减在同一成品内按原料用量汇总。[欧委会 2026-10-15《问答》第 4.32 问](https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en?filename=CBAM_Questions+and+Answers.pdf)规定单项进口商品净额最低为零，不能把负数挪给其他商品。若进口商分开买原料、在欧盟混配，就不能把单独进口高岭土用不完的扣减挪给熟料。
+若保留所有成交，合并金额的一半是 1874.125。甲在 4.14% 及以下已有 1882.25，合并中位数降到 4.14%。乙把 300 亿美元从 4.14% 挪到 4.18%，到 4.15% 累计也只有 1872.25，中位数留在 4.18%。**公开数字足以确认两类交易的融资成本有差异，却无法分出剔除规则给当天定盘贡献了几个基点。**
 
-## 多付 3 欧元值不值
+还能证明，按定盘精度，**0 到 4 个基点就是当天剔除影响的完整上下界**。BGCR 全部 1337 都不够凑到原样本的一半 1633，因此保留下来的 DVP 里必有成交不高于 4.18% 档，放回更低的一批不会抬高中位数。另一端，即使把放回的 482.25 全排在最前，合并后的中位数也至少要走到原 SOFR 样本的 (1874.125 − 482.25) ÷ 3266 ≈ 42.62% 位置。考虑成交额取整，最不利也超过 42.61%，高于第 25 百分位的位置，所以利率不低于 4.14% 档。甲乙两例恰好各达到一端。
 
-把每吨 3 欧元设为乙的到岸溢价，仅用来测算边界。不计资金成本时，证价须超过 3 ÷ 0.037435 ≈ **80.14 欧元/张**才合算。[欧委会 2026-07-06 和 10-05 公布的两季价格](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en)正好落在两边。二季度 75.28 欧元，节约 2.82 欧元，选乙贵 0.18 欧元。三季度节约 3.08 欧元，选乙仅便宜 0.08 欧元。若乙干燥、粉磨等环节每吨多排约 1 公斤，这点优势就会用完。
+哪种结果更常见？[纽约联储 2024 年 7 月 18 日的回算](https://www.newyorkfed.org/markets/reference-rates/request-for-public-comment-on-proposed-modifications-to-sofr-methodology)发现，用 2020 年 1 月起的历史成交测试新规，约 93% 的日子定盘不变。但那次同时改了关联交易处理和低息成交筛选方法，新旧两套规则都剔除低息交易。不能据此推断若完全保留低息成交，会有多少天定盘改变。
 
-**总栏和分项差了 0.010 吨，足以改变采购结果。** 高岭土直接、间接两栏分别为 0.220 和 0.040，合计 0.260，与总栏 0.250 不符。[欧委会 2025/2621 号条例合并文本第 54 页（2025-12-31 发布，2026-07-31 更正）](https://eur-lex.europa.eu/eli/reg_impl/2025/2621/2026-01-01/eng/pdf#page=54)仍保留三数。若擅自相加，三季度节约额会变成 2.99 欧元，刚好否决这笔溢价。本文按法规明定的总栏。如果有适用的核证实值，在其他条件相同时，支持 3 欧元溢价的高岭土排放强度上限约为 0.285 吨/吨（0.64935 − 3 ÷ 82.32 ÷ 0.10）。
+## 年末应当盯住谁的融资成本
 
-**如果整批水泥直接用默认值，配方优势就消失。** 若甲乙均直接采用安哥拉同编码的成品默认值，按[同一安哥拉表](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32026R1740#page=56)及[基准表 B 栏与式 6](https://eur-lex.europa.eu/eli/reg_impl/2025/2620/oj/eng/pdf#page=10)，各需 1.220 × 1.10 − 0.64935 = 0.69265 张/吨，三季度均为 57.02 欧元/吨。
+从 14 日算到 18 日，SOFR 升了 4 个基点。从 15 日算起却降了 2 个基点。同期纽约联储公布的[有效联邦基金利率](https://markets.newyorkfed.org/api/rates/unsecured/effr/last/5.json)五天都在 4.14%（同上述五个发布日期），BGCR 则在[美联储 12 月 9 日公布、10 日生效的准备金利率 4.15%](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm)两侧波动。若整个美元隔夜市场都在持续变紧，应更容易看见一般抵押品和无担保市场一起相对政策利率走高。这一周更清楚的信号是同一天不同渠道的价差。五天无法排除共同的流动性冲击。
 
-**同厂生产还会摊薄差额。** 若两种配方同厂同编码，功能单位都是该编码水泥所含的熟料吨数。[欧委会 2025/2547 号条例第 4、7 条（2025-12-22）](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?qid=1788097119373&uri=OJ%3AL_202502547#page=7)要求合并核算。保持熟料率不变，若仅一成年度产量从甲改乙，按三季度证价折算，较全年用甲平均只省约 0.31 欧元/吨，不能给一船货单独认足 3.08 欧元。
+[纽约联储 2026 年 9 月 1 日的交易对手研究](https://tellerwindow.newyorkfed.org/2026/09/01/a-framework-for-understanding-the-u-s-treasury-repo-market/)给出一种解释。货币基金主要把现金交给高信用交易商，杠杆账户再向交易商融资，中间要占用资产负债表。[纽约联储 2025 年 10 月 8 日的成交研究](https://libertystreeteconomics.newyorkfed.org/2025/10/the-rise-of-sponsored-service-for-clearing-repo/)也记录了 DVP 中交易商之间的成交，不能把每笔高息借款都归给对冲基金。要判断中介收费有没有上升，可以照[美联储理事会 2024 年 9 月 23 日的研究](https://www.federalreserve.gov/econres/notes/feds-notes/dealer-balance-sheet-constraints-evidence-from-dealer-level-data-across-repo-market-segments-20240923.html)，在同一家交易商内匹配借入和贷出利率，剔除专为取得特定债券的交易。若匹配利差没动，先查客户和券种构成。
 
-[欧委会 2026-10-15《问答》第 1.1—1.2 问](https://taxation-customs.ec.europa.eu/document/download/013fa763-5dce-4726-a204-69fec04d5ce2_en?filename=CBAM_Questions+and+Answers.pdf)明确，正式期从 2026-01-01 开始。本文假设进口商已超过年度 50 吨门槛。证书从 2027-02-01 起售，2026 年申报和交证截止 2027-09-30。[四季度价格预计 2027-01-04 公布](https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism/price-cbam-certificates_en)。若先付溢价、后省购证款，三季度算例中两次付款之间的累计资金成本只要超过 3.08165 ÷ 3 − 1 ≈ 2.72%，乙也不再划算。
+还要分清两个日期。[美国证监会 2025 年 2 月 25 日的延期决定](https://www.sec.gov/newsroom/press-releases/2025-43-sec-extends-compliance-dates-provides-temporary-exemption-rule-related-clearing-us-treasury)及[2026 年 12 月 2 日更新的执行安排](https://www.sec.gov/featured-topics/treasury-clearing-implementation)把合资格美债现券交易的集中清算期限放在今年 12 月 31 日，回购则在 2027 年 6 月 30 日。年底仍有半年才到回购期限。
 
-因此，四季度谈价值得要两份明细，一份是全年的排放核算，一份是相应的配额扣减。用两家每吨净需证书的差额乘适用证价，再折回付款日，才能知道为换配方最多可多付多少。[欧委会 2025/2620 号条例序言第 10 段](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32025R2620#page=2)另列了基准复核安排，2027 年进口需按届时适用值重算。
+有一个直接可查的界限。只要 BGCR 第 75 百分位仍低于 SOFR，且 B 占 S 超过三分之一，上面的下限就大于 50%。若 B 保持在 18 日的 1337，SOFR 样本再增加约 **7450 亿美元**，这个证明就到边界。[美国财政部金融研究办公室研究员 2026 年 10 月 20 日的回算](https://www.financialresearch.gov/the-ofr-blog/2026/10/20/how-treasury-clearing-rule-repo-affect-sofr/)假定行为不变且新增清算都走 DVP，得到纳入 SOFR 的日成交增加略超 5000 亿美元。只取 5000 亿作压力测试，若分位关系保持，按 18 日数据推算的下限会从 53.86% 降至约 51.01%。随后[美国证监会 10 月 30 日又对部分跨境及关联回购给予豁免](https://www.sec.gov/newsroom/press-releases/2026-111-sec-issues-exemptive-relief-treasury-clearing-requirements-certain-inter-affiliate-non-us-repo)，实际增量仍取决于豁免范围与清算路径。
+
+今后若 B 占 S 不再超过三分之一，或 BGCR 第 75 百分位不再低于 SOFR，我会停止用这条第 75 百分位的下限断言过半，再检查其他分位能否给出更紧的界限。要确认融资差异真的消失，还需看到同类借款人在可比券种、期限和日期下的实际成交利差也收窄。
