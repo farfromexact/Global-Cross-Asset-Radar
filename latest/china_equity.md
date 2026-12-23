@@ -1,85 +1,102 @@
-# A 股收盘 Radar｜大盘今天抗跌，周一的反弹还剩多少？
+# A 股收盘 Radar｜中证1000跌逾2%，前一天的反弹还剩多少？
 
-交易日 2026-12-22｜信息截点 2026-12-22 17:09 北京时间｜规则 v26｜[权益仓 d73629571a339ffa89026d5ff4606518b606ef1b](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_manifest.json) · [商品仓 c2e8fc2079d1c41e4d5cea33f4b19664395dfae6](https://github.com/farfromexact/China-Commodities-Engine/blob/c2e8fc2079d1c41e4d5cea33f4b19664395dfae6/data/chat/radar_manifest.json)
+**交易日 2026-12-22 · 信息截点 2026-12-23 08:32 北京时间**  
+[权益仓](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/manifest.json) `d73629571a339ffa89026d5ff4606518b606ef1b`　[商品仓股指原件](https://github.com/farfromexact/China-Commodities-Engine/blob/7dfd08e176ce89ea6a8ce3a6f2711cd9a7a05b1b/data/index_derivatives/latest.json) `7dfd08e176ce89ea6a8ce3a6f2711cd9a7a05b1b`
 
-## 1. 市场判断
+## 市场判断
 
-**继续空仓，等周三收盘看有多少股票能保住周一的涨幅。** 今天[全 A 有 4404／5575 只下跌](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/market_breadth/trade_date=2026-12-22/part-c96102e1fc8edd395996.parquet)，[沪深300 跌 0.78%，中证1000 跌 2.02%](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-22/part-1ac3be613721ad8d3d97.parquet)。把周一和周二合起来看，剔除通信、电子、计算机和未分类股票后，周一上涨且两天都有有效行情的 3558 只股票中，仍有 2416 只保住了部分涨幅。[周一逐股行情](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-21/part-b04149733ce6b4027766.parquet) · [周二逐股行情](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-22/part-9544c0211ed84319800a.parquet)
+**继续空仓，等 12 月 23 日收盘看中证1000里21日上涨的固定816只股票有多少从18日算起累计转负。** [22日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-22/part-1ac3be613721ad8d3d97.parquet)沪深300跌0.78%，中证1000跌2.02%。前者当天抗跌，但从[18日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-18/part-4125cd187544bbca459a.parquet)算起，后者反而领先0.90个百分点。未来一至五个交易日偏向震荡偏弱，沪深300相对占优，确信度低。从“跌得少”到“值得买”还缺多数成分股和相应成交额一起转强的证据。
 
-未来一至五个交易日倾向**震荡偏弱，确信度中等**。多数行业内部已经走弱，但上周五以来的涨幅仍有相当部分保留，追空依据也弱。大盘相对抗跌更适合解释今天的盘面，换到两日窗口优势就消失。今天的 [ETF 申赎](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-22/part-a8d46651b7ab1fd6b6c4.parquet)与[两融](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-22/part-007f23001cb087c46e83.parquet)均待披露，尚不能把跌势归为资金持续撤离。若上述 3558 只中保住涨幅的降至半数或以下，才把判断下修为持续走弱。
+[21日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-21/part-b04149733ce6b4027766.parquet)中证1000上涨且[22日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-22/part-9544c0211ed84319800a.parquet)仍有效的816只股票，有672只回落，只有271只两日累计收益跌至负值。这个差距比指数单日跌幅更能区分反弹回吐和持续撤退。[22日ETF](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-22/part-a8d46651b7ab1fd6b6c4.parquet)份额、净值仍待确认，[融资](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-22/part-007f23001cb087c46e83.parquet)也缺同日数据。股指期货未平仓合约数的变化无法识别哪类投资者在买卖股票。
 
-## 2. 市场内部发生了什么
+## 市场内部发生了什么
 
-[收盘价和日收益](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-22/part-1ac3be613721ad8d3d97.parquet)于 16:36 取得。[广度](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/market_breadth/trade_date=2026-12-22/part-c96102e1fc8edd395996.parquet)按当日实际成分计，上涨成交占比是上涨股成交额除以有效股总成交额。两日收益从 [12 月 18 日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-18/part-4125cd187544bbca459a.parquet)起算，五日从 [15 日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-15/part-ac92909773405e7d0513.parquet)起算。
+[Wind指数](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-22/part-1ac3be613721ad8d3d97.parquet)及[广度原件](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/market_breadth/trade_date=2026-12-22/part-c96102e1fc8edd395996.parquet)取22日收盘，涨跌对前收。上涨成交占比是上涨股成交额除以具备有效收益记录的股票成交额。全A成交14,431.71亿元，较[21日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/market_breadth/trade_date=2026-12-21/part-1713defff43b98fb776c.parquet)增加5.46%，上涨家数从4,714家降至1,081家。
 
-| 指数或样本 | 收盘点位 | 当日 | 两日 | 五日 | 当日上涨／有效 | 上涨成交占比 |
+| 范围 | 收盘点位 | 日涨跌 | 涨／跌／平 | 有效家数 | 收益中位数 | 上涨成交占比 |
 |---|---:|---:|---:|---:|---:|---:|
-| 上证50 | 2765.18 | −0.04% | −0.63% | −0.46% | 27／50 | 40.83% |
-| 沪深300 | 3956.55 | −0.78% | −0.86% | −0.87% | 146／300 | 32.05% |
-| 中证500 | 6485.18 | −1.32% | +0.11% | −1.09% | 162／499 | 30.47% |
-| 中证1000 | 6132.67 | −2.02% | +0.04% | −1.02% | 196／999 | 22.43% |
-| 全 A 个股中位数 | — | −1.47% | +0.35% | −0.95% | 1081／5575 | 28.33% |
+| 全A | — | — | 1,081／4,404／90 | 5,575 | −1.47% | 28.33% |
+| 上证50 | 2,765.18 | −0.04% | 27／22／1 | 50 | +0.23% | 40.83% |
+| 沪深300 | 3,956.55 | −0.78% | 146／147／7 | 300 | 0.00% | 32.05% |
+| 中证500 | 6,485.18 | −1.32% | 162／324／13 | 499 | −0.61% | 30.47% |
+| 中证1000 | 6,132.67 | −2.02% | 196／788／15 | 999 | −1.31% | 22.43% |
+| 科创50 | 1,280.35 | −3.73% | 6／44／0 | 50 | −3.27% | 3.90% |
 
-全 A 两日、五日分别取 5574、5572 只逐日有效股票。五日用 [16 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-16/part-68dd7873cff080cf2df3.parquet)、[17 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-17/part-3ff0da1d27a2beb9998b.parquet)、[18 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-18/part-9cbe687ff12890f3ef3e.parquet)、21 日和 22 日逐股收益连乘后取中位数。[周一](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/market_breadth/trade_date=2026-12-21/part-1713defff43b98fb776c.parquet)上涨 4714 只，周二成交额从 1.37 万亿增至 1.44 万亿元，站上 20 日线的比例却从 74.89%（5551 只有效）降至 58.27%（3234／5550）。卖压扩散得很快，价格尚未普遍跌破这条均线。
+上证综指跌0.59%，创业板指跌3.40%。全A有20日历史的5,550只中，58.27%仍在20日线上，收盘新高406只、新低248只。单日普跌尚未使多数股票跌破20日均线。
 
-**按旧名单，沪深300 会有过半股票上涨。** 按总市值排序，前 300 与沪深300 重合 260 只，后 1000 与中证1000 重合为零。市值最小一组只有 112／997 上涨，比中证1000 更弱。将 [11 日旧名单](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-11/part-d065e7e2c0bd9c1de7f9.parquet)、[14 日新名单](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-14/part-e4c228a436b972275c7f.parquet)和两者的交集都套在 [22 日同一批成交股](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-22/part-9544c0211ed84319800a.parquet)上，新名单与 22 日相同。以下各格依次为上涨家数／有效家数、上涨成交占比。
+**调样改变了“是否过半”的答案。** 按[11日旧名单](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-11/part-d065e7e2c0bd9c1de7f9.parquet)和[14日新名单](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-14/part-e4c228a436b972275c7f.parquet)取代码，14日至22日两指数名单未变。统一代入22日行情，过滤停牌、无成交及无效收益。每格依次为上涨家数／有效家数、上涨成交占比。
 
-| 样本 | 旧名单 | 留样 | 新名单 | 剔除 | 新入 |
-|---|---|---|---|---|---|
-| 沪深300 | 155／300，36.44% | 144／270，36.20% | 146／300，32.05% | 11／30，43.00% | 2／30，1.52% |
-| 中证1000 | 210／999，23.50% | 191／899，25.32% | 196／999，22.43% | 19／100，11.44% | 5／100，4.45% |
+| 指数 | 旧名单 | 两期留样 | 新名单 | 剔除 | 新入 |
+|---|---:|---:|---:|---:|---:|
+| 沪深300 | 155/300，36.44% | 144/270，36.20% | 146/300，32.05% | 11/30，43.00% | 2/30，1.52% |
+| 中证1000 | 210/999，23.50% | 191/899，25.32% | 196/999，22.43% | 19/100，11.44% | 5/100，4.45% |
 
-沪深300 新入的 30 只成交 469.37 亿元，只有 7.15 亿元落在上涨股上。换掉旧样本使上涨股从过半变成不足半数。即使剔除当天最强的银行、食品饮料，沪深300 仍有 113／267 上涨，中证1000 为 176／967，但上涨成交占比只剩 24.16% 对 21.91%，差距从 9.62 缩到 2.26 个百分点。
+沪深300换入的30只成交469.37亿元，只有7.15亿元来自上涨股。换样把上涨家数从过半推至不足一半，成交占比减少4.39个百分点，但三个口径下两项排名都没翻转。按22日5,583只正总市值排序，前300名与沪深300重合260只，末1,000名与中证1000重合**零只**。市值首尾两组分别上涨148/300和112/997，不能用最小一组代替中证1000。
 
-**换起点，谁更强就不同了。** 从[周一收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-21/part-bf7a01518952a4e77f9e.parquet)看，沪深300 领先 1.24 个百分点。往前多算一个交易日，反而落后 0.90 个百分点。仍固定周二成交额，按两日累计收益为正重算，旧名单、留样、新名单的沪深300 与中证1000 的上涨率之差分别为 3.94、2.83、−0.39 个百分点。新名单下，两日上涨股占周二成交的 38.01% 对 53.78%。[五日领先仅 0.14 个百分点，二十日落后 5.94 个百分点](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/style_relative_performance/trade_date=2026-12-22/part-099b941b3f46dbac1976.parquet)。样本替换能翻转接近持平的家数排名，解释不了两日的成交差距，旧名单也只有 43.92% 对 51.76%。在两个指数各有至少 5 只有效股的 18 个申万一级行业里，沪深300 单日上涨率在 17 个行业占优，换成两日只剩 10 个。
+**两个方向成交额最大的异常股都在沪深300。** [数据仓全量筛选，本轮核对原始行值](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_stock_candidates.json)。8份CSV合计5,583个不重复代码，剔除8家停牌，涨跌平与广度一致。5,575家市值齐全，361家缺申万一级，双重可比5,214家。以12月16—22日五个交易日收益连乘，成交额对比15—21日五日均值，两项各有5,572家有效。在双重可比股票中，再要求两项齐备且22日成交至少1亿元，剩2,393家。对同行业和有效总市值五分位的**当日**中位数均领先或落后至少5个百分点，正向111家、负向109家。按各方向成交额第一名核查，两家都在沪深300和最高市值组（1,115家，中位数−0.68%）。
 
-**同属沪深300，两只异常股走向相反。** [数据仓全量筛选，本轮核对原始行值](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_stock_candidates.json)。8 份 CSV 共 5583 个不同代码，剔除 8 只停牌后均有成交和有效日收益，1081 涨、4404 跌、90 平，逐股行情最晚取得于 16:37。总市值五分组覆盖 5575 只，申万一级缺 361 只。另要求五日收益与[15 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-15/part-3d6f669c840ced57e432.parquet)至 21 日的日均成交额可算、当天成交至少一亿元，剩 2393 只。日收益同时高于或低于行业及市值组中位数至少 5 个百分点的各有 111、109 只，分别取成交额最高者。
+- [三六零 601360，06.csv 第264行](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/stock_rows/06.csv#L264)涨5.02%，比计算机335家中位数和市值组分别高7.98、5.70个百分点。五日涨14.43%，相对两组分别高12.30、15.72个百分点，当天成交为此前五日均值5.23倍。
+- [中际旭创 300308，03.csv 第383行](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/stock_rows/03.csv#L383)跌9.91%，比通信122家中位数和市值组分别低5.82、9.23个百分点。五日跌4.01%，相对两组分别低2.61、2.72个百分点，成交1.15倍。
 
-- [三六零 601360.SH，第 264 行](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/stock_rows/06.csv#L264)涨 5.02%，比计算机中位数 −2.96% 高 7.98 个百分点，比最高市值五分组中位数 −0.68% 高 5.70 个百分点。五日涨 14.43%，当日成交为前五日均值的 5.23 倍。但[计算机只有 43／335 上涨](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/sector_rotation/trade_date=2026-12-22/part-96c804e778056747f1b6.parquet)，难以代表全行业转强。
-- [中际旭创 300308.SZ，第 383 行](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/stock_rows/03.csv#L383)跌 9.91%，比通信中位数 −4.09% 低 5.82 个百分点，比同一市值组低 9.23 个百分点。五日跌 4.01%，成交仅为前五日均值的 1.15 倍。通信有 116／122 下跌，个股跌幅特殊，下跌方向却很普遍。两条线索都不足以支持单股新仓。
+同时剔除两家，沪深300仍只有145/298上涨，上涨成交占32.79%。两处异常能解释局部分化，不能改变指数比较。
 
-## 3. 最值得分辨的两种解释
+## 最值得分辨的两种解释
 
-**科技股急跌能解释大盘承压，但回吐已扩散至多数行业。** [申万一级指数及其成分](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/sector_rotation/trade_date=2026-12-22/part-96c804e778056747f1b6.parquet)于 16:37 取得，全表 156 行中一行缺涨跌幅，一级 31 个齐全。通信跌 6.35%、电子跌 4.22%、计算机跌 2.07%，三者占全 A 成交 41.2%。沪深300 剔除三者后有 135／223 上涨，上涨成交占比也升至 60.96%。但全市场剔除同样三行业和未分类股票，余下 4262 只仍有 3212 只下跌。一级指数虽有 8 个收涨，内部涨多跌少的只有银行和食品饮料。
+**短期更倾向普遍减弱，大市值相对抗跌。** 另一种可能是科技股集中回调，中证1000仅吐回一天的反弹。把下跌最深的行业拿掉，能检验第一个分歧。把起点前移一天，能检验第二个分歧。
 
-**资金对“连续撤离”的支持有限。** [22 日 ETF](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-22/part-a8d46651b7ab1fd6b6c4.parquet)截至 16:37 有 35 只份额和净值都与上日相同，确认 0／35。对 21 日，[摘要](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_screen.json)的前一日可用数为零，但[21 日原表](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-21/part-1fb48573af4255d9ad5d.parquet)于 22 日 16:35 补取，35 只的 nav_source_confirmed 均为数值 1，质量列均为已核对输入。用当日份额减 [18 日份额](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-18/part-f80d9d46fecfc15e50a3.parquet)，再乘当日每份净值，逐只复算再分组，与[按指数汇总](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/etf_index_flows/trade_date=2026-12-21/part-16e59560a5fa8f9774f1.parquet)相符。折算字段为空，事件标记均空，两日净值与复权净值比值稳定。以下仅在未发生额外折算的假设下估算 21 日申赎，剔除这组估算也不改变对周二的判断。
+[申万一级](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/sector_rotation/trade_date=2026-12-22/part-96c804e778056747f1b6.parquet)31个行业中23个指数下跌，只有银行（38/42）和食品饮料（80/122）过半数个股上涨。通信跌6.35%、电子跌4.22%。从能识别行业的股票中剔除这两个行业，余下4,597家仍有3,501家下跌。此时沪深300上涨139/235、上涨成交占59.59%，中证1000只有190/847和28.99%。这意味着科技拖累足以遮住大盘其余股票的强度，却无法解释小盘普跌。
 
-| 跟踪样本，各 5 只 | 净申赎，亿元 | 绝对额最大产品 | 占组内绝对额之和 | 剔除后，亿元 |
-|---|---:|---|---:|---:|
+进一步只取两边各至少5只有效股票的18个共同一级行业，避免少数成分主导行业比例，覆盖275只和833只。逐行业比较，沪深300上涨占比在17个行业更高，上涨成交占比在14个行业更高。反过来，单独去掉银行与食品饮料，两个指数上涨成交占比只差2.26个百分点（24.16%对21.91%）。大盘的家数优势较广，成交优势依赖防御行业。
+
+**把起点移到周一反弹前。** [21日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/index_daily/trade_date=2026-12-21/part-bf7a01518952a4e77f9e.parquet)中证1000涨2.10%，沪深300跌0.08%。从18日到22日，二者累计分别为+0.041%、−0.856%。固定22日成分，逐股连乘两日的（1＋日收益率），累计涨幅按百分数保留八位小数再判正负。累计上涨比例变为550/999对164/300，这些股票占各自22日成交额53.78%对38.01%，两项换成中证1000领先。18个共同行业若按中证1000行业家数统一加权，沪深300的上涨比例优势也从一天的23.16个百分点变为两天落后1.17个百分点。五日沪深300仅领先0.145个百分点，20日落后5.94个百分点。今天的优势经得起调样，经不起把反弹和回调放在一起看。
+
+**申赎与融资都要按源日看。** 22日35只ETF的份额和净值均与21日相同，确认0/35。[摘要](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_screen.json)把前一交易日可用数也写成0，但[21日明细](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-21/part-1fb48573af4255d9ad5d.parquet)35行确认列均为数值1，质量为“已核对输入”，事件标记为空，折算比例列缺失。故仅作21日敏感性估算，假设无折算，用21日份额减[18日份额](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-18/part-f80d9d46fecfc15e50a3.parquet)再乘21日单位净值，35行均与明细估算相符。下表各行5只，金额为亿元，集中度分母为各只估算绝对额之和。
+
+| 跟踪指数 | 21日估算净申赎 | 最大贡献代码 | 绝对额占比 | 扣除后净额 |
+|---|---:|---:|---:|---:|
 | 上证50 | +13.10 | 510050 | 96.1% | +0.51 |
 | 沪深300 | +37.49 | 510300 | 86.4% | +5.10 |
-| 中证500 | +42.03 | 510500 | 84.7% | +6.44 |
-| 中证1000 | +40.16 | 159845 | 39.9% | +24.13 |
 | 中证A500 | +9.84 | 159338 | 49.4% | +3.58 |
 | 科创50 | +30.67 | 588000 | 67.6% | +8.57 |
+| 中证500 | +42.03 | 510500 | 84.7% | +6.44 |
+| 中证1000 | +40.16 | 159845 | 39.9% | +24.13 |
 | 创业板指 | −10.14 | 159915 | 66.5% | −3.13 |
 
-周一中证1000 的申购更分散，但[18 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-18/part-9cbe687ff12890f3ef3e.parquet)至[21 日同代码融资余额](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-21/part-b04149733ce6b4027766.parquet)中，沪深300 的 299 只增 5.08 亿元，中证1000 的 931 只减 0.58 亿元，两个渠道的指向有差异。[21 日两融原表](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-21/part-14c2ff8377433a6c5864.parquet)于次日 16:36 补取，3897 只融资余额 20652.95 亿元，同样本增 37.33 亿元，融资买入减偿还也约为 37.33 亿元，两者相差 63 元。独立 EDB M0075992 的市场两融余额为 22315.46 亿元。[22 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-22/part-007f23001cb087c46e83.parquet)逐股融资 0／3897，独立总额行也未见，无法判断当天杠杆增减。
+即便接受估算，21日中证1000五只均为正，去掉最大贡献后仍强于沪深300。该证据只支持反弹日有承接。[21日融资](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-21/part-14c2ff8377433a6c5864.parquet)沪深京分别有1,681、1,859、357家，合计3,897家与[18日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/margin_financing/trade_date=2026-12-18/part-8e18e36c964e09f15625.parquet)可比，融资余额20,652.95亿元，增加37.33亿元，买入1,134.07亿元减偿还1,096.74亿元也是37.33亿元，未取整差63元。拆到[21日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-21/part-b04149733ce6b4027766.parquet)和[18日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-18/part-9cbe687ff12890f3ef3e.parquet)都有余额的同组股票，沪深300的299家合计增5.078亿元，中证1000的931家减0.584亿元。21日中证1000的ETF承接估算没有得到同组融资余额支持。独立EDB M0075992市场两融22,315.46亿元，增加55.11亿元，覆盖和指标均不同。22日16:36:47逐股三地均零覆盖，另无EDB行。[上交所两融汇总](https://www.sse.com.cn/market/othersdata/margin/sum/)与[ETF披露页](https://www.sse.com.cn/disclosure/fund/etflist/detail.shtml?etfClass=33&fundid=510300)未能补齐同日可比样本，外部检索未获得可靠数据。价格走弱无法单独确认资金退出。
 
-**中证1000 期指减仓，移仓只能解释一部分。** 比较 [21 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_daily/trade_date=2026-12-21/part-1ce7968d62562ffeaf3d.parquet)与 [22 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_daily/trade_date=2026-12-22/part-f62ed1426ce6b347ce2e.parquet)同合约，按 2701、2702、2703、2706 顺序列持仓变化。22 日 16:37 取得，16 个合约的收盘、结算、成交和持仓与 [16:42 生成的商品仓日盘记录](https://github.com/farfromexact/China-Commodities-Engine/blob/c2e8fc2079d1c41e4d5cea33f4b19664395dfae6/data/index_derivatives/latest.json)一致。21 日新上市二月合约缺前收，不影响持仓比较。基差按[期货收盘减现货收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_basis_spread/trade_date=2026-12-22/part-b701ac296b43cea776f7.parquet)计。
+有一条可能改变资金判断的反证。[市场魔方看盘吧12月22日页面](https://www.kanpanba.com/etf/2026-12-22)按收盘价折算，其沪深300四只样本中，510300一只约+123亿元，其余三只合计约−2.5亿元，中证1000两只合计约−35.8亿元。该页缺精确发布时间，亦未核齐交易所份额与基金净值，不能证实截点前已可用。即便按其口径做压力测试，也只能把解释改成单只产品集中承接、部分中证1000产品遭赎，仍不足以确认大盘获得普遍增量买盘。
 
-| 品种 | 一月收盘／结算，点 | 一月基差，点 | 四个月持仓变化，手 | 合计变化，手 |
-|---|---:|---:|---:|---:|
-| IH | 2752.4／2751.4 | −12.78 | +1891、+157、+1492、+682 | +4222 |
-| IF | 3935.6／3937.6 | −20.95 | +677、+987、+4617、+2070 | +8351 |
-| IC | 6445.4／6455.4 | −39.78 | −2671、−6、−2720、+2289 | −3108 |
-| IM | 6099.2／6105.0 | −33.47 | −5199、−484、−83、+2773 | −2993 |
+**期指和期权能否证实主动看空？** [21日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_daily/trade_date=2026-12-21/part-1ce7968d62562ffeaf3d.parquet)2702新挂使昨收等字段不全，16份持仓量都有值。与[22日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_daily/trade_date=2026-12-22/part-f62ed1426ce6b347ce2e.parquet)逐合约求差，和[商品仓日盘](https://github.com/farfromexact/China-Commodities-Engine/blob/7dfd08e176ce89ea6a8ce3a6f2711cd9a7a05b1b/data/index_derivatives/latest.json)核对22日16份收盘、结算、成交、持仓均相同。下列基差按[期货收盘减现货](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_basis_spread/trade_date=2026-12-22/part-b701ac296b43cea776f7.parquet)，变动对[前日同月](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_basis_spread/trade_date=2026-12-21/part-d7390b9e8fe6860f0736.parquet)，单位点。成交及持仓单位为手。
 
-IM 六月净增量相当于其余月净减量的 48%，不能把跨月净减的 2993 手也算作移仓。[22 日会员榜](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/cffex_member_positions/trade_date=2026-12-22/part-1b5b933c9d3e12fd436f.parquet)覆盖一、三、六月，每合约多空各前 20 席。IM2701 多榜减 1887 手，空榜减 3352 手，限双榜共同 14 席则分别减 1910 和 2408 手。平空与平多可以并存。相对[前一日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_basis_spread/trade_date=2026-12-21/part-d7390b9e8fe6860f0736.parquet)，IM2701 只多贴水 0.27 点，IM2703 多贴 13.47 点。远月贴水扩大，近月却没有明显的额外抛压，不能据此断言空头主导。
+| 品种 | 2701收盘／结算 | 2701成交 | 2701基差／日变 | 2701、02、03、06持仓日变 | 合计持仓／日变 |
+|---|---:|---:|---:|---:|---:|
+| IH | 2,752.4／2,751.4 | 11,664 | −12.78／−4.00 | +1,891、+157、+1,492、+682 | 91,734／+4,222 |
+| IF | 3,935.6／3,937.6 | 27,252 | −20.95／−3.09 | +677、+987、+4,617、+2,070 | 285,435／+8,351 |
+| IC | 6,445.4／6,455.4 | 36,629 | −39.78／−7.77 | −2,671、−6、−2,720、+2,289 | 273,542／−3,108 |
+| IM | 6,099.2／6,105.0 | 68,153 | −33.47／−0.27 | −5,199、−484、−83、+2,773 | 490,913／−2,993 |
 
-**中证1000 的隐含波动率上升，换执行价放大了升幅。** 用 [21 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/options_surface/trade_date=2026-12-21/part-3ccb4d1c8c7465ce4676.parquet)与 [22 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/options_surface/trade_date=2026-12-22/part-fb7f6ccd69dd4c887b73.parquet)同为 2027 年 1 月 15 日到期的 Wind 行权价明细，21 日 MO、IO 一月合约于当日 15:37 取得，22 日分别于 16:38 和 16:37 取得。MO2701 两天均有 54／54 个有效年化隐含波动率（IV），均有成交，按最接近现货的购沽均值，平值从 [6300 档 25.665%](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/option_expiries/trade_date=2026-12-21/part-791e27ca4b6516bf737e.parquet)移到 [6100 档 27.770%](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/option_expiries/trade_date=2026-12-22/part-849fb850908edd1ca254.parquet)，表面升 2.105 个波动率点。固定 6100，26.58% 升至 27.77%，只升 1.19 点。固定 6300 升 1.005 点。同期 IO2701 固定 3950 反降 0.275 点。
+IM六月合约增仓最多抵消前三个月净减量的48.1%，无法仅用可见的净移仓解释。近月贴水几乎不动，反而是成交196,336手的IM2703贴水扩大13.47点，持仓只少83手。[22日会员榜](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/cffex_member_positions/trade_date=2026-12-22/part-1b5b933c9d3e12fd436f.parquet)按当日多、空各前20席位分别合计原报增减，IM2701为−1,887、−3,352手，IM2703为+2,927、−2,642手。榜内有空头减持迹象，榜外与客户方向未知，近月价格下跌和基差未收敛也不支持把行情归结为空头回补。
 
-按绝对 Delta 距 0.25 不超过 0.05，MO 的 6400 购与 5800 沽分别为 +0.2604、−0.2498，购减沽 IV 为 26.95% − 29.75% = −2.80 点。[商品仓模型](https://github.com/farfromexact/China-Commodities-Engine/blob/c2e8fc2079d1c41e4d5cea33f4b19664395dfae6/data/index_derivatives/latest.json)按收盘价和远期 Delta 选腿，6100 购沽均值 28.70%，该仓距目标最近的 5900 沽 Delta 为 −0.3169，超出容差，不能拼接偏斜。保险溢价反映尾部风险，无法给出下一天的涨跌概率。
+[2027年1月15日到期的Wind期权](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/options_surface/trade_date=2026-12-22/part-fb7f6ccd69dd4c887b73.parquet)按最接近现货的有效配对执行价取购沽IV均值。IO 3950为15.03%，MO 6100为27.77%。与[21日固定同腿](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/options_surface/trade_date=2026-12-21/part-3ccb4d1c8c7465ce4676.parquet)比，分别变动−0.275和+1.190个百分点。若用[21日滚动平值](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/option_expiries/trade_date=2026-12-21/part-791e27ca4b6516bf737e.parquet)4000、6300，变动为−0.170、+2.105个百分点，换档会放大分化。[22日期限表](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/analysis/option_expiries/trade_date=2026-12-22/part-849fb850908edd1ca254.parquet)两系列有效IV为46/46、54/54。按本次绝对Delta偏离0.25不超过0.05的要求，IO购4050／沽3850为+0.2497／−0.2865，购减沽IV为−0.50个百分点。MO购6400／沽5800为+0.2604／−0.2498，购减沽为−2.80个百分点。收紧至0.02仅MO合格。两仓近月重合28腿收盘、成交、持仓一致，[商品仓模型](https://github.com/farfromexact/China-Commodities-Engine/blob/7dfd08e176ce89ea6a8ce3a6f2711cd9a7a05b1b/data/index_derivatives/latest.json)以收盘价和平价远期做Black-76、取最接近半Delta的购沽，同档为15.54%和28.70%，与Wind分列。小盘下行保险相对昂贵，不能据此预测跌幅。
 
-## 4. 下一次怎么验证
+## 下一次怎么验证
 
-**只跟踪同一批反弹股能否守住涨幅。** 固定 22 日已分类且不含上述三个科技行业、21 日和 22 日均有效的 4261 只，取其中 21 日上涨的 3558 只。从 [18 日收盘](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-18/part-9cbe687ff12890f3ef3e.parquet)起连乘逐日收益，累计百分数保留九位小数后判正负，用[22 日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-22/part-9544c0211ed84319800a.parquet)与起点的复权收盘交叉核对。129 只恰好持平，直接按浮点数判正会把部分平盘误计为上涨。22 日虽有 2846 只回落，但只有 1142 只已吐尽涨幅。按[上交所 2025 年 12 月 22 日休市通知](https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml)与[中金所 2025 年 12 月 17 日通知，中信期货转载](https://www.citicsf.com/e-futures/content/000509/819778)，[股指期货无夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/c2e8fc2079d1c41e4d5cea33f4b19664395dfae6/data/index_derivatives/latest.json)，下一日连续交易自 12 月 23 日 09:30 开始。等 15:00 收盘并取得逐股数据后再判。
+**主观察只跟踪上述816只。** [18日](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/stock_daily/trade_date=2026-12-18/part-9cbe687ff12890f3ef3e.parquet)收盘为基点，逐日连乘Wind涨跌幅。21日上涨817只中一只22日无有效交易，固定其余816只。到22日尚有524只累计为正，21只持平，271只转负。直接拿未复权收盘比会多算一只，601619在18日收3.21元，21日前收基准为3.19元，22日收3.20元。
 
-- 累计收益仍正的降至 **1779 只或以下**，即净少至少 637 只，说明至少半数反弹已经消失，下修为持续走弱。
-- 增至 **2669 只或以上**，即至少四分之三仍有收益，撤销偏弱判断，改看反弹修复。中间区间维持震荡偏弱。两条线是本期判断条件，未作历史优化。缺报价时分别按全涨、全未涨算上下界，跨线则不改判。
+23日收盘后，若累计为负达到409只，即比现在至少多138只，说明过半数反弹股已失守，改判小盘持续承压。若少于271只且中证1000当天跑赢沪深300，撤销大盘相对领先判断。其余维持低确信、空仓。缺价时分别把缺项全算负、全算非负，若跨过门槛就不作确认。辅助看相对收益和22日同日资金补披露，若中证1000五只剔除最大贡献仍净申购且可比成分融资增加，保留价格判断，放弃用资金撤退解释下跌。门槛为本次验证假设。
 
-**为何不做多 IF、做空 IM？** [10 月 16 日以来 48 次收盘](https://github.com/farfromexact/China-Commodities-Engine/blob/c2e8fc2079d1c41e4d5cea33f4b19664395dfae6/data/index_derivatives/radar_history.json)中，沪深300 单日领先至少 1 个百分点后，已有完整次日观测的 16 次里 9 次继续领先，五日窗口为 8／15。再要求像这次一样两日累计仍落后，次日只剩 0／2。观察期短且窗口重叠，不能把这些频数当作交易胜率。
+**为什么放弃多IF2701、空IM2701各一手。** [两份合约](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/futures_daily/trade_date=2026-12-22/part-f62ed1426ce6b347ce2e.parquet)都到2027年1月15日，[中信期货合约表](https://www.citicsf.com/zt/2020/jr2020/indexQD.html)列明每点各300、200元，最小变动均0.2点。按22日收盘，多头名义118.068万元，空头121.984万元，净空3.916万元，风险并未完全对冲。按[中信建投期货12月18日新户标准](https://www.cfc108.com/zxjtqh/kfzx/rszn/gssxfgs/index.shtml)隔夜开平各按成交额0.92个基点，[中金所4月30日通知转发件](https://www.bhfcc.com/customer-center-ques-details.html?id=15667)第一档申报免费，假设仅这一组订单，每腿每边滑点一跳，共200元。按[12月21日公布的22日投机标准](https://www.cfc108.com/zxjtqh/2026-12/21/article_2026122116433312413.shtml)15%乘各腿结算名义额，不抵扣的保证金参考36.03万元，另需承受逐日结算。以上只作情景，不外推未来费率。
 
-用 22 日收盘作压力测试，多一手 [IF2701](https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/bk/kj/jyxl_3494/202302/P020230306506944640628.pdf#page=29)、空一手 [IM2701](https://hicend.com.cn/ftpfile/static/file/upload/file/202207/19/XmLdsYVN6jKbP12Y.pdf#page=1)，每点分别为 300、200 元，名义金额 118.07 万、121.98 万元。假定下一交易日现货均不动，两腿基差都回到 21 日点数，一月组合毛收益为 3.0925 × 300 − 0.2734 × 200 = 873 元。换成三月，按 IF2703 收 3880.4、IM2703 收 5990.0，毛收益只剩 153 元。若进出各腿各损一跳，仅滑点就是 200 元，尚未扣费。
+以一至五个交易日为限，固定IF不变，IM上下各30点（约0.5%，取作对称压力），跳涨120点作尾部压力。只算隔夜退出，以下是参考价试算，含往返费和滑点，单位元。时间退出假设第五日回到22日两腿参考价。
 
-即使给一月组合上述有利的基差变化，沪深300 不动，中证1000 只需反弹 0.071% 左右就能耗尽毛利。若两月组合的基差均回到 21 日水平，且中证1000 单独收回当天相对跌幅的十分之一，两组合分别毛亏约 652、1372 元。反过来，若基差再走一次周二的变化，即使沪深300 涨 0.05%、中证1000 不动，一月仍毛亏约 280 元。**今天的相对强度无法支持这笔价差交易，单买收于 [4.032 元的 510300.SH](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/etf_flow/trade_date=2026-12-22/part-a8d46651b7ab1fd6b6c4.parquet)还要承担市场整体下跌。** 两者都放弃。明日只改判断，不能按确认收盘价回填成交，最早也要到 24 日重新定价。
+| 情景 | 目标IM 6,069.2 | 逆向IM 6,129.2 | 时间退出 | 跳涨至6,219.2 | 净盈亏比／两态保本胜率 |
+|---|---:|---:|---:|---:|---:|
+| 两腿按22日参考 | +5,359 | −6,642 | −642 | −24,644 | 0.81／55.35% |
+| 确认后IM已跌10点、IF不变 | +3,359 | −8,642 | −2,642 | −26,644 | 0.39／72.01% |
+| 仅空一手IM，按22日参考 | +5,696 | −6,305 | −304 | −24,307 | 0.90／52.54% |
+
+空IM少付一条腿的成本，却在两个指数同涨时承受全部方向风险。组合参考往返约642元，毛损益为300乘IF点差减200乘IM点差。即使中证1000现货跌30点，若IM贴水收窄27点且沪深300与IF都不动，毛利仅600元。固定上述目标和逆向价，若要求净赚至少等于净亏，以入场时还未到达逆向价为前提，按最小跳动反推IM卖出参考需在6,102.6至6,129.0之间。若确认时IM已跌且不反弹，就没有交集。若每边滑点加至两跳，组合往返再贵200元，所需下限进一步升至6,103.6。保本门槛没有样本胜率支持，不评分、不挂单。空仓在上述情景的交易损益为零。
+
+按[中金所2025年12月17日休市通知转发件](https://www.citicsf.com/e-futures/content/000509/819778)和[上交所日历](https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml)，截点后首个连续交易时段从23日09:30开始。23日15:00后才能核验收盘数据，若开盘前资料齐备，最早24日开盘再评估。两腿同步报价未知，验证成功也不自动开仓。
+
+时间均为北京时间。[权益清单](https://github.com/farfromexact/China-Equity-Engine/blob/d73629571a339ffa89026d5ff4606518b606ef1b/data/chat/radar_manifest.json)未设统一快照时刻，按源字段取时。22日指数16:36:36、广度16:36:47、逐股补齐16:37:06、行业16:37:09、期指16:37:15、会员16:37:49、ETF 16:37:52、期权16:38:14，商品仓股指表22日16:42:23生成，字段更新至23日08:26:53。指数换手仅5/7、行业两级涨幅155/156且换手120/156，未用缺失项。21日ETF、融资及期权收盘补采分别截至22日16:35:50、16:36:03及16:36:05。公开网页在23日08:37—08:43检索，动态页未证实截点前披露的数值不作为当时事实。
