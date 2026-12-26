@@ -1,97 +1,75 @@
-# 商品 Radar｜白糖等反弹，顺丁等回落
+# 商品 Radar｜新糖压低现货，顺丁涨在近月
 
-北京时间信息截点 2026-12-26 11:18｜研究 v29，收件规则 v29  
-[商品仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/radar_screen.json) `a88f05855f61130293ab3aefbbdf7b037d889bec`。下文均为北京时间，未注明年份的月份均按合约代码解读。
+北京时间信息截点 2026-12-26 12:53，研究 v30，收件规则 v29。[商品仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/radar_screen.json) `a88f05855f61130293ab3aefbbdf7b037d889bec`。时刻均为北京时间。
 
 ## 1. 一句话结论
 
-**继续空仓。** 未来24小时周末休市，最近可能错过白糖 SR705 反弹后的空单。新糖上市、采购平淡，但冻害尚难量化，在[夜末5119](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)抢空，一手目标净赚380元、认错亏830元。
+**继续空仓。** [新糖到货](https://www.msweet.com.cn/eportal/ui?articleKey=3230852&columnId=2590629&pageId=2590581)、[广西成交下移](https://www.hisugar.com/home/articleContent?id=2026122516232554211101)支持空郑糖五月，夜末追空到 5077 净赚 380 元，认错亏 430。24 小时内休市，周一最可能错过直接下跌。只在近月仍弱时卖远月反弹。
 
-【S1｜触发12月28日日盘可卖价5155–5160；撤销入场前成交价≤5077或≥5198，或当日日盘结束】
+【S2｜触发28日09:00至10:00首次五月买一5131–5135且一月卖一≤5077；撤销日盘先见五月成交≤5090或≥5158、一月成交≥5086、证实主产区大面积冻损、记录不全、首次未成或到时】
 
 ## 2. 数据质量与覆盖数表
 
-可辨别同月涨跌、移仓和夜盘反转。交割库存只看原生口径，外部报价另列。网页于12月26日11:21–11:29回查，引用截点前已发布的观测。
-
-|资料|覆盖与时钟|判断边界|
+|数据|实际覆盖和时点|能回答的问题|
 |---|---|---|
-|[初筛](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/radar_manifest.json)、[逐品种报告](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json)、[25日日终](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)与[24日同月](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)|日终至25日15:00，16:09生成。77品种、806合约全部配对，无进入退出。673份有成交，包括72个主力|[月度明细](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/commodity_context.json)可比较同一组合。71个品种有近次月流动对，油菜籽更换配对。国际铜换主力|
-|[同合约历史](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/market_state_latest.json)、[结算复核](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/wind_daily/field_quality.json)|20个交易日。24日806份获次日昨结验证，25日806份均有结算，待下一期交叉验证|未发现未解结算冲突。25日期权有26份缺结算，不按零估值|
-|[周五夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)|归12月28日，26日05:46生成。499份有成交末根，307份无夜盘成交记录。55个主力末根分别在23:00、01:00、02:30，数量42、10、3|Wind 已完成五分钟线的最后有成交一根，不作交易所正式夜收。夜盘未提供持仓字段值，不能据此判方向性增仓|
-|[期权抽样](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/latest.json)与[质量](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/quality_latest.json)|25日日终，16:10生成。64品种452份，有成交355份，成交量未知0份|有成交仅覆盖62个品种，局部平值可用，不能推全链偏斜或仓位|
-|[仓单记录](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-019.json)与外部资料|25日 Wind 按品种记录76行，单位为各自原生单位。产业调查、公司通知、海外定盘各按原始日期|仓单非社会库存，未获对应交易所逐项确认。现货代理不进入基差计算|
+|[日盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)及[前日](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)|12 月 25 日 16:09 出表，24、25 日各 806 合约，按所、品种、月份全部配对，零新增退出，持仓齐|[77 品种](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/radar_screen.json)均有同约日收和日结序列。[20 日质检](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/overview.json)80 组无未解错配，9 组待后日昨结核对|
+|[夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)|25 日晚至 26 日 02:30，归 28 日，05:46 生成。806 中 499 有末根、307 未见夜间成交，主力 55/77 有值|末个有成交五分钟收盘，非官方结算。无夜持仓，不能推新开方向|
+|[期权](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/latest.json)、[条款](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/contract_terms.json)|25 日 64 品种 452 合约，抽样自 5094 目录。77 个主力有乘数，静态跳价 19 日复核|[逐月目录](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/contract_meta.json)并未完整标准化费率和限幅，按准确月份另核。未使用 11 月旧交叉行情|
+|实货与海外|下文标明观测期和发布日，26 日午间查阅|区域成交、产品仓单、企业库存分开使用，仓单为 Wind，未以交易所原表确认单位或单日增量|
 
-**仓外补查。** 77是本批筛选分母。[中证金融研究院12月3日](https://www.cifcm.cn/yjzx/qhgc/202612/03/2128403399731851265.html)确认11月新上市葵油与氢氧化锂，[上期所12月21日](https://www.shfe.com.cn/publicnotice/spotlight/202612/t20261221_834573.html)确认瓦楞原纸18日上市。[九期量化26日02:31更新的合约表](https://hq.9qihuo.com/shouxufei)还列出 SO705 9550、LI2706 76080、CM2705 2632、FB2703 1092.5、BB2709 147.5及 L2702F、PP2702F、V2702F 8760、9240、5098，均按各合约原生报价。表更新时间并非各自成交时间。氢氧化锂需另核高镍正极订单，葵油看进口到货，瓦楞原纸看废纸成本，板材看交割与深度，带F的合约不能并入普通月份。上述工具缺同批相邻日、夜盘和期权链，暂不排名。
+仓外另查[11 月新增品种](https://www.cifcm.cn/yjzx/qhgc/202612/03/2128403399731851265.html)及[12 月 18 日上市的瓦楞原纸](https://www.shfe.com.cn/publicnotice/spotlight/202612/t20261221_834573.html)。[九期量化 26 日合约表](https://hq.9qihuo.com/shouxufei)列葵油 SO705 9550、氢氧化锂 LI2706 76080、瓦楞原纸 CM2705 2632，另有纤维板 FB2703 1092.5、胶板 BB2709 147.5 和 L2702F、PP2702F、V2702F 8760/9240/5098。按原生报价，更新时间不代表成交同步。分别待核到港、正极订单、废纸成本、板材成交与带 F 合约的交割约束，不拼入 77 个品种窗口。
 
 ## 3. 商品仪表盘
 
-**顺丁延续强势，白糖夜盘收复部分跌幅。铁矿与螺纹按收盘看均上涨，按结算看都下跌。**
+[全表](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/commodity_context.json)按同一主力月份比较，[五日](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/market_state_latest.json)以 18 日结为基准，不接连续合约。日收／结对各自前值，增仓为手，夜末栏对 25 日收盘。沪铜次日 01:00、金银原油 02:30，余下有夜值者均为 25 日 23:00。金元/克，银元/千克，原油元/桶，欧线指数点，其余元/吨。
 
-[收盘与结算](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)均取12月25日。日变分别对[24日同月前收、昨结](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)，[五日结算](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/market_state_latest.json)对18日。[增仓](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/commodity_context.json)为手，正数不代表净买入。[夜末](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)23时属25日，凌晨属26日，夜变依次对25日收、结。变化单位为%，价格除白银元/千克、原油元/桶、欧线指数点外均元/吨。
+|品种|日收／结|收涨跌%／结涨跌%|五日结%|主力／各月增仓|夜末／涨跌%|
+|---|---:|---:|---:|---:|---:|
+|白糖 SR705|5101/5105|−0.58/−1.03|−1.79|34595/37195|5119/+0.35|
+|棉花 CF705|14555/14810|−3.70/−2.44|−3.39|103871/98322|14520/−0.24|
+|豆粕 M2705|2911/2917|−1.12/−1.29|+0.73|−70709/−67623|2918/+0.24|
+|顺丁 BR2702|17310/17115|+1.91/+2.82|+1.27|8126/16637|17780/+2.72|
+|天胶 RU2705|20255/20265|−0.42/+0.90|−0.32|−4764/−5270|20545/+1.43|
+|原油 SC2702|568/567.1|0/−0.98|−2.51|472/1685|573.1/+0.90|
+|低硫 LU2702|4320/4397|−3.72/−3.49|−5.03|2995/12682|4465/+3.36|
+|燃料油 FU2703|3624/3602|+0.83/−1.02|−1.80|5634/4949|3700/+2.10|
+|铁矿 I2705|625.5/621.5|+1.05/−0.16|−0.56|−6646/−12968|628.5/+0.48|
+|螺纹 RB2705|2973/2965|+0.51/−0.34|+0.20|−2137/−8213|2978/+0.17|
+|碳酸锂 LC2705|84640/86120|−2.35/−3.41|−6.17|9247/−518|无末值|
+|铜 CU2702|92830/92040|+1.04/+0.77|+0.97|1261/560|93590/+0.82|
+|金 AU2702|781.72/783.96|−0.85/+0.44|−1.70|−3317/−1839|787.50/+0.74|
+|银 AG2702|10035/10137|−1.00/+2.07|−2.07|−10774/−11334|10281/+2.45|
+|集运欧线 EC2703|2403.5/2442.5|−0.78/−5.02|+0.43|2665/−926|无末值|
 
-|板块与主力|收/结|日变收/结|五日|主力/各月增仓|夜末（时间）|夜变对收/结|
-|---|---:|---:|---:|---:|---:|---:|
-|白糖 SR705|5101/5105|-0.58/-1.03|-1.79|+34595/+37195|5119（23:00）|+0.35/+0.27|
-|棉花 CF705|14555/14810|-3.70/-2.44|-3.39|+103871/+98322|14520（23:00）|-0.24/-1.96|
-|玉米 C2703|2158/2143|+1.51/+0.75|-0.60|-150204/-181720|2151（23:00）|-0.32/+0.37|
-|铁矿石 I2705|625.5/621.5|+1.05/-0.16|-0.56|-6646/-12968|628.5（23:00）|+0.48/+1.13|
-|螺纹钢 RB2705|2973/2965|+0.51/-0.34|+0.20|-2137/-8213|2978（23:00）|+0.17/+0.44|
-|白银 AG2702|10035/10137|-1.00/+2.07|-2.07|-10774/-11334|10281（02:30）|+2.45/+1.42|
-|铜 CU2702|92830/92040|+1.04/+0.77|+0.97|+1261/+560|93590（01:00）|+0.82/+1.68|
-|国际铜 BC2702|83430/82680|+1.16/+0.56|+1.24|+1556/-3100|84170（01:00）|+0.89/+1.80|
-|镍 NI2702|110040/111880|-2.74/-1.16|-2.97|+22362/+30454|110810（01:00）|+0.70/-0.96|
-|丁二烯橡胶 BR2702|17310/17115|+1.91/+2.82|+1.27|+8126/+16637|17780（23:00）|+2.72/+3.89|
-|聚丙烯 PP2705|8623/8620|+0.23/+0.63|+0.63|+15602/-3740|8691（23:00）|+0.79/+0.82|
-|原油 SC2702|568/567.1|+0.00/-0.98|-2.51|+472/+1685|573.1（02:30）|+0.90/+1.06|
-|低硫燃料油 LU2702|4320/4397|-3.72/-3.49|-5.03|+2995/+12682|4465（23:00）|+3.36/+1.55|
-|碳酸锂 LC2705|84640/86120|-2.35/-3.41|-6.17|+9247/-518|—|—|
-|集运指数（欧线） EC2703|2403.5/2442.5|-0.78/-5.02|+0.43|+2665/-926|—|—|
+收盘与结算严格反号 22/77，任一为零 8 个（收 7、结 6），两者均非零时 22/69。主力与同约各月增仓反号 10/77，5 个同时为零，非零中 10/72，均无缺失。唯一换主力的国际铜 BC2702 增 1556、原 BC2701 减 4700、合计减 3100。菜籽 RS 月差换对。六组仅有色贵金属结算涨跌中位数为正（+0.435%），银的日收方向却相反。锂与集运均不可把主力增仓当全曲线新增风险。
 
-77个主力全部有值。日涨跌反号22/77，任一为零8个（双零5个），剔零后22/69。主力与全月增仓反号10/77，双零5个，无单边零，剔零后10/72。国际铜原主力 BC2701 收86170，对前收+0.62%，结85330、对昨结+0.51%，减4700手。新主力加1556手远未抵消。LC2701 减11985手、EC2701 减3850手，均大于各自主力月份的增仓，不能据此认定空头集中加码。
-
-拆开[归25日的夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/2026-12-25.json)和[归28日的夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)。按24日收→前夜末→25日收→周五夜末，SR705 为5131→5110→5101→5119，三段为−21、−9、+18。BR2702 为16985→17155→17310→17780，三段+170、+155、+470。LU2702 为4487→4431→4320→4465，末段回补145，距24日收只差22。AG2702 为10136→10176→10035→10281，盘中转弱后又反超前收。NI2702 为113140→113170→110040→110810，夜反弹770仍低于日结，仓单79480降至78736也不支持把增仓跌价直接读作交割过剩。
+按实际顺序，白糖 5131→5101→5119，日盘 −30、夜段 +18，对结 +14。顺丁 16985→17310→17780，+325 再 +470，对结 +665。棉花 15115→14555→14520，−560 后只再跌 35，对结 −290。夜段在日盘之后，28 日日盘尚未发生。
 
 ## 4. 当前供需与合约定价的分歧
 
-### 白糖只有反弹未获采购跟进，才留得下空头利润
+**白糖的主要分歧在五月要保留多少升水。** [泛糖 24 日](https://www.hisugar.com/home/articleContent?id=2026122417321116292902)与[25 日](https://www.hisugar.com/home/articleContent?id=2026122516232554211101)广西主流成交 5076→5034 元/吨，周五报价仍见 5120–5150，报价不能替代成交。[前日](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)到[25 日日盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)，一月收 5086→5060，五月 5131→5101，五月减一月 45→41。[23:00 夜盘末根](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)两者分别反弹 17、18 至 5077、5119，差为 42。五月对广西成交的粗差扩至 85，含地区、品质、税运、时间差，不能当可锁定基差。若一月守 5077、五月继续贵 42，空五月只能亏成本。要赚到 5077，须一月跟跌至约 5035，或五月升水被压掉。前者接近已见的广西成交，后者缺少持有成本消失的依据。
 
-[泛糖科技24日17:34](https://www.hisugar.com/home/articleContent?id=2026122417321116292902)称节前采购以刚需为主，广西主流成交5076元/吨。[25日16:53](https://www.hisugar.com/home/articleContent?id=2026122516232554211101)降42至5034，广糖一级糖仍报5120–5150，南华二次报价已下调20。现货跟随盘面，成交与报价不能重复作证。[沐甜21日](https://www.msweet.com.cn/eportal/ui?articleKey=3230852&columnId=2590629&pageId=2590581)记录广西69家开榨、产能54.8万吨甘蔗/日，同比少0.8万吨；[凤糖集团24日披露](https://www.hisugar.com/home/articleContent?id=2026122408534176443669)和平公司23日开榨；[光大期货25日转述](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfieny0969467.shtml)称全区72家已开。开机不等于满产，先有砍运，才有成糖与注册。
+[Wind 仓单分片](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-019.json)白糖产品行 25 日原生值 11022、前值 5722，差 5300；[24 日快照](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)前值仍是 5722。[期弈雷达逐日表](https://www.qyld.info/variety-detail/SR/quotes)列 23、24、25 日为 5722、10022、11022，故单日增量可能只有 1000。仅采信两日增加 5300 个原生单位，不换吨，不判定集中注册时点。仓单增加支持可交割货变多，也可能只是旧货注册。五月增仓 34595，一月减 10094，六个月合计仍增 37195，移仓解释不完。价格与量仓算一层，区域成交与到货线索保守合计一层。
 
-[Wind 白糖仓单行](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-019.json)为24日5722、25日11022，报增5300；[第三方逐日表](https://www.qyld.info/variety-detail/SR/quotes)列24日10022，故单日增量存疑。两者在[23日5722](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-23.json)和25日11022一致，只取两日增5300。新货可交割性上升，也可能是既有库存转注册，不能据此推新增产糖量。
+**顺丁橡胶紧在眼前，二月还要涨多少才补得上？** [上期所日盘合约行](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-002.json)和[夜盘 93–95 行](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/night/part-004.json)显示，一、二、三月日收 17640/17310/16930，夜末 18235/17780/17300，各涨 595/470/370。二月日增仓 8126，三月增 6329，全月增 16637，夜间无持仓值。近端拉动确有延续，不能直接判定夜间是空头回补。二月夜量 197795 手，24 个五分钟时段有交易。[上期所 12 月 24 日公告](https://www.shfe.com.cn/publicnotice/newsrelease/202612/t20261224_834627.html)从 28 日交易日起仅列三、四、六月做市，[上周期](https://www.shfe.com.cn/services/trading/marketmaker/202611/t20261124_834194.html)还列二月。夜盘已属新周期，成交活跃仍不能保证退出深度。
 
-从[同一夜末曲线](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)倒推。SR701、703、705分别5077、5097、5119。固定1月不变，5月已付42元/吨，等于按四个月简单折年约2.48%的仓储、融资和季节净价差。若5月反弹至5155，差额78，折年约4.61%。若1月同时升36至5113，价差仍为42，单边做空就更容易看错。广西成交与5月差85，地区、品级、运费和时间均未完全对齐，不能视为可套基差。假设差额85保持，5月跌至5077需成交映射下移42至4992；若现货不动，两者差额需收至43。两种路径都比简单押注开榨更苛刻。
-
-**最大反证是冷害及进口替代变贵。** [南宁媒体24日转引气象台](https://www.hisugar.com/home/articleContent?id=2026122414273122891594)预计26–28日局部霜冻，沐甜已见个别糖厂砍运受阻。抢收会先增加短期入榨，若断槽延续或糖分下降，随后供给可能转弱。[巴西 Conab 22日](https://www.gov.br/conab/pt-br/assuntos/noticias/producao-de-cana-deve-chegar-a-694-2-milhoes-de-toneladas-na-safra-2026-27-aponta-conab)预计2026/27甘蔗增3.1%，但含糖率、乙醇分流使产糖降4.4%至4223万吨。海外支撑需经原糖、汇率、配额及到港传递，不能直接替代本周广西成交。若广西成交收复5076且出现持续断槽，供应压价解释降级。
-
-### 铜紧在前端，境内独有的溢价证据不足
-
-[SMM 25日14:29](https://news.metal.com/newscontent/KIF3YRVLTLPLAAS6MZHXSNT3KFLVPHU7TCDMW5A-year-end-available-supplies-continue-to-tighten-shanghai-spot-copper-premiums-surpass-4000-yuanmt-smm-shanghai-spot-copper)上海平水铜第二时段对 CU2701 成交升水4050–4100，确有即期缺货，但到1月还有新货与停工两重变量。[24日洋山周报](https://news.metal.com/newscontent/H4LUCL4UJGFXHQV6PIZLEZAMM2RCNS7I4LWFFYI-import-arbitrage-window-remains-open-spot-copper-liquidity-weak-smm-yangshan-copper-weekly-review)报上海保税库存较17日增1800吨至9300吨，进口盈利窗口打开，船期可能拖延。[25日11:40](https://news.metal.com/newscontent/23JRUAMF22Y4Q5DD477RINRKCIZZJMOCHJ5OHPY-spot-market-quiet-as-ex-china-markets-closed-for-christmas-holiday-smm-yangshan-spot-copper)询报盘很少。至截点未取得25日14:29以后、另一个上海调查时段中平水铜对1月实际成交低于3850且到货恢复的联合证据。未发布不能推断到货为零。
-
-[日收](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)→[26日01:00同末根](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)，沪铜1月减2月由95690−92830＝2860扩至96760−93590＝3170；保税国际铜由86170−83430＝2740扩至87210−84170＝3040。除以各自远月，沪铜3.08%→3.39%，保税铜3.28%→3.61%。两边同扩约300，后者斜率更大，税口径、交割库和可用货源又不同。更强解释是近端交货普遍紧张，不能拿两条曲线证明境内单独短缺。
-
-[沪铜每腿5吨、每跳10元/吨](https://www.shfe.cn/regulation/exchangerules/productrules/202512/t20251231_829954.html)，按[两腿费率](https://hq.9qihuo.com/shouxufei/heyue/cu)估手续费30、四次各一跳40、融资10，共80元/吨。若只回到3000，2800进的多近空远一组净赚600，跌到2690净亏950。即便回3170，净利1450，增加一跳成本即降至1400对1000，低于1.5倍。按3170追入、目标仍3170则净亏400。只有新的实货成交和进口延迟能支持更高目标，当前不增列新交易。
-
-**上期跟踪。** [26日07:21原案 C1](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/01fad0935089fa4e918650e3e36bbdb746f21e75/reports/2026/12/26/20261226T074340+0800_48a985377c4819bb44632196dbde3a72/commodities.md)只看28日09:00至10:15前，买 CU2701、卖 CU2702 各一手，同步可买价差2770–2800，往返不超过80元/吨。先见同步可卖差≤2690、上述新时段现货联合反证或到时未成即撤。两腿夜末不证明成交，周一未到，未触发也未核见撤销。原计划最晚29日退出。保税供应增加、两地共同走陡，加上2800入场时成本上调一跳即不合算（2770入场虽仍有1.82倍，但超过原案费用上限），研究降为观察，只按原时限复看，不与新单并行。
-
-### 集运最后一次定盘要再涨约一成
-
-[EC2612仅成交27手，收2862.5、结2859.5](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)，[最后交易日12月28日](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/contract_meta.json)。[能源中心交割规则](https://www.ine.cn/upload/20230817/1692251055754.pdf#page=47)取最后交易日及前两发布日欧线 SCFIS 算术平均。[航交所14日2497.00、21日2900.68](https://www.sse.net.cn/index/scfisTrace)，[28日](https://www.sse.net.cn/cninfo/notice/index/202512/t20251205_1411580.jsp)按[上周实际离港、周一15:05发布](https://www.sse.net.cn/files/pdf/buildingRule.pdf#page=6)，对应21–27日航次。收盘保本第三点为3×2862.5−2497−2900.68＝3189.82，较21日需再升9.97%，结算口径3180.82。若每手总摩擦假设200元、每点50元，买方需3201.82。
-
-[马士基11月25日公告](https://www.maersk.com/news/articles/2026/11/25/revise-peak-season-surcharge-far-east-asia-north-europe)远东至北欧12月14日起旺季附加费20尺750、40尺1500美元，后续离港运价可能继续体现，但部分可能已进入21日数据，公告也不代表落实。[25日 CCFI 欧洲线](https://www.sse.net.cn/index/singleIndex?indexType=ccfi)周涨5.8%。若仅作同幅压力测试，SCFIS 对应三次均值2822.20；两个指数的样本和计价不同，这一算例不预测定盘。28日15:00停市后才能看到结果，3月合约还受春节后运力回流影响，无法拿来复制最后一次定盘。放弃押注。
+[华泰期货 25 日早报](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfiepr7209744.shtml)列高顺开工率 66.62%，贸易商库存 3880 吨、企业 19400 吨，分别降 460、300；[盘后更新](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfivmf6524885.shtml)仍指原料检修和部分企业降负，同时轮胎开工走弱。[国泰君安期货 25 日据隆众等测算](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfirau0840303.shtml)，23 日企业与社会仓合计 3.31 万吨，周增 0.61%，样本并非上述两项简单相加。完全成本估 18826，按现货亏 1126，倒算现货约 17700。按夜价卖货还差 1046 才覆盖成本，原料等总成本回落 5.56% 就可抹平。成本线不是可成交底价。仓单[原生值](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-019.json)仍为 8930。量价与曲线合并一层，产能与原料约束一层，库存方向冲突不加分。
 
 ## 5. 产业链图
 
-**优先看新糖供应能否压过节前采购。顺丁的强势更依赖上游供给，轮胎需求仍可能把涨幅压回去。** 以下价格取[25日日终各月](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)和[周五夜末](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)，库存取[同批仓单行](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-019.json)。
+**甘蔗 → 糖厂 → 仓单。** [沐甜 21 日](https://www.msweet.com.cn/eportal/ui?articleKey=3230852&columnId=2590629&pageId=2590581)报广西已有 69 厂开榨，同比持平，日榨能力 54.8 万吨，少 0.8 万吨。供应增加是季节交付，不能当同比丰产。[25 日行业汇总](https://webnewslt1.pobo.net.cn/Data/FARMING/6855772.HTML)列榨季至 11 月产 167、销 44 万吨，同比分别多 21、9，产销差多 12 万吨，但累计进口少约 58.58 万吨。两项的简单合计反为少 46.58 万吨，未算期初库存和消费，不能给远月全年过剩结论。[巴西 Conab 22 日](https://www.gov.br/conab/pt-br/assuntos/noticias/producao-de-cana-deve-chegar-a-694-2-milhoes-de-toneladas-na-safra-2026-27-aponta-conab)预计制糖量降 4.4% 至 4223 万吨，国际价格与进口利润可能反向支撑远期。因此只研究三天新糖压力。
 
-|链条|从供应到价格|竞争解释和下一验证|
-|---|---|---|
-|甘蔗 → 糖厂 → 食品|新增开机和仓单增加，采购谨慎，近月低于5月。与1月交割相比，5月流动性更好，也能反映整个榨季|若冻害令出糖率下降，5月比近月更容易受损失预期提振。看广西实际成交能否收复5076，勿拿集团报价代替|
-|丁二烯 → 顺丁 → 轮胎|[华泰25日早报](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfiepr7209744.shtml)列24日丁二烯出厂15850、齐鲁 BR9000 报17700元/吨。同期行业高顺开工66.62%，贸易商库存3880吨、企业库存19400吨，各少460、300吨，统计周期未明，不作日变。[25日17:29跟进](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfivmf6524885.shtml)称原料检修和生产亏损压低开工。BR仓单8930持平，2月减3月从日收380扩至夜末480|产需双弱时，原料贵也可能先压缩利润。若轮胎厂继续停工、原料检修结束，低库存并不阻止2月补跌。看新一轮开工及厂库是否同升|
-|原棉 → 棉纱|[统计局25日](https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html)全国棉产658.4万吨，同比−0.9%。[华泰25日17:21](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfivky7081705.shtml)称18日商业库存597.08万吨，周增18.47万吨，24日纺企开机62.7%。CF701−705 夜末仍685元/吨，1月紧、远月弱|Wind 棉仓单431→595，二手24日前值448不符。若现货需求回升，远月折让先收敛。若仓单继续增且近月先跌，空5月可能只承担远端反弹风险|
-|矿石 → 生铁 → 螺纹|[统计局12月15日](https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966083.html)11月粗钢6788万吨、同比−2.9%。铁矿1月减5月夜末33，螺纹82。5月铁矿和螺纹日收同涨、各月持仓同降|钢厂补原料与减产托成材均可能；按假设1.6吨矿/吨钢，日收钢价+15扣矿价+6.5×1.6只余+4.6元，未扣焦炭、运费、成材率。看铁水产量与成材去库，不能认定利润与订单同步修复|
-|锂盐 → 正极|[Mysteel 25日晚盘评估](https://www.mysteel.com/mmlc/)电池级中价89500，日降1600，对 LC2701 另报升水中值1650。1月收87140，较5月高2500；仓单7979→7759|近端有支撑，但5月增仓与1月减仓共存，现货回落反映买盘约束。若现货升水降且1月先弱，才更像压力沿期限传导；不将评估中价减异时期收盘当作可成交基差|
+**丁二烯 → 顺丁 → 轮胎。** 二月相对三月从 380 扩到 480 元，一月相对二月从 330 扩到 455。原料紧令加工亏损的供应商有减产动机，若轮胎企业无法转嫁，成本上涨反会压低采购量。天胶五月夜段 +1.43% 低于顺丁二月，月份、配方和交割不同，不能用同比例手数复制替代利润。
 
-顺丁的关键在于**多少原料成本已经转嫁**。仅以24日出厂价静态测算，每吨耗料假设1.00–1.05吨，17780留给加工、运费、基差与利润的总额为1138–1930元，17350仅708–1500元。下一轮原料若上涨500元，同口径再挤掉500–525元，降负更有理由；若原料跌500元，产能恢复会削弱买入理由。此为跨时点成本压力测试，未取得25日同厂可比净采购价，不能据此计算吨毛利。
+**燃料油强于低硫，先把月份配平。** [低硫 LU](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-004.json)主力二月、[燃料油 FU](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/futures/part-002.json)主力三月。直接相减 4465−3700＝765，掺入 FU 二三月差 68。按相同的 24 日结、25 日结、日收、23:00 末笔，[LU](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/night/part-011.json) 减 [FU](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/night/part-008.json) 二月为 867→726→626→697，三月 826→730→645→710。三月从 24 日收盘算，LU 4406→4410，FU 3594→3700，收窄主要靠高硫走强。若三月回 645，[空 LU](https://www.ine.cn/upload/20211018/1634548472970.pdf#page=1)、[多 FU](https://www.shfe.com.cn/products/futures/energyandchemical/fu_f/standard_fu/202312/t20231205_327331.html)各一手 10 吨毛利 650 元，假设四边滑点与费用共 200 则净 450，回 730 亏 400。两月回到 726/730 就撤回弱势判断。日内反弹已收掉大半跌幅，缺同口径船燃成交、炼厂出率及运费推动，放弃，先看复市后实货高低硫价差。
+
+**棉花 → 轧花 → 纱厂。** [统计局 25 日 15:00](https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html)公布产量 658.4 万吨、同比 −0.9%，不能解释公布前的大跌。[期货日报当日上午引行业调查](https://qhweb.eastmoney.com/news/202612253964202841.html)显示销售进度慢于加工，高品质紧与总库存压力可并存。[各月](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)一月减仓 21791、五月增 103871，五月持仓变化标准分 3.12。[夜盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json)一月 15205 与五月 14520 差 685，低于日收差 730。近弱、远端跌势减速，等新棉销售和可交割品质分布，放弃跟空。
+
+**航次 → 结算运价 → 到期。** [EC2612](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)仅成交 27 手，收 2862.5、结 2859.5。[交割规则](https://www.shfe.com.cn/products/futures/index_f/ec_f/manual/202511/P020251118364288519657.pdf#page=36)取最后三个公布值平均，[航交所 14、21 日](https://www.sse.net.cn/index/scfisTrace)欧线 2497.00、2900.68，[28 日](https://www.sse.net.cn/cninfo/notice/index/202512/t20251205_1411580.jsp)最后一值须达 3×2862.5−2497−2900.68＝3189.82，较上一值再涨 9.97% 才覆盖收盘价，结算口径为 3180.82，均未扣费。[周一 15:05](https://www.sse.net.cn/files/pdf/buildingRule.pdf#page=6)发布晚于收盘，不能看到定盘后再交易当月。一月结 3768，春节前订舱提价不等于已离港实现，不用三月大跌替它定价。
+
+**上期跟踪。** [12 月 26 日 11:18 的 S1、B1](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/1d638719b39f98ca6f2c135cd4649c0746d26c42/reports/2026/12/26/20261226T113848+0800_d4f6366b5074a58d66f2eae2e0844b33/commodities.md) 同限 28 日日盘、最迟 30 日 14:55 退出。SR705 空 5155–5160，先见≤5077 或≥5198 撤。BR2702 多 17320–17350，先见≤17050 或≥17900 撤。两项日盘尚未开始，均未触发、未见撤销，原日盘结束即失效。前者若按原目标 5077、失效 5198、费用 40，5155 入场净利 740 对净损 470，但要涨 36 才能参与，糖价已可能随近月一起修复。后者须回吐至少 430，若三月不动，二三月差只余至多 50，原来拿来支持买入的近端强势会消失。两案降为观察，不滚期。
+
+[26 日 07:21 的 C1](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/1d638719b39f98ca6f2c135cd4649c0746d26c42/reports/2026/12/26/20261226T074340+0800_48a985377c4819bb44632196dbde3a72/commodities.md) 多 CU2701 空 CU2702 各一手，只限 28 日 09:00 至 10:15 前同步买差 2770–2800、往返≤80 元/吨，先见可卖差≤2690、25 日 14:29 后新一轮上海平水铜成交对一月升水低于 3850 且到货恢复、或到时即撤，按原案最迟 29 日退出。[日盘](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)收差 2860，[夜末](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json) 01:00 差 96760−93590＝3170，同刻国际铜 87210−84170＝3040。两个市场近端都贵，税制不同不直接相减。未到窗、未核见联合反证，保留原时限观察，末笔不能证明两腿成交。
 
 ## 6. 统一机会榜
 
@@ -99,93 +77,64 @@
 
 | 方向 | 总分 | 逻辑25 | 赔率25 | 催化20 | 价与波15 | 技术15 | 预期持有 | 阶段 | 工具 | 亏损封顶 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S1 新糖供应压价 | 现61/条75 | 19/19 | 8/18 | 15/15 | 8/12 | 11/11 | 最多3个交易日 | 待触发 | SR705 空1 | 否 |
-| B1 顺丁成本支撑 | 现53/条72 | 18/18 | 5/18 | 13/13 | 5/11 | 12/12 | 最多3个交易日 | 待触发 | BR2702 多1 | 否 |
+| S2 新糖供应压价 | 现63/条71 | 18/18 | 12/19 | 13/13 | 10/13 | 10/8 | 至30日14:55 | 待触发 | SR705 空1 | 否 |
+| B2 顺丁供应收缩 | 现60/条62 | 17/15 | 10/17 | 14/12 | 8/11 | 11/7 | 至30日14:55 | 放弃 | BR2702 多1 | 否 |
 
-- S1｜SR705=5119元/吨×10@2026-12-25 23:00夜盘末根五分钟收盘｜商品2层/中｜条件价=5155–5160元/吨｜【S1｜触发12月28日日盘可卖价5155–5160；撤销入场前成交价≤5077或≥5198，或当日日盘结束】
-- B1｜BR2702=17780元/吨×5@2026-12-25 23:00夜盘末根五分钟收盘｜商品2层/中｜条件价=17320–17350元/吨｜【B1｜触发12月28日日盘可买价17320–17350；撤销入场前成交价≤17050或≥17900，或当日日盘结束】
+- S2｜SR705=5119元/吨×10@2026-12-25 23:00末笔五分钟收盘｜商品2层/中｜条件价=5131–5135元/吨｜【S2｜触发28日09:00至10:00首次五月买一5131–5135且一月卖一≤5077；撤销日盘先见五月成交≤5090或≥5158、一月成交≥5086、证实主产区大面积冻损、记录不全、首次未成或到时】
+- B2｜BR2702=17780元/吨×5@2026-12-25 23:00末笔五分钟收盘｜商品2层/中｜条件价=17640元/吨｜【B2｜触发仅研究17640且二三月差>380；撤销本期不下单，28日10:00结束观察】
 
-【S1】[25日成交344779手、主力增34595手](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)且各月合计增仓，配合开榨与刚需采购，盘面与实体各一层。仓单、跟跌报价和曲线不重复计票。冻害和巴西减糖削弱方向，首目标需穿过5090日低，催化与技术留折扣。若剔除24日仓单变化，仍有23–25日净增加与真实开机，等待反弹的选择不变。
-
-【B1】[成交302735手](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json)、[各月合计增16637手](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/commodity_context.json)，价仓与近端走强合看一层，检修及库存调查一层。缺当日原料确价，末端不强，期权保护偏贵，现价距目标仅120。两者按条件价比较，若白糖成本翻倍，顺丁的净比优势更明确。两项都受节前减仓和汇率冲击，不叠加。
+白糖有成交价下移和交付进度支撑，方向强过顺丁。条件价改善，但反弹本身削弱技术分。顺丁现价动量较好，回落若来自原料转松则直接失去供应依据，条分只测原料约束仍在的情景。低硫相对价值没有独立的下一段利润来源。商品两项实际各按两层、中等可信度，期权与夜盘不重复记分。
 
 ## 7. 最多三张完整研究／交易卡
 
-**只考虑一笔。** 报价满足任一卡且复核通过才试一手，先到先选，同时满足优先白糖，首笔成交即停止另一方案。两项都不加仓、不展期。开仓看28日日盘逐笔，先查撤销，再看可供一手的买一（空单）或卖一（多单），价外不追。夜盘已结束，窗口未到。每笔须确认有效限幅、保证金、费用、开仓权限与成交深度，并按实际成本复核净比至少1.5，无法核实时保持空仓。
+**【S2】只卖五月，观察一月。** 供应释放支持近端偏弱，霜冻导致的短期抢收可能增加供应，也可能因糖分损失而压低最终产量。真正不利的是一月已率先收回失地。以[24 日收盘 5131、结算 5158](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/snapshots/2026-12-24.json)为回抽起点与失效点，5135 为起点上方四跳的主观容差。用夜末一月价 5077 作为五月目标情景。只看 28 日日盘最初一小时，阈值见【S2】。5131 较夜末高 12，约为夜盘振幅 25 的一半，且高于夜高 5122，不能预设成交。若一月不动，五月需升水至少 54，若两月齐涨 12，一月达 5089 就已撤销。这是等远月偏贵，放弃整条曲线的反弹。
 
-|项目|【S1】白糖 SR705 空1|【B1】顺丁 BR2702 多1|
-|---|---|---|
-|合约、参考、期限|[郑商所细则](https://www.czce.com.cn/cn/uploadfile/2022/08/31/20220831173953727.pdf#page=1)10吨/手，每点10元，跳1元/吨即10元。25日23:00参考5119。目录最后交易日2027年5月19日|[上期所细则](https://www.shfe.com.cn/regulation/exchangerules/productrules/202512/t20251231_829967.html)5吨/手，每点5元，跳5元/吨即25元。同期参考17780。目录最后交易日2027年2月15日|
-|入场与撤销|按第6章【S1】，以区间不利端5155复算，围绕24日结算5158|按第6章【B1】，以不利端17350复算，靠近25日高点17340和夜低17320|
-|目标、失效|可买回价≤5077止盈，≥5198认错。分别取夜末1月价及18日5月结算，后者意味收复一周跌幅|可卖出价≥17900止盈，≤17050认错。前者较夜高17825多75，后者回到日结17115下方，夜盘突破失效|
-|时间退出|未先触价，12月30日14:55开始平仓|同左，节前退出，不进入交割月前月|
-|往返预算|手续费及加收10、冲击两跳20、融资10，合计40元|手续费及加收15、冲击三跳75、融资10，合计100元|
+自 09:00 起逐笔看有一手深度、同秒更新的五月买一和一月卖一，首个合格报价按买一限价卖，未即成撤回。撤销优先。冻损只认省级农业部门或主产糖企对多个主产县减产的公开确认，局部预报仅观察。入场后用一手卖一≤5077 止盈、≥5158 止损，或一月成交≥5086、同级冻损确认时立即买回，最晚 30 日 14:55 开始平。早退按实价算。持仓中近月先强、五月仍在 5131 时退出约亏 40。无加仓。
 
-[主力参数](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/contract_terms.json)的跳价参考复核于12月19日，与上述条款对照；[25日准确合约目录](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/contract_meta.json)核乘数与日期。[11月6日白糖新规](https://www.czce.com.cn/cn/content_file/flfg/zcjywgz/pzxz/2026/11/a97e74ce10cf4e92a51c2e5a4da697a3.pdf#page=1)从2711起适用，不套到705。按[九期量化25日23:43更新的费率及26日02:31价格表](https://hq.9qihuo.com/shouxufei)，顺丁开平约3.73元，白糖该页0.10元与[同站分表](https://www.9qihuo.com/shouxufei/SR)隔夜往返4元矛盾，取较高预算。融资为三日内预留，人民币合约无汇兑与展期支出。
+[白糖合约资料](https://gffcc.com/h5/wzxqh5?articleid=505366&code=zzspjys)及[逐月参数](https://fee.suiqierdong.com/czce/sr/)，10 吨/手，跳 1 元即 10 元。按[期商费表](https://www.eafutures.com/sxfbz.html)双边 16、滑点两跳 20、资金 4，往返共 40 元。[第三方板价](https://www.9qihuo.com/shouxufei/SR)参考上限 5361、保证金 6%，[期商示例](https://www.eafutures.com/bzjbz)按 13% 预留，条件价 5131 名义 51310 元，保证金约 6670 元。提高至 20% 约增 3592 元，另备浮亏。
 
-**单手期货损益。** 净额为方向×（退出−进价）×乘数−往返预算，单位元。先遇退出条件即停止，不取之后价格。中间情景假设时间到恰回最新夜末，用来衡量只修复回撤、不进一步突破的结果。
+|空一手，净元|目标 5077|失效 5158|净比／保本|时间退出 5119|跳至 5198|
+|---|---:|---:|---|---:|---:|
+|参考 5119|+380|−430|0.88 / 53.09%|−40|−830|
+|条件 5131|+500|−310|1.61 / 38.27%|+80|−710|
+|条件 5135|+540|−270|2.00 / 33.33%|+120|−670|
 
-|合约与进价|好，目标|中，时间退|坏，止损|跳过止损|含成本保本价|净赚/净亏|两状态保本胜率|
-|---|---:|---:|---:|---:|---:|---:|---:|
-|SR705 参考5119|+380|−40|−830|5255时−1400|5115|0.46|68.60%|
-|SR705 条件5155|+740|+320|−470|5255时−1040|5151|1.57|38.84%|
-|BR2702 参考17780|+500|−100|−3750|16500时−6500|17800|0.13|88.24%|
-|BR2702 条件17350|+2650|+2050|−1600|16500时−4350|17370|1.66|37.65%|
+若只回到 5101，5131 卖净赚 260，低于计划损失。成本翻倍时到 5077 净 460 对 350。若两月等跌，直接空五月赚钱，卖五月买一月却不赚钱。反之，五月只涨 2、一月涨 20 才轮到价差占优。近月临近交割，放弃两腿。若开盘不回抽直接到日低 5090，从 5119 模拟最多先取 250，空仓放弃这段，也避开先涨回 5158 的 430。若按首板 5361、次日再涨 8% 压力假设，参考亏 2460/6749，5131 亏 2340/6629，次日幅度仅作冲击测试。
 
-**【S1】提前做贵在止损距离。** 若直接重访5090，参考空单净赚250元，等待者错过；若先反弹至5155，抢空先浮亏360元。下一窗口可以错过这一段，周末本身无法成交。以[20日同月结算收益标准差](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/market_state_latest.json)换算，糖一日约27、三日约46元/吨，反弹36可达，条件后再跌78仍需强于常态的卖压。若仅跌回5105，净赚460，尚低于止损470。做空5月、买1月虽能减弱普涨风险，若上涨源于冻害推高远期损失预期，两腿仍可能亏损，1月又临近交割，故只保留单边限价。
+**【B2】追涨与等回撤均放弃。** [合约](https://www.shfe.com.cn/products/futures/energyandchemical/br_f/standard_br_f/202312/t20231205_327333.html) 5 吨/手，跳 5 元即 25 元。按[开平费](https://fee.suiqierdong.com/shfe/br/)与[期商表](https://www.eafutures.com/sxfbz.html)较高情形预留 20、滑点三跳 75、资金 5，合计 100。二月日收 17310 是夜间溢价全部消失的失效点，目标 18235 借一月夜价测算强延续。若一月不动，要求一二月差从 455 归零；若差不变，一月得再涨到 18690。更保守的是只重访二月夜高 17825。
 
-**【B1】早买等于为高开支付过多。** 若回踩不破，17350至17900需涨550，约等于三日波动尺度507，最后一段需原料继续走强。若只到17700，净赚1650对止损1600。对比买2月卖3月，以目前480月差、每腿5吨、组合往返假设200元，哪怕两月齐涨500，组合仍亏200；若月差缩回380，亏700。2月成交及持仓更厚，单腿承担原料上涨更直接。
+|多一手，净元|强延续 18235|跌到 17310|净比／保本|时间退出 17780|跳到日低 16950|
+|---|---:|---:|---|---:|---:|
+|参考 17780|+2175|−2450|0.89 / 52.97%|−100|−4250|
+|对照 17640|+2875|−1750|1.64 / 37.84%|+600|−3550|
 
-**反算可行价。** 以净比至少1.5的主观筛选线，目标与止损固定，糖空最低价为(5077＋1.5×5198)÷2.5＋4＝5153.6，顺丁多最高价为(17900＋1.5×17050)÷2.5−20＝17370。两个报价区间均有整跳交集。按每100元计划损失，糖和顺丁的目标净利分别约157、166元，表内跳空情景亏221、272元。后者的赔率改善不足以抵偿原料不确定性和跳空压力。费用翻倍时，糖仅5158–5160合算，顺丁17350仍有1.50倍，成本冲击下顺丁更稳。若从参考价直接到目标，两笔均不参与。空仓所有情景损益为零，保本率不含时间退出，也不推定实际胜率。
+两种入价只回 17825 分别净赚 125/825，回到 17700 则 −500/+200。28 日 09:00–10:00 用一月日收 17640 作二月回落对照，三月不动则月差 340，已低于日收 380。若要求二月买一减三月卖一仍大于 380，二月卖一 17640 时三月卖一最多 17255，且买卖价差会进一步收紧约束。三月单独走弱也能满足价差，不能证明二月要涨。假想成交后按二月买一先到 18235 或 17310 退出，价差退回 380 或以下提前退出，未到则 30 日 14:55 平。前表假定没有先触发价差退出。
 
-**极端波动。** 以上述第三方合约表为压力参照，SR705限价4849–5361、保证金6%，BR2702为15400–18825、12%，不把目录原值当正式费率。按条件价名义额51550、86750元，示例保证金3093、10410元，提至20%需再备7217、6940元，另计浮亏。[郑商所](https://www.czce.com.cn/cn/uploadfile/2022/09/06/20220906164758217.pdf#page=4)和[上期所](https://www.shfe.cn/regulation/exchangerules/otherrules/202606/t20260622_832192.html)单边市规则作压力假设，首板以板价结算，次日幅度加3个百分点至8%、13%，忽略取整。空糖一板/两板约亏2100/6389，做多顺丁约亏9850/19860；参考价进入分别2460/6749、12000/22010。连续无对手、临时提保或强平会进一步扩大亏损，止损不封顶。
+[交易所 7 月 8 日通知](https://www.shfe.com.cn/publicnotice/notice/202607/t20260708_832506.html)与[25 日合约对照](https://hq.9qihuo.com/shouxufei)支持按一般保证金 12%、限幅 10% 压测，参考名义 88900 元、保证金 10668。按[风险办法](https://www.shfe.com.cn/regulation/exchangerules/otherrules/202606/t20260622_832192.html)首板 15400、续跌 13% 测试，参考亏 12000/22010，17640 亏 11300/21310，若保证金按原名义提至 15% 另需 2667。两案止损均不封顶，封板、追加保证金及无法退出可同时发生。均为人民币、期内无展期。保本只算目标与止损两态，原价平各亏成本。
+
+以单手风险为限，统一按不超过 2450 元计划损失、同一退出日比较，未用额度持现金，空仓为零，不按赔率放大手数。
 
 ## 8. 商品期权专项
 
-**三日内押方向，期货等限价更直接；若必须封顶损失，宁可不做，也不按旧收盘买保护。**
+[64 品种抽样](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/latest.json)中，IV、Delta、Gamma 各自为 354/452、438/452、438/452，有成交为 354/355、355/355、355/355，零量 97、未知 0。单一到期不能给期限结构。以 25 日日终供应商字段为准，日结与夜价不可拼接。
 
-按[452份原始记录](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/snapshots/2026-12-25.json.gz)重算，IV、Delta、Gamma 分别有效354/452、438/452、438/452；成交量为正的355份中分别354/355、355/355、355/355。[局部曲面](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/surface_latest.json)有59组平值、28组系统偏斜标记，完整曲面、仓位与执行均未就绪。每品种只有一个到期样本，不能判断期限溢价。
+[顺丁二月 1 月 25 日到期](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/options_SHFE_BR/part-001.json) 6 腿中 5 腿有量且有 IV，18400 沽零量无 IV。标的结 17115，17200 购沽收 770/662、结 691/776，IV 36.11%/36.21%，高于[同约二十日实现波动](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/market_state/part-013.json) 26.15%。18400 购 Δ +0.290、16000 沽 −0.229，满足 ±0.05，购减沽为 35.17−40.05＝−4.88 点，局部蝶差 1.45 点。夜价已近 17800，不能沿用原平值。若仅按日收模拟买 17200 购卖 18400 购，净支 468 点，持至到期不计成本保本 17668，最多毛赚 732 点，最多损失 468 点，分别乘 5。美式短腿提前行权会产生期货风险。缺夜后同刻权利金，不能据此成交。
 
-|25日结算选平值，Wind IV 单位%|认购/认沽结算，元/吨|认购/认沽 IV|均值/20日实际波动|重估重点|
-|---|---:|---:|---:|---|
-|SR705，2027-04-13，5100|121/113|10.79/11.16|10.98/8.23|仅两份，Delta +0.5143/−0.4830，无两翼。夜末升至5119，认沽轻度虚值|
-|BR2702，2027-01-25，17200|691/776|36.11/36.21|36.16/26.15|六份中五份有量。夜末17780，原平值认购已实值580，不能照搬日终Delta|
-
-实际波动取[同月20个日结简单收益样本标准差×√252](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/market_state_latest.json)，与单一到期隐含波动的期限不同。固定执行价，不滚动选腿。BR2702C18400 与 P16000 的 Delta 为+0.2898、−0.2291，IV 35.17%与40.05%，认购减认沽−4.88个百分点，按绝对Delta距0.25不超0.02的研究标准两翼均不合格。作为校验，LC2705 到期2027-04-08的 C100000 与 P76000 符合，分别+0.2436、−0.2567，40.04%−39.69%＝+0.35个百分点；认沽日量仅4手，不能据此卖尾部。
-
-[白糖期权](https://www.czce.com.cn/cn/rootfiles/2024/06/20/1715234707498668-1715234707540581.pdf#page=8)及[顺丁期权](https://www.shfe.com.cn/content/2023_BR/BR-FJ2.pdf#page=1)均按美式、一份对一手期货。25日 SR705P5100 收119.5，14:59:07买卖114/117；BR2702C17200 收770，14:59:55买卖706/800。旧盘价差折每手30、470元，未来权利金未知。用期货美式二叉树501步、连续年利率假设2%、实际天数/365，固定条件价5155和17350，于28日按上述单腿 IV、剩106及28天，估入场权利金约97.03和765.90元/吨，非成交假设。按历史价差另加费用与冲击，往返共假设50和550元/手。
-
-|买一份，30日距到期104/26天，元/手|IV下降|IV不变|IV上升|
-|---|---:|---:|---:|
-|糖沽，标的5077，IV 9.16/11.16/13.16%|+87|+301|+516|
-|糖沽，5155|−275|−61|+153|
-|糖沽，5198|−434|−229|−19|
-|顺丁购，标的17050，IV 28.11/36.11/44.11%|−2177|−1452|−727|
-|顺丁购，17350|−1406|−674|+57|
-|顺丁购，17900|+354|+1021|+1717|
-
-只比较持至30日的独立期权情景，不套期货止损后再索取远期收益。平盘耗时、检修或天气风险消退后 IV 回落均损害买方。若跳空至糖5255、顺丁16500且 IV 不变，到30日仍在该价，分别约亏416、2597元。固定其他假设，按基准目标估值，糖沽入场需低于约53.1元/吨、顺丁购低于约440.1元/吨，净收益才追平相应期货。若单独持至到期，毛支付分别为10×max(5100−糖价,0)及5×max(顺丁价−17200,0)，扣示例权利金与相同费用约在4998、18076保本。观察到的波动溢价不足以证明该卖波动，冻害与断供的跳空足以使卖方被动追保。
+[糖五月 4 月 13 日到期](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/options_CZCE_SR/part-001.json)只采 5100 购沽，均有量，IV 10.79%/11.16%，均值 10.98%，高于同约实现 8.23%。按沽收 119.5，到期标的 5077 仅付 23，毛亏 965 元/手，平或涨至 5100 以上亏 1195。三天内快速下跌伴波升才可能靠重估弥补时间损耗，平盘及天气风险消退压波都不利，卖波则暴露跳空。[棉花](https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/chat/options_CZCE_CF/part-001.json) 4 腿中 3 腿有量，14200 购缺 IV。以上不推全链和做市商仓位，缺同步重估价不报提前退出收益，保留期货。
 
 ## 9. 下一合法交易窗口风险地图
 
-**截点是周六，纽约仍是25日22:18（冬令时），伦敦26日03:18。** [ICE 美国假期表](https://status.ice.com/publicdocs/futures/IFUS_Trading_Hours_Holiday_Calendar.pdf)确认25日原糖、棉花休市，28日恢复。国内周五晚白糖上涨18元期间没有美国原糖同步印证；原油和顺丁末值又相隔三个半小时，不能用凌晨油价解释23时已完成的整段涨幅。
-
-[郑商所交易管理办法](https://www.czce.com.cn/cn/uploadfile/2023/04/27/20230427112409129.pdf#page=6)、[白糖交易时间](https://www.czce.com.cn/cn/uploadfile/2022/08/31/20220831173953727.pdf#page=1)和[上期所时段表](https://www.shfe.com.cn/services/calenderandholidays/tradinghours/)下，两张卡最近夜盘均已归28日。26、27日晚不开夜盘，下一可参与连续竞价为28日09:00–10:15、10:30–11:30、13:30–15:00。周末原料检修或蔗区受灾若直接把价格推过失效位，按第7章放弃。28日21:00开始的是下一交易日夜盘，不延长首笔期限。
+[郑商所休市安排](https://www.hongtaqh.com/wsyyt/ywgg/202512/20251218_11350.html)、[白糖时段](https://gffcc.com/h5/wzxqh5?articleid=505366&code=zzspjys)、[上期所休市表](https://www.shfe.com.cn/services/calenderandholidays/holiday/)与[交易时段](https://www.shfe.com.cn/services/calenderandholidays/tradinghours/)对应 28 日周一 09:00 日盘。[夜盘品种的集合竞价](https://www.citicf.com/e-futures/csc/question/6)已于 25 日晚发生，周六、周日晚上无补场。开盘跳过区间不追，未触及撤销线只在首次回到区间并满足全部条件时参与。下单前复核有效合约、当日限幅、保证金、手续费、交易状态及足额双边深度，不能满足预算即放弃。夜末的铜和能源不同步，尤其 SC2701 末笔 22:45 与 SC2702 02:30 不可组成价差。海外圣诞后流动性恢复可能令持仓间相关性突变，不叠加。
 
 ## 10. 未来24小时／7天事件
 
-**先看霜冻是否真正中断压榨，再看节前流动性。** 观察不自动构成首笔条件。
-
-|北京时间|有决策意义的变化|
-|---|---|
-|至27日11:18|[南宁26–28日预报](https://www.hisugar.com/home/articleContent?id=2026122414273122891594)已提示局部霜冻，预警本身信息有限。若糖厂确认连续断槽且后续成交回升，重估5月空头；周末不预埋单。同步核实顺丁原料装置是否提前复产|
-|28日15:05及日后|欧线定盘对照3189.82，结果影响1月预期，不能倒做12月。[光大期货](https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfieny0969467.shtml)报原糖预计延至北京21:00、纽约08:00恢复，具体时刻以 ICE 临时通知为准。广西新成交、仓单及顺丁报价一经发布再核，若进口成本或原料价格跳变，先管理已有风险|
-|29–30日|[上期所25日公告](https://www.shfe.com.cn/publicnotice/notice/202612/t20261225_834653.html)29日起仓单和国债作保证金手续费调零，29日结算起国债折扣比率升至90%，仓单仍80%。不等于库存增减或现金保证金普降。30日两卡按时间退出|
-|31日至1月2日11:18|[国联期货25日提示](https://www.glqh.com/jyts/51099.jhtml)31日 SC2701、LU2701、FU2701 最后交易日。近月流动性可能先收缩。[上期所](https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834543.html)和[郑商所18日公告转录](https://chinaexchangecirculars.com/zh/notices/czce-59a14bcad94e532f8006/)明确31日晚无夜盘、1月1–3日休市，不持仓跨节|
+- 26–27 日，查[广西 24 日气象预报](https://www.hisugar.com/home/articleContent?id=2026122414273122891594)所指 26–28 日局部霜冻是否出现跨县实害，区分抢收与糖分损失。27 日 09:30 [工业效益](https://www.stats.gov.cn/sj/fbrc/bnxxfb/)若显示下游利润率企稳，减弱轮胎端需求拖累的假设，不能单靠总量推订单。
+- 28 日核新糖实成交、预报转仓单、原料复产，欧线定盘在收市之后。30 日 14:55 前述交易到期退出，[EIA 周报](https://www.eia.gov/petroleum/supply/weekly/schedule.php)常规北京时间 23:30，若原油与馏分油同去库再查炼厂利润。
+- 31 日 09:30 制造业 PMI，若交货加快、订单反弱，工业品涨价更难传导。近月原油链接近最后交易日，[上期所 31 日晚不开夜盘](https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834543.html)，不得把流动性风险拖到假期。
 
 ## 11. 最终行动四行
 
-A. 继续空仓，最可能错过【S1】白糖 SR705 反弹后的做空机会，现价不足以抵偿天气反转。  
-B. 【S1】与【B1】均只针对首笔，按第7章先满足者试一手、同时满足优先白糖，不加仓。  
-C. 28日看广西实际成交能否收复5076，以及糖厂有无连续断槽，以区分短时抢收与持续减产。  
-D. 回避追空棉花远月、追买铜近月价差及押注 EC2612 最后定盘，分别受近端紧张、跨市场同涨与发布滞后制约。
+A. 继续空仓，接受【S2】白糖五月从夜价直接下跌而错过的风险。  
+B. 只按【S2】等周一首小时的五月相对高价，先撤销后判断，首笔一手，不加仓。  
+C. 28 日复看广西主流成交和交货节奏，用来判断新糖压力是否延续。  
+D. 回避【B2】追多和欧线末日押注，前者需供应紧张继续扩散，后者定盘太晚。
