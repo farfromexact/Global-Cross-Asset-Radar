@@ -247,7 +247,7 @@ def structure_issues(domain, body):
     return issues
 
 
-def decision_issues(body):
+def decision_issues(body, *, board=False):
     # Inspect visible Markdown only. Archive the original bytes, including its formatting.
     text = visible_markdown(body)
     rank = report_section(text, r'机会(?:排行)?榜|机会排[名序]|opportunit(?:y|ies) rank', include_title=True)
@@ -269,8 +269,11 @@ def decision_issues(body):
             if NON_INSTRUMENT_CANDIDATE.search(' '.join(row)):
                 issues.append(f'机会榜第{n}行：候选须为具体可交易工具或合约，勿填抽象宏观变量')
             candidates = [cell for title, cell in zip(headers, row)
-                          if re.search(r'候选|工具|合约|方案|主题|表达|品种|标的|机会', title)]
+                          if re.search(r'候选|工具|合约|方案|主题|表达|品种|标的|机会', title)
+                          or (board and title == '方向')]
             row_names = set()
+            if board and row[0]:
+                row_names.add(row[0].split()[0])
             for cell in candidates or row[:1]:
                 label = re.sub(r'^\d+[.、):\s]+', '', cell).strip()
                 if re.search(r'[A-Za-z\u4e00-\u9fff]|\d{6}', label):
@@ -280,9 +283,10 @@ def decision_issues(body):
             if not row_names:
                 issues.append(f'机会榜第{n}行缺候选名或工具')
             names.update(row_names)
-            issue = score_issue(headers, row)
-            if issue:
-                issues.append(f'机会榜第{n}行：{issue}')
+            if not board:  # Compact rows are checked with their price basis in board_record.
+                issue = score_issue(headers, row)
+                if issue:
+                    issues.append(f'机会榜第{n}行：{issue}')
     elif not justified_empty_rank(rank):
         issues.append('补统一机会榜的候选比较表，或写明空榜原因和下一验证条件')
 
@@ -390,32 +394,122 @@ def plan_record(row, domain):
                 证据可信度=confidence, 执行状态=state, 触发与撤销=tag[2])
 
 
-def v26_issues(reports):
+# The reader-facing board is stored as supplied. Join the short rows to their
+# price/trigger notes in memory, reusing the v26 quote, evidence and action checks.
+V29_FILE = re.compile(r'[-_]v29[-_.]', re.I)
+V29_MARK = re.compile(r'收件规则\s*v29\b', re.I)
+BOARD_COLUMNS = ('方向', '总分', '逻辑25', '赔率25', '催化20', '价与波15', '技术15',
+                 '预期持有', '阶段', '工具', '亏损封顶')
+BOARD_NOTE = re.compile(rf'^ *[-*] +({PLAN_ID}) *｜(.+)$', re.M)
+
+
+def board_notes(rank):
+    notes = {}
+    for key, fields in BOARD_NOTE.findall(rank):
+        require(key not in notes, f'{key} 重复报价说明')
+        parts = [v.strip() for v in fields.split('｜', 3)]
+        require(len(parts) == 4 and all(parts), f'{key} 写报价、可信度、评分基准和触发撤销')
+        notes[key] = parts
+    return notes
+
+
+def board_scores(total, fields, basis, state):
+    """A slash pairs reference and conditional scores in that order, never two tools."""
+    if total in ('未评', '未评分'):
+        require(re.fullmatch(r'未评分\([^)]+\)', basis), '未评分须说明具体原因')
+        partial = []
+        for cell, cap in zip(fields, SCORE_LIMITS):
+            if cell in ('—', '-'):
+                partial.append(None)
+            else:
+                require(re.fullmatch(NUMBER, cell) and 0 <= Decimal(cell) <= cap, '未评的单项越界或格式错误')
+                partial.append(Decimal(cell))
+        return basis, tuple(partial)
+
+    match = re.fullmatch(rf'(?:现({NUMBER})(?:\s*/\s*条({NUMBER}))?|条({NUMBER}))', total)
+    require(match, '总分须写现分、条分、现分/条分或未评')
+    spot, paired, conditional_only = match.groups()
+    conditional = paired or conditional_only
+    totals = [s for s in (spot, conditional) if s is not None]
+    if conditional:
+        require(re.fullmatch(r'条件价=.+', basis) and re.search(r'\d', basis), '条件分须有明确条件价')
+        require(spot is not None or state != '可行动', '仅条件分不可支持现在行动')
+    else:
+        require(basis == '现价', '现分须对应现价')
+    columns = [re.split(r'\s*/\s*', cell) for cell in fields]
+    require(all(len(pair) == len(totals) for pair in columns), '分项与现/条总分数量不一致')
+    vectors = []
+    for values, claimed in zip(zip(*columns), totals, strict=True):
+        require(all(re.fullmatch(NUMBER, s) for s in values), '五项得分须为数字')
+        points = tuple(Decimal(n) for n in values)
+        require(all(0 <= n <= cap for n, cap in zip(points, SCORE_LIMITS)), '五项得分超上限或为负')
+        require(sum(points) == Decimal(claimed), '现价与条件价须分别核对五项之和')
+        vectors.append('/'.join(values) + '=' + claimed)
+    return vectors[0], tuple(vectors[1:])
+
+
+def board_record(cells, notes, domain):
+    direction, total, *fields, horizon, state, tools, capped = cells
+    match = re.fullmatch(rf'({PLAN_ID})\s+\S.*', direction)
+    require(match, '方向列须含方案号及观点')
+    key = match[1]
+    require(key in notes, f'{key} 缺对应报价说明或方案号重复')
+    quotes, confidence, basis, trigger = notes.pop(key)
+    require(capped in ('是', '否', '待核'), '亏损封顶须写是、否或待核')
+    require(state != '可行动' or capped != '待核', '可行动方案须明确损失边界')
+    score, other = board_scores(total, fields, basis, state)
+    row = dict(zip(PLAN_COLUMNS, (key, tools, quotes, horizon, score, confidence, state, trigger)))
+    record = plan_record(row, domain)
+    record.update(评分基准=basis, 补充分项=other, 亏损封顶=capped)
+    return key, record
+
+
+def plan_issues(reports, *, board=False):
     issues, plans, prices, multipliers, scenarios = [], {}, {}, {}, {}
     for domain in ('global', 'commodities'):
         if domain not in reports:
             continue
         text = visible_markdown(reports[domain])
-        if not V26_MARK.search(text[:1500]):
-            issues.append(f'{domain} 开头注明规则 v26')
+        marker = V29_MARK if board else V26_MARK
+        if not marker.search(text[:1500]):
+            issues.append(f'{domain} 开头注明收件规则 v29' if board else f'{domain} 开头注明规则 v26')
         rank = report_section(text, r'机会(?:排行)?榜|机会排[名序]', include_title=True)
         headers, rows = ranking_table(rank)
+        if board:
+            actions = report_section(text, r'最终行动')
+            action_lines = re.findall(r'(?m)^[ \t]*(?:[-*] )?A[.、)][ \t]*([^\n]*)', actions)
+            if len(action_lines) != 1 or not action_lines[0].strip():
+                issues.append(f'{domain} 最终行动只写一个 A 行')
+            if not rows and (headers or BOARD_NOTE.search(rank) or PLAN_TAG.search(text)):
+                issues.append(f'{domain} 空榜不列空表、方案号或报价说明')
         if not rows:
             if not justified_empty_rank(rank):
                 issues.append(f'{domain} 补统一机会榜或本期空榜说明')
             continue
-        if any(headers.count(name) != 1 for name in PLAN_COLUMNS):
+        if board:
+            if tuple(headers) != BOARD_COLUMNS:
+                issues.append(f'{domain} v29 表头应为 ' + '、'.join(BOARD_COLUMNS))
+                continue
+            try:
+                notes = board_notes(rank)
+            except ValueError as error:
+                issues.append(f'{domain} {error}')
+                continue
+        elif any(headers.count(name) != 1 for name in PLAN_COLUMNS):
             issues.append(f'{domain} 机会榜缺列或重复列，须含 ' + '、'.join(PLAN_COLUMNS))
             continue
         local = {}
         for i, cells in enumerate(rows[:5], 1):
             if len(cells) != len(headers):
                 continue  # decision_issues reports this row
-            row = dict(zip(headers, cells))
-            key = row['方案号']
             try:
+                if board:
+                    key, record = board_record(cells, notes, domain)
+                else:
+                    row = dict(zip(headers, cells))
+                    key = row['方案号']
+                    record = plan_record(row, domain)
                 require(key not in local, '同篇方案号重复')
-                record = plan_record(row, domain)
             except ValueError as error:
                 issues.append(f'{domain} 榜{i} {error}')
                 continue
@@ -433,6 +527,8 @@ def v26_issues(reports):
             other = scenarios.setdefault(scenario, key)
             if other != key and not re.search(rf'异案【{key}】[^。\n]+', rank):
                 issues.append(f'{key} 与 {other} 同工具方向配比和期限，复用方案号或在榜后写异案【{key}】及理由')
+        if board and notes:
+            issues.append(f'{domain} 报价说明没有对应方案 ' + '、'.join(notes))
         if not local:
             continue
         for tag in PLAN_TAG.finditer(text):
@@ -450,6 +546,8 @@ def v26_issues(reports):
         action = re.search(r'(?m)^\s*(?:[-*] )?A[.、)]\s*(?:现在做什么\s*:\s*)?([^\n]+)', actions)
         if not action:
             issues.append(f'{domain} 缺最终行动 A 行')
+        elif board and WAIT.match(action[1]) and not any(t[1] in local for t in PLAN_TAG.finditer(action[1])):
+            issues.append(f'{domain} A 行空仓须回指最可能错过的方案')
         elif not WAIT.match(action[1]):
             ids = [tag[1] for tag in PLAN_TAG.finditer(action[1])]
             if len(ids) != 1 or local.get(ids[0], {}).get('执行状态') != '可行动':
@@ -491,18 +589,21 @@ def comparable_legacy_issues(reports):
     return issues
 
 
-def check_submission(raw, *, v26=False):
+def check_submission(raw, *, v26=False, v29=False):
     reports = parse_submission(raw)
-    strict = v26 or any(V26_MARK.search(body[:1500]) or ('方案号' in body and '证据可信度' in body)
-                        for body in reports.values())
+    board = v29 or any(V29_MARK.search(body[:1500]) or
+                       re.search(r'(?m)^\s*\|?\s*方向\s*\|\s*总分\s*\|\s*逻辑25\s*\|', body)
+                       for name, body in reports.items() if name in EXPECTED_CHAPTERS)
+    strict = board or v26 or any(V26_MARK.search(body[:1500]) or ('方案号' in body and '证据可信度' in body)
+                                  for body in reports.values())
     issues = []
     for domain, body in reports.items():
         domain_issues = structure_issues(domain, body)
         domain_issues.extend(link_issues(body, strict))
         if domain in ('global', 'commodities'):
-            domain_issues.extend(decision_issues(body))
+            domain_issues.extend(decision_issues(body, board=board))
         issues.extend(f'{domain}：{issue}' for issue in domain_issues)
-    issues.extend(v26_issues(reports) if strict else comparable_legacy_issues(reports))
+    issues.extend(plan_issues(reports, board=board) if strict else comparable_legacy_issues(reports))
     require(not issues, '请补正后重提。' + '。'.join(issues))
     return reports
 
@@ -797,7 +898,10 @@ def publish(store, path, *, index=None, source=None):
         store.commit({receipt_name: encode(receipt)}, 'Record identical GPT submission receipt')
         return receipt
 
-    bodies = check_submission(raw, v26=True) if V26_FILE.search(path) else check_submission(raw)
+    if V29_FILE.search(path):
+        bodies = check_submission(raw, v29=True)
+    else:
+        bodies = check_submission(raw, v26=True) if V26_FILE.search(path) else check_submission(raw)
     archive_format = next(key for key, domains in FORMAT_DOMAINS.items() if tuple(bodies) == domains)
     if source is None:
         source = store.source(path)
@@ -1019,7 +1123,9 @@ def smoke_test():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', type=Path, help='Check a new submission locally, without publishing')
-    parser.add_argument('--v26', action='store_true', help='Require the v26 decision table with --check')
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument('--v26', action='store_true', help='Require at least v26 checks')
+    version.add_argument('--v29', action='store_true', help='Require the compact score board with --check')
     parser.add_argument('--publish-inbox', action='store_true')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--push-range', nargs=2, metavar=('BEFORE', 'AFTER'),
@@ -1027,8 +1133,8 @@ def main():
     scope.add_argument('--submission', help='Report one inbox file while processing the queue')
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
-    if args.v26 and not args.check:
-        parser.error('--v26 requires --check')
+    if (args.v26 or args.v29) and not args.check:
+        parser.error('--v26 or --v29 requires --check')
     if args.push_range or args.submission is not None:
         require(args.publish_inbox and not args.check and not args.self_test, 'Submission scope requires --publish-inbox')
     if args.submission is not None:
@@ -1038,7 +1144,8 @@ def main():
         return 0
     if args.check:
         strict = args.v26 or bool(V26_FILE.search(args.check.name))
-        reports = check_submission(args.check.read_bytes(), v26=strict)
+        board = args.v29 or bool(V29_FILE.search(args.check.name))
+        reports = check_submission(args.check.read_bytes(), v26=strict, v29=board)
         print(json.dumps({'valid': True, 'characters': {d: len(t) for d, t in reports.items()}}, ensure_ascii=False))
         return 0
     require(args.publish_inbox, 'Choose --check FILE or --publish-inbox')

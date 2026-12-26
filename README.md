@@ -44,10 +44,12 @@
 
 ## GPT 四篇合跑与单篇归档协议
 
+GPT v29 的全球和商品篇各保留一张机会表，展开五个分项。总分的“现”对应参考价，“条”对应条件价。逐腿报价、可信度、条件价和撤销条件按方案号在表下核对。历史收件仍按原版本校验。格式见 [GPT 收件范本](https://github.com/farfromexact/AI-prompt-repository/blob/main/prompts/human_readable/archive.md)。本地预检用 `python scripts/gpt_publish.py --check WORK/radar-demo-v29.md --v29`。
+
 1. **写入范围**：完整四篇按顺序以 `<!-- radar:global -->`、`<!-- radar:commodities -->`、`<!-- radar:free -->`、`<!-- radar:china_equity -->` 分隔，一次写入 `inbox/gpt/radar-<唯一标识>.md`；单篇 A 股写入 `inbox/gpt/china-equity-<唯一标识>.md`。人工启动只向 `inbox/gpt/` 写入收件文件，不在仓内另建 `qa/` 目录。
 2. **独立成篇与结构校验**：`scripts/gpt_publish.py` 将收件拆分为独立报告文件，核验单篇独立标题与北京时间信息截点、全球 1—10 章与商品 1—11 章顺序、正文就近内联来源链接，以及统一机会榜（单表无重复、五项分值上限与总和、未评分原因）与最终行动的对应关系，拦截合稿序号与外泄的内部工作流标题。
 3. **两阶段回读与回执**：发布器先写入 `reports/YYYY/MM/DD/<run_id>/` 并从 Git 对象库逐文件核对字节与 SHA-256，验证无误后再更新 `manifests/runs.json`、`latest/` 与 `receipts/gpt/<同名>.json`。已归档收件如需改稿须使用新文件名。
-4. **质量认证边界**：归档回执与 JSON 中的 `research_quality: not_certified_by_archive_tool` 表明后台工具仅证明存档字节完整；v17 研究质量评分与反方审查在研究工作区独立完成，不与文件校验混淆。
+4. **质量认证边界**：归档回执与 JSON 中的 `research_quality: not_certified_by_archive_tool` 表明后台工具仅证明存档字节完整；研究质量评分与反方审查在研究工作区独立完成，不与文件校验混淆。
 
 每次推送打开 `Archive GPT Inbox` 的运行摘要，可看到本次各收件的回执和归档清单。“其他收件待处理”列出其他文件的问题。手动选择 `publish` 并填入收件路径，可复核单份报告或批次。留空会核验整个收件队列。
 
