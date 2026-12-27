@@ -13,12 +13,14 @@ from gpt_publish import (BJT, REPOSITORY, GitError, GitStore, digest, encode, re
 
 
 TITLES = {
-    'relic': 'Radar Relic · 期货优先',
+    'relic1': 'Radar Relic 1',
+    'relic1a': 'Radar Relic 1A · 期货优先',
     'relic2': 'Radar Relic 2',
     'mad': 'MAD',
     'degen': 'DEGEN',
 }
-INBOX = re.compile(r'standalone/(relic|relic2|mad|degen)/inbox/([a-z0-9][a-z0-9_-]{0,63})\.md')
+ROUTES = '|'.join(map(re.escape, TITLES))
+INBOX = re.compile(r'standalone/(' + ROUTES + r')/inbox/([a-z0-9][a-z0-9_-]{0,63})\.md')
 GLOB = ':(top,glob)standalone/*/inbox/*.md'
 HEADER = re.compile(r'^(?:# +)?(' + '|'.join(map(re.escape, TITLES.values()))
                     + r')\s*[｜|]\s*北京时间 +(\d{4}-\d{2}-\d{2} \d{2}:\d{2})[ \t\r]*$', re.M)
@@ -27,7 +29,7 @@ WEB = f'https://github.com/{REPOSITORY}/blob/main/'
 
 def identify(path):
     match = INBOX.fullmatch(path)
-    require(match, 'Expected standalone/<relic|relic2|mad|degen>/inbox/<id>.md')
+    require(match, f'Expected standalone/<{ROUTES}>/inbox/<id>.md')
     return match.groups()
 
 
@@ -156,7 +158,7 @@ def paths(raw):
 
 
 def process_inbox(store, push_range=None):
-    # Actions can coalesce pending jobs. Drain all four queues, but report this push separately.
+    # Actions can coalesce pending jobs. Drain all queues, but report this push separately.
     pending = paths(store.git('ls-files', '-z', '--', GLOB))
     focus = pending
     if push_range:

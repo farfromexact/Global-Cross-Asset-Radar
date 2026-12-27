@@ -36,7 +36,7 @@ def git(*args):
 
 class StandaloneTests(unittest.TestCase):
     def test_only_one_correctly_routed_report(self):
-        self.assertEqual(set(pub.TITLES), {'relic', 'relic2', 'mad', 'degen'})
+        self.assertEqual(set(pub.TITLES), {'relic1', 'relic1a', 'relic2', 'mad', 'degen'})
         workflow = (ROOT / '.github/workflows/archive-standalone.yml').read_text(encoding='utf-8')
         self.assertNotIn('inbox/gpt/', workflow)
         for prompt in pub.TITLES:
@@ -49,14 +49,16 @@ class StandaloneTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gpt.receipt_path(inbox(prompt))
         for path in ['inbox/gpt/radar-1.md', inbox('global'), inbox('../mad'), inbox('mad', '../id'),
-                     inbox('mad', 'sub/file'), inbox('degen', 'x y'), inbox('relic', 'A' * 100)]:
+                     inbox('mad', 'sub/file'), inbox('degen', 'x y'), inbox('relic'), inbox('relic1', 'A' * 100)]:
             with self.subTest(path=path), self.assertRaises(ValueError):
                 pub.identify(path)
-        for raw in [b'', b'\xff', report('relic2'), report('relic', body='  '),
-                    report('relic', '2025-02-29 12:00'), report('relic', body='<!-- radar:global -->'),
-                    report('relic') + report('degen'), report('relic') + b'\0']:
+        for raw in [b'', b'\xff', report('relic1a'), report('relic2'), report('relic1', body='  '),
+                    report('relic1', '2025-02-29 12:00'), report('relic1', body='<!-- radar:global -->'),
+                    report('relic1') + report('degen'), report('relic1') + b'\0']:
             with self.subTest(raw=raw), self.assertRaises(ValueError):
-                pub.parse('relic', raw)
+                pub.parse('relic1', raw)
+        with self.assertRaises(ValueError):
+            pub.parse('relic1a', report('relic1'))
 
     def test_retries_reclone_on_git_conflict_only(self):
         ok = {'receipts': [], 'errors': [], 'other_errors': []}
@@ -90,7 +92,7 @@ class StandaloneTests(unittest.TestCase):
             before = store.git('rev-parse', 'HEAD').decode().strip()
 
             # A queued job may be replaced by another push. Both batches must be drained.
-            first = store.commit({inbox(p): report(p) for p in ('relic', 'relic2')}, 'Submit two prompts')
+            first = store.commit({inbox(p): report(p) for p in ('relic1', 'relic1a', 'relic2')}, 'Submit RELIC variants')
             second = store.commit({inbox(p): report(p) for p in ('mad', 'degen')}, 'Submit two more')
             result = pub.process_inbox(store, (first, second))
             self.assertFalse(result['errors'] or result['other_errors'])
@@ -113,13 +115,13 @@ class StandaloneTests(unittest.TestCase):
                 self.assertEqual(store.read(base + '/latest.md'), report(prompt))
                 self.assertEqual(read(store, base + '/latest.json')['markdown'].encode(), report(prompt))
             saved = store.git('rev-parse', 'HEAD')
-            self.assertEqual(len(pub.process_inbox(store)['receipts']), 4)
+            self.assertEqual(len(pub.process_inbox(store)['receipts']), len(pub.TITLES))
             self.assertEqual(store.git('rev-parse', 'HEAD'), saved)
 
             # Replays, an older cutoff and one bad channel cannot replace another latest.
             later = report('mad', '2025-01-02 10:00', '新一期，个人记录照录。\r\n')
-            bad = inbox('relic', 'wrong')
-            third = store.commit({inbox('mad', 'later'): later, bad: report('degen')}, 'One bad submission')
+            bad = inbox('relic1', 'wrong')
+            third = store.commit({inbox('mad', 'later'): later, bad: report('relic1a')}, 'One bad submission')
             mixed = pub.process_inbox(store, (second, third))
             self.assertEqual([r['submission'] for r in mixed['errors']], [bad])
             self.assertEqual([r['prompt'] for r in mixed['receipts']], ['mad'])
@@ -137,7 +139,7 @@ class StandaloneTests(unittest.TestCase):
             # A same-name edit retains the original receipt and leaves published files alone.
             name = 'standalone/mad/receipts/later.json'
             accepted = read(store, name)
-            changed = store.commit({inbox('mad', 'later'): report('relic')}, 'Invalid replacement')
+            changed = store.commit({inbox('mad', 'later'): report('relic1a')}, 'Invalid replacement')
             rejected = pub.process_inbox(store, (fourth, changed))
             self.assertIn('new filename', rejected['errors'][0]['error'])
             self.assertEqual(read(store, name)['archived_receipt'], accepted)
@@ -153,6 +155,8 @@ class StandaloneTests(unittest.TestCase):
             self.assertEqual(again.git('diff', '--name-only', before, 'HEAD', '--', '.', ':(exclude)standalone/**'), b'')
             self.assertEqual(again.read('standalone/mad/latest.md'), later)
             self.assertEqual(read(again, name), accepted)
+            for prompt in ('relic1', 'relic1a', 'relic2'):
+                self.assertEqual(again.read(f'standalone/{prompt}/latest.md'), report(prompt))
 
             # A damaged history file must not be silently replaced on audit.
             damaged = accepted['markdown_url'].removeprefix(pub.WEB)

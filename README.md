@@ -1,6 +1,6 @@
 # Global Cross-Asset Radar
 
-全球跨资产、商品、开放选题、A 股收盘研究与四个独立雷达的报告归档仓库。
+全球跨资产、商品、开放选题、A 股收盘研究与独立雷达的报告归档仓库。
 
 最新四篇位于 [`latest/`](latest/) 目录，每篇均保存原始 Markdown 正文与配套 JSON：
 [全球](latest/global.md) · [商品](latest/commodities.md) · [Free Report](latest/free.md) · [A 股](latest/china_equity.md) · [最新指针 `latest/run.json`](latest/run.json)
@@ -9,7 +9,7 @@
 
 ## 独立雷达
 
-[RELIC](standalone/relic/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/)
+[RELIC1 原版全球双榜](standalone/relic1/) · [RELIC1A 期货优先版](standalone/relic1a/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/)
 
 点击各入口查看最新一期和历史列表。每份定稿单独归档。标准四篇的 `inbox/gpt/`、`receipts/gpt/`、`reports/`、`latest/` 和 `manifests/runs.json` 保持独立。历史 [RELIC 回测](experiments/relic/) 也单独保留。
 
@@ -40,7 +40,7 @@
 ├── inbox/gpt/                      # 人工研究提交的单文件收件目录（radar-<id>.md 或 china-equity-<id>.md）
 ├── receipts/gpt/                   # 对应收件的归档回执（archived / failed 状态与全文链接）
 ├── standalone/                     # 独立收件、历史、最新版、索引和回执
-│   └── {relic,relic2,mad,degen}/
+│   └── {relic1,relic1a,relic2,mad,degen}/
 ├── latest/
 │   ├── run.json                    # 各领域最新报告指针与所属 run_id
 │   ├── global.{md,json}
@@ -61,7 +61,7 @@
 │   └── validate_markdown_reports.py
 └── .github/workflows/
     ├── archive-gpt-inbox.yml       # 监听 inbox/gpt/*.md 执行收件归档，或手动运行 self-test
-    ├── archive-standalone.yml      # 只监听四个独立入口的收件
+    ├── archive-standalone.yml      # 只监听独立入口的收件
     └── validate-reports.yml        # 校验代码回归测试与存量报告可读性检查
 ```
 
