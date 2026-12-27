@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-02",
+  "limit": "北京20时，境内日盘与美市最近完整日，无实时盘口。已扫美债名义/实际/曲线、汇率、AI链、油金、风险和中国期现、HO/IO/MO、两ETF期权与商品。10年美债破5%，境内小盘与权重分化。12月2日两仓通过固定提交读取，期权统一用WindPy合约集重建。 未核实时外汇/油偏度、CTA与做市商净Gamma、机构流向及海外逐腿报价。按同因子合并，净值总风险≤1%，仅限价同步成交，跳空越过触发区放弃。",
+  "items": [
+    {
+      "name": "做空长久期，TLT 2027年1月80/76美元看跌价差",
+      "score": [
+        21,
+        19,
+        18,
+        12,
+        11
+      ],
+      "term": "3–10个交易日",
+      "phase": "试仓",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "12月1日5、10年美债均升13bp，10年实际升10bp至2.88%，30年达5.41%，TLT跌2%至79.88；MOVE反降3.82点。就业、油价与联储会议或令久期风险重新定价。反证是2s30s一周趋平，加息若足够压低远期增长，长端可逆转。",
+      "trade": "TLT反抽80失守、30年守5.4%，买80卖76各1付≤1.30美元/股先半，跌破79.38减速反抽失败再半；站回81或10年收回4.95%下方撤，组合值2和2.8分平，决议前收半。",
+      "risk": "到期上限2.70对1.30，Δ负，靠近80长Gamma/Vega、负Theta。避险买盘可令权利金归零。 仅以借记额加费用限净值0.4%，双腿同时平仓并避开提前指派。",
+      "source": "12月1日 美市已收，Wind日线。未取逐腿报价，行权价为目标档，净支出为接受上限，挂牌及实盘IV、偏度待核。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "美财政部名义曲线",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
+        ],
+        [
+          "美财政部实际曲线",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2026"
+        ],
+        [
+          "2026-12-02 当日快讯",
+          "https://www.cls.cn/detail/2550251"
+        ],
+        [
+          "联储会议日期",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ]
+      ]
+    },
+    {
+      "name": "小盘再突破，MO2612买6400卖6800看涨",
+      "score": [
+        19,
+        20,
+        14,
+        12,
+        10
+      ],
+      "term": "2–7个交易日",
+      "phase": "观察",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "全A 3803涨1598跌，1000涨1.39%而50小跌，IM总持仓增9034手，融资成本指标DR007回落。MO平值34%比20日实现低14.6波，25Δ风险逆转−2.47，下行保险相对贵。反证是12月贴水扩大至50，或为套保，现货缩量。",
+      "trade": "12月18日到期，次日10:15指数站6300且贴水缩至35内，1比1净付≤88点先半，过6350且成交放大再半；收回6220以下或贴水>70离场，组合140/220各平一半。",
+      "risk": "结算107.2−26.6=80.6，Δ约+0.25。上限赚312对亏88，近端长Gamma/Vega、负Theta。冲高回落或隔夜跳低可全损。 按每点100元加费用限净值0.35%，不裸卖。",
+      "source": "2026-12-02 中金所日盘，WindPy后补同日收盘与结算，IV与Δ为模型值。价差以结算差作参照，限价为主观上限。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "商品 EOD",
+          "https://github.com/farfromexact/China-Commodities-Engine/blob/51a951f6e1506f73a4161e40e33e6147ec18989f/data/report_input_latest.json"
+        ],
+        [
+          "A股截点宽度",
+          "https://github.com/farfromexact/China-Equity-Engine/blob/939532aa4e0bd88225df27af805c8cdf8e2d761c/data/chat/radar_screen.json"
+        ],
+        [
+          "2026-12-02 当日快讯",
+          "https://finance.eastmoney.com/a/202612023945320976.html"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "name": "美元兑日元上破160",
+      "gap": "收160.85与美元利率同强，但突破后缺干预和日元期权偏度确认，等回踩160及两边政策指引。",
+      "score": [
+        18,
+        15,
+        16,
+        9,
+        9
+      ],
+      "links": [
+        [
+          "美财政部名义曲线",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
+        ],
+        [
+          "2026-12-02 当日快讯",
+          "https://www.cls.cn/detail/2550251"
+        ]
+      ]
+    }
+  ]
+}

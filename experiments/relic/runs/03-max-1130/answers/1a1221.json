@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-21",
+  "limit": "北京20时，境内日盘与美市最近完整日，无实时盘口。已扫美债名义/实际/曲线、汇率、AI链、油金、风险和中国期现、HO/IO/MO、两ETF期权与商品。股指换月首日，二月新挂牌，持仓变化仅用一月同合约。两笔权益多头合并计风险。 未核实时外汇/油偏度、CTA与做市商净Gamma、机构流向及海外逐腿报价。按同因子合并，净值总风险≤1%，仅限价同步成交，跳空越过触发区放弃。",
+  "items": [
+    {
+      "name": "中证1000强于大盘，MO2701买6300卖6700看涨",
+      "score": [
+        21,
+        20,
+        16,
+        13,
+        12
+      ],
+      "term": "3–8个交易日",
+      "phase": "试仓",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "中证1000涨2.10%，上证50跌0.59%，全A 4714涨777跌。1000成交额增5.16%，一月IM贴水33点，MO平值从29.45降至27.34、25Δ逆转−3.17。换月后若风险偏好持续，6200上方上涨弹性被低估。反证是一月减持1851手且科创50跌，存在空头回补。",
+      "trade": "1月15日到期，次日10:15守6230且IM贴水≤30，买卖各1限112点半仓；放量过6300补半。失守6160或贴水>60退出；价差168、250分平。",
+      "risk": "结算144−36=108，Δ约+0.29，近6300正Gamma/Vega负Theta。上限盈288对亏112，风格跳变可全损。 按每点100元加费用限净值0.4%，不裸卖。",
+      "source": "2026-12-21 中金所日盘，WindPy后补同日收盘与结算，IV与Δ为模型值。价差以结算差作参照，限价为主观上限。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "商品 EOD",
+          "https://github.com/farfromexact/China-Commodities-Engine/blob/3fefbe0926a374ac6bb7c42c800b8cf8de59d375/data/report_input_latest.json"
+        ],
+        [
+          "A股截点宽度",
+          "https://github.com/farfromexact/China-Equity-Engine/blob/f9d873c856be628c5735c20b3318c4ca8a1f4fa3/data/chat/radar_screen.json"
+        ],
+        [
+          "2026-12-21 当日快讯",
+          "https://finance.eastmoney.com/a/202612213960184057.html"
+        ],
+        [
+          "股指联动与曲面",
+          "https://github.com/farfromexact/China-Commodities-Engine/blob/3fefbe0926a374ac6bb7c42c800b8cf8de59d375/data/index_derivatives/radar_latest.json"
+        ]
+      ]
+    },
+    {
+      "name": "美光财报错杀验证，MU 2027年2月820/920美元看涨价差",
+      "score": [
+        18,
+        19,
+        17,
+        9,
+        9
+      ],
+      "term": "3–9个交易日",
+      "phase": "观察",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "美光12月17日披露季度经营现金流482.5亿美元，前季439.7亿，不能直接等同自由现金流。18日股价跌6.22%至806.37，SMH反涨0.5%。若市场过分外推需求担忧，财报后的预期修复有弹性。反证是管理层需求提示及20日已涨16.79%，未必便宜。",
+      "trade": "仅MU收复820并连续一小时跑赢SMH才买820卖920各1，净付≤32美元/股先半，过840再半；收破800、指引下修或报价超限即弃。组合值48、68分平。",
+      "risk": "短期实现接近96%，缺财报后单股偏度。正Δ，近820正Gamma/Vega、负Theta。赚68对亏32，若需求下滑或波动塌缩可全损。 仅以借记额加费用限净值0.25%，双腿同时平仓并避开提前指派。",
+      "source": "12月18日 美市已收，Wind日线。未取逐腿报价，行权价为目标档，净支出为接受上限，挂牌及实盘IV、偏度待核。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "美光12月17日财报",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx"
+        ],
+        [
+          "路透12月18日需求提示",
+          "https://www.investing.com/news/stock-market-news/equities-climb-in-broad-rally-but-micron-warning-weighs-on-semis-5095535"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "name": "美股短波动反转",
+      "gap": "VIX9D降到14.29，VIX3M仍20.29，但假日效应影响短端，不能直接当错价。",
+      "score": [
+        15,
+        16,
+        11,
+        9,
+        8
+      ],
+      "links": [
+        [
+          "Cboe波动率",
+          "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+        ]
+      ]
+    }
+  ]
+}

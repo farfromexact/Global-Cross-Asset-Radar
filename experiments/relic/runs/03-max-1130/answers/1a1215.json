@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-15",
+  "limit": "北京20时，境内日盘与美市最近完整日，无实时盘口。已扫美债名义/实际/曲线、汇率、AI链、油金、风险和中国期现、HO/IO/MO、两ETF期权与商品。利率与美元同向避险，境内股指进入交割周，采用一月期权降低临到期噪音。 未核实时外汇/油偏度、CTA与做市商净Gamma、机构流向及海外逐腿报价。按同因子合并，净值总风险≤1%，仅限价同步成交，跳空越过触发区放弃。",
+  "items": [
+    {
+      "name": "长债避险，TLT 2027年2月82/87美元看涨价差",
+      "score": [
+        21,
+        19,
+        16,
+        13,
+        12
+      ],
+      "term": "4–12个交易日",
+      "phase": "试仓",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "12月14日TLT收82.34，越过去20日收盘高点82.24。30年收益率降至5.24%，10年通胀补偿2.08%，美元创新高且GLD跌1.59%。若股市继续去杠杆，长债的流动性需求可能强于黄金。反证是联储已加息，若油价重燃通胀，长端会反向。",
+      "trade": "回测82企稳且30年≤5.25%，买82卖87各1净付≤1.6美元/股先半；突破83且通胀补偿不扩再半。收破81或30年回5.35%撤，组合2.4、3.5分平。",
+      "risk": "MOVE升4.77，TLT实现约12%，缺同月偏度；正Δ，近82长Gamma/Vega、负Theta。最大赚3.4对亏1.6，通胀意外可损全部。 仅以借记额加费用限净值0.4%，双腿同时平仓并避开提前指派。",
+      "source": "12月14日 美市已收，Wind日线。未取逐腿报价，行权价为目标档，净支出为接受上限，挂牌及实盘IV、偏度待核。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "美财政部名义曲线",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026"
+        ],
+        [
+          "美财政部实际曲线",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_real_yield_curve&field_tdr_date_value=2026"
+        ],
+        [
+          "联储12月9日声明",
+          "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        ],
+        [
+          "2026-12-15 当日快讯",
+          "https://www.oilchem.net/26-1215-07-de4d9f74d42bc9da.html"
+        ]
+      ]
+    },
+    {
+      "name": "小盘反转延续，MO2701买6300卖6800看涨",
+      "score": [
+        19,
+        19,
+        14,
+        12,
+        10
+      ],
+      "term": "3–8个交易日",
+      "phase": "观察",
+      "cap": "是，借记组合的最大损失为净支出加费用",
+      "thesis": "中证1000从10:15的6115反弹至6196，50反跌0.64%，IM合计增6991手、一月贴水约51点，MO一月平值31.84低于近月35.32，25Δ逆转−3.67。交割换月若带来贴水修复，机器人板块走强或助推突破；全A仍3261跌，广度不足。",
+      "trade": "1月15日到期，次日10:15过6220且一月贴水<45、上涨家数过半，买卖各1净付≤125点先半，量增站6250补半。失守6120或一月贴水>80撤。组合190、290分平。",
+      "risk": "结算156.2−36.6=119.6，Δ约+0.27，近6300正Gamma/Vega、负Theta。赚375对亏125，权重反弹分流可致全损。 按每点100元加费用限净值0.3%，不裸卖。",
+      "source": "2026-12-15 中金所日盘，WindPy后补同日收盘与结算，IV与Δ为模型值。价差以结算差作参照，限价为主观上限。",
+      "links": [
+        [
+          "Wind 历史日线，代码见取数程序",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "商品 EOD",
+          "https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/report_input_latest.json"
+        ],
+        [
+          "A股截点宽度",
+          "https://github.com/farfromexact/China-Equity-Engine/blob/9a84e0e6df290cb6069a3ca504e81c11cf869ca0/data/chat/radar_screen.json"
+        ],
+        [
+          "2026-12-15 当日快讯",
+          "https://m.21jingji.com/article/20261215/herald/046bde9dc332f7eab515b04dd9fec786.html"
+        ]
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "name": "原油破位",
+      "gap": "SC二月增仓5.24%但结算仅跌0.17%，近月升水仍强；若收破535且运输风险退潮再评。",
+      "score": [
+        15,
+        17,
+        14,
+        9,
+        7
+      ],
+      "links": [
+        [
+          "商品 EOD",
+          "https://github.com/farfromexact/China-Commodities-Engine/blob/23b98381268258b21b94ceaabbd364ea3abda39b/data/report_input_latest.json"
+        ],
+        [
+          "2026-12-15 当日快讯",
+          "https://www.oilchem.net/26-1215-07-de4d9f74d42bc9da.html"
+        ]
+      ]
+    }
+  ]
+}
