@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-23",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2100条，股票571只，商品77品种，跨期/跨品种/三腿曲线可比较614/165/483组。具体日期、分项、缺口见scan_2026-12-23.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-23/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-22",
+  "../market/2026-12-23/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "41414e3f0a85fc73ad4d12180363d214d2bc4f4d12382c5b98b17ed57bccfbb0",
+  "calendar": "88d8e54e10505d58b8fb34fe72b43018c3f284be58e068e1c0b6a60dc218b3f8",
+  "comm": "18a6ce33db3287e619486bcb9f583f1a69d2c94510ad2f93fe68d6ffb66968ef",
+  "commod": "d82e7192f5a19da4be4da319a6a9d1111fe362c45d587abe227404617f802a5d",
+  "commodity_options": "372d93f7259c57f6d6b8c4dace96141fe3669a55eaedd2a5f2dd85ffb255360e",
+  "comopt": "80d2c1b70759b3504078287d6e4cd35de2e05ee24cc3c099a1b64be6eb46c892",
+  "curve": "0ad2cbe3c71a01f2248f7fd5a0ced20a5b60fec0b897d7a35ee2f9dfef56aea5",
+  "equities": "1821f93e9acf8c13a7ec3658ff504f63182d8d26bf5e38cff61c3eefbb2ac3e6",
+  "equity": "0f28296eb0d373d68475ce4a44a4305a498fa97a034dcfd82f39623444634e9f",
+  "etf": "99b29f7f82937f857b05492a6ca1afe0e5447da4a7cd88091053019ecf257325",
+  "funding": "49f4124d4b5caeaf9a68505a0d0a87c9ee2ce3bff25fc29b697ee885b15195f0",
+  "fut": "3083dd8b2bc0a2ea2583ff88633207794fe7c691418035a51ff8fcc14fc61743",
+  "globalpairs": "83b5804d5c944777505467ab650d9bf7d634cdb6e1d31ba042a6d788fc5ebb81",
+  "global_daily": "83899227c4fd2468957c1238e733ded012f9821ef493b31e5aa54d7c152cb02a",
+  "indexfut": "d94ee4baf97547f8f6230fabc86549aa242b6901364f797e299b122d9a8e66ad",
+  "links": "ef71f4d9fc564a1466a813e16f74ba3edde6693757e1c1d7653e441659b233f8",
+  "liq": "ab0758965c89dc5231d05356ccfd714ecb3b6c440b8b376b007608d4c89c36d1",
+  "sector": "776770ef819a102ebf5d41fc64a067a14baaccfe92af9890b95a30880f5c9424",
+  "stock": "1e257a3769a67e4f8236fcae2e2fc3847244b5b19153ddc6f6bbd2125b064aea",
+  "style": "ce809c51965775ae4451a0eac38385dba124397c5129a2a50df8f45307f86e1d",
+  "surface": "27ffbf26d2f6db75eae3974be6a6e6dc66ff646ee2d622c60398c024e36e42c9",
+  "surfaceATM": "81226b32e3bc6343b7ba0c70af724fad6bf4382b14d1c51aa0210a7bda5083ac",
+  "world": "3218f9d62442ea7133bfd9a9cfba175b536c4ce9a423d920149cc2ab3ce9c1d5",
+  "options.parquet": "70f814e080526ee7fa5c1bc1e96c752e11c7623c0ca0a74ca936780c5d26d213",
+  "commOptions.json.gz": "c666c9701774671d5aa15eeb7ecded5a9e2798ef957ca3442b35278ba1167c28"
+ },
+ "regime": "油价涨、科技降仓，IM继续落后，优先MO而非追加IO。",
+ "china": "IM跌2.33%且增仓3.53%，IC也价弱仓增，IH持平。IM/IH五日相关−0.18，配对对冲失稳，转向看跌价差。",
+ "global_view": "黄金在美元和实际利率略降时仍跌，信用保护失效于当日。芯片跌4.68%，设备与电力更弱，云跌0.35%，延续相对分化。",
+ "events": [
+  "2026-12-25 02:00 美股提前收市",
+  "2026-12-25 22:30 美股休市"
+ ],
+ "items": [
+  {
+   "name": "买一月MO5900卖5500看跌",
+   "key": "MO熊市看跌价差",
+   "score": [
+    22,
+    20,
+    16,
+    13,
+    12
+   ],
+   "total": 83,
+   "why": "通信两日显著回落，电子周跌7.16%，147/571上涨。MO左翼陡至RR−4.46，卖35.32%翼对冲升波成本，押ETF到期后去风险向小盘集中。",
+   "counter": "IM贴水已2.4%，若年末资金稳定，空头回补会带动小盘急弹。",
+   "tool": "买MO2701-P-5900.CFE 1手、卖MO2701-P-5500.CFE 1手；到期2027-01-15，乘数100",
+   "price": "2026-12-23收盘 MO2701-P-5900.CFE 162.0；MO2701-P-5500.CFE 54.0，组合收盘108.0，IV%/Δ/量 MO2701-P-5900.CFE 31.2/-0.44/17327；MO2701-P-5500.CFE 35.32/-0.18/10114，局部净敏感度（供应商原口径）{'delta': -0.2582, 'gamma': 0.0003, 'theta': -1.4826, 'vega': 2.0505}",
+   "entry": "仅下个境内交易日交易时段，净权利金点数回落至不高于108，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "净权利金较成交价损失40%清仓，信号失效。",
+   "exit": "净权利金点数到174平半、250清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "限定损失；按最高净支出含预留费用计每组压力损失10960.0元。波动率和时间价值可同时下行，远腿流动性、短腿保证金及行权风险需独立控制，组合无法同步成交即放弃。到期宽度400.0，最高支出占宽度27.0%，代表盈亏边界，不能解释为概率。按参考成交108，往返成本假设1.6，好/中/坏均以初始净风险44.8为1R，顺序实现两目标约2.29R，第一目标后余仓保本约0.7R，直接止损约−1R。",
+   "ref": "market/2026-12-23/ options.parquet、surface、fut、equity",
+   "legs": [
+    [
+     "MO2701-P-5900.CFE",
+     1,
+     162.0
+    ],
+    [
+     "MO2701-P-5500.CFE",
+     -1,
+     54.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 108,
+    "stop_type": "premium_pct",
+    "stop": 40,
+    "ref": "",
+    "unit": "净权利金点数，止损按实际净支出损失百分数。止盈依次平半和清余。",
+    "tp1": 174,
+    "tp2": 250
+   }
+  },
+  {
+   "name": "买五月聚丙烯",
+   "key": "PP多",
+   "score": [
+    21,
+    18,
+    15,
+    13,
+    12
+   ],
+   "total": 79,
+   "why": "两油涨约3%，五月PP增仓9.7%突破8538，基差2023及仓单减364支持成本传导。L同步突破，回到8517均线附近试。",
+   "counter": "远月与现货有品级和时间差异，巨额基差可能长期存在；假期油价反转。",
+   "tool": "买PP2705.DCE 1手",
+   "price": "2026-12-23收盘 PP2705.DCE 8577.0",
+   "entry": "仅下个境内交易日交易时段，标的价格回落至不高于8520，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤8290清仓，信号失效。",
+   "exit": "标的价格到8820平半、9060清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交8520，往返成本假设10.2924，好/中/坏均以初始净风险240.2924为1R，顺序实现两目标约1.71R，第一目标后余仓保本约0.58R，直接止损约−1R。",
+   "ref": "market/2026-12-23/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "PP2705.DCE",
+     1,
+     8577.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 8520,
+    "stop_type": "price",
+    "stop": 8290,
+    "ref": "PP2705.DCE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 8820,
+    "tp2": 9060
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "集运",
+   "why": "三月涨5.15%增仓14.64%，月涨39.12%且未核实运价指数，等回落至2492或现货验证。"
+  },
+  {
+   "name": "原油ETF",
+   "why": "USO涨3.37%但接近145.46前高，突破后再评；与下游塑料同因子。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 买一月MO5900卖5500看跌、买五月聚丙烯",
+  "C. 集运、原油ETF",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

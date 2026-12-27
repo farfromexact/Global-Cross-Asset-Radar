@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-25",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权1770条，股票552只，商品77品种，跨期/跨品种/三腿曲线可比较639/162/460组。具体日期、分项、缺口见scan_2026-12-25.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-25/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-24",
+  "../market/2026-12-25/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "b39f103a3862ca395c388dacc54efd63da5fc6a4eec9286ca8d99511a370753f",
+  "calendar": "0f9057e67e5b6c0a395105565ba536c41521129cd7694f46139564e86164cd4e",
+  "comm": "159a34779b92d63cb8d6abfc873c1cc566eb3eb10914d66434ec8acaff42cc63",
+  "commod": "51c0364a2f96c677293795621a97eb507aa0a08d507ef11b18a3e4975c94752f",
+  "commodity_options": "711c72655f267cc0aca409ac34c7a74a3afd464c239de1f2ed8f473ec866e21a",
+  "comopt": "febb75c208a6440645540c0f961bbac00d1784cd5b4dfbc7a9e5d34013ad10f4",
+  "curve": "c4a6434ec25aca7de4ebcd7bb8f06e2745fcfd3f4edbb214318cc27f1739aff4",
+  "equities": "eb966a04a4c8cca02e64d69c44cabecb11e38b223647614df3aad0915c57eeea",
+  "equity": "6b58c5bb4823a8923c0f74080f6fcad31792b057583189f70b25e9ef8facaa87",
+  "etf": "b441def85c0ff0ab4a1266fd0f3a97eac67ea0a1adc1c161f9aed3d3455cfaac",
+  "funding": "e9ebb1a87a916e7ef7312edd6c4ffef6fb9e71cdc6d270edcfd196d4314587e1",
+  "fut": "42e46bebc7008236874ef937762ce8db28417cbee3671066a5353acabddd5f54",
+  "globalpairs": "c75f98960310befe4455d37fc7c5fcd5226017ccadf7464b797d2905ac5f3f80",
+  "global_daily": "c5e828c5eca4270b7c5bc2ff072cf6c4438e0b4b3c0cb329a67d37213f47f77f",
+  "indexfut": "8784010b9a05ef141341a0a9d04297fe373542c4fbab3f010b013cdac0f3d824",
+  "links": "b6a17a407e4cc7686f17d10f645496305090f624e29ea71236cef01eb398cf2f",
+  "liq": "d1b3eb4ca596ae31fd2312538b9ec1373bb6720958c8c72693789ffefc93614e",
+  "sector": "1450dcaaa78fcb62324259285966a322270090353c45414b1ea36fa10d2894d8",
+  "stock": "3833545affd04fd5ae94329e42f9beb0aca6352b7b239c994b470136378fe754",
+  "style": "d9ae44ff7834bc5e128cc903c6f4327a6cf3d1c6e1614672e3a735b6ad5d4d23",
+  "surface": "fb300ecf35f8efcebdb2b01717273a39b9161771b5c861446ee62f0d0a4f0eb5",
+  "surfaceATM": "a4740e3ad40c533f9f457767a678cc9f1e4d0c9218ab217cc3f9df2cb1b3730c",
+  "world": "1c990494d789d0887a6bcac982e2084aea0133d6f5e97bbf4983ea549f82223e",
+  "options.parquet": "75a84826d6b84ca75928e47142e28ca403f5cb4393d66788aee1e004dc2bed66",
+  "commOptions.json.gz": "6216bdd19563ec89304e6efd48505c083ed3311df53c183d0a8d7c1542fa8ba7"
+ },
+ "regime": "A股缩减高弹性风险，外盘圣诞休市，优先MO有限损失下行。",
+ "china": "IM昨日未收复均线，今日增仓7.72%跌1.84%；银行强于电子，IM/IH五日相关−0.53，避免两腿形成同向风险。MO偏度陡，继续卖翼融资。",
+ "global_view": "半日市美元回落、金价涨0.28%，信用假设无新增支持；SOXX一周跌4.72%而SKYY涨5.31%，云仍领先，美股下次常规窗口12月28日。",
+ "events": [
+  "2026-12-25 22:30 美股休市",
+  "2026-12-31 09:30 中国PMI"
+ ],
+ "items": [
+  {
+   "name": "买一月MO5900卖5500看跌",
+   "key": "MO熊市看跌价差",
+   "score": [
+    22,
+    20,
+    16,
+    13,
+    12
+   ],
+   "total": 83,
+   "why": "电子周跌9.54%，仅157/552上涨。三月IM靠近5787低位，月末与PMI前对冲可能延续；一月5500端IV高4.83点，组合收113.2，沿用108门槛和原退出线。",
+   "counter": "基差反收0.36点，现货恐慌可能先于期货出清，月末回补会伤害看跌。",
+   "tool": "买MO2701-P-5900.CFE 1手、卖MO2701-P-5500.CFE 1手；到期2027-01-15，乘数100",
+   "price": "2026-12-25收盘 MO2701-P-5900.CFE 165.4；MO2701-P-5500.CFE 52.2，组合收盘113.2，IV%/Δ/量 MO2701-P-5900.CFE 30.19/-0.47/25106；MO2701-P-5500.CFE 35.02/-0.18/13316，局部净敏感度（供应商原口径）{'delta': -0.2903, 'gamma': 0.0004, 'theta': -1.3579, 'vega': 1.8701}",
+   "entry": "仅下个境内交易日交易时段，净权利金点数回落至不高于108，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "净权利金较成交价损失40%清仓，信号失效。",
+   "exit": "净权利金点数到174平半、250清余，含入场日第4个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 4,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "限定损失；按最高净支出含预留费用计每组压力损失10960.0元。波动率和时间价值可同时下行，远腿流动性、短腿保证金及行权风险需独立控制，组合无法同步成交即放弃。到期宽度400.0，最高支出占宽度27.0%，代表盈亏边界，不能解释为概率。按参考成交108，往返成本假设1.6，好/中/坏均以初始净风险44.8为1R，顺序实现两目标约2.29R，第一目标后余仓保本约0.7R，直接止损约−1R。",
+   "ref": "market/2026-12-25/ options.parquet、surface、fut、equity",
+   "legs": [
+    [
+     "MO2701-P-5900.CFE",
+     1,
+     165.4
+    ],
+    [
+     "MO2701-P-5500.CFE",
+     -1,
+     52.2
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 108,
+    "stop_type": "premium_pct",
+    "stop": 40,
+    "ref": "",
+    "unit": "净权利金点数，止损按实际净支出损失百分数。止盈依次平半和清余。",
+    "tp1": 174,
+    "tp2": 250
+   }
+  },
+  {
+   "name": "回踩买云ETF SKYY",
+   "key": "SKYY多",
+   "score": [
+    19,
+    17,
+    13,
+    12,
+    12
+   ],
+   "total": 73,
+   "why": "收163.33越过161.49，MSFT与NOW同涨，节后若资金继续偏向软件，回撤至突破位下方仍可参与。新高后风险锚移至152，避免半日市追价。",
+   "counter": "假期交易缩短，VIX短端比三个月低7点，薄市估值缺乏保护，节后价格或完全回撤。",
+   "tool": "买SKYY.O 1股",
+   "price": "2026-12-24收盘 SKYY.O 163.33",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于159，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤152清仓，信号失效。",
+   "exit": "标的价格到168平半、177清余，含入场日第5个交易日收盘全退。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交159，往返成本假设0.32666，好/中/坏均以初始净风险7.32666为1R，顺序实现两目标约1.8R，第一目标后余仓保本约0.57R，直接止损约−1R。",
+   "ref": "market/2026-12-25/ world、global_daily",
+   "legs": [
+    [
+     "SKYY.O",
+     1,
+     163.33
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 159,
+    "stop_type": "price",
+    "stop": 152,
+    "ref": "SKYY.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 168,
+    "tp2": 177
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "棉花",
+   "why": "五月跌3.7%且仓单增164，但基差2137、1/5月比z3.6，品级和仓单不足风险大，待现货确认。"
+  },
+  {
+   "name": "油与镍",
+   "why": "WTI仅跌0.68%，镍两个月份均跌约2.75%，现货升3570且仓单减744，外盘重开前不追。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 买一月MO5900卖5500看跌、回踩买云ETF SKYY",
+  "C. 棉花、油与镍",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

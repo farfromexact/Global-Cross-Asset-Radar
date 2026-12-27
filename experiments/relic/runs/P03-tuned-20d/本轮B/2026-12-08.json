@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-08",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2188条，股票0只，商品77品种，跨期/跨品种/三腿曲线可比较571/157/508组。具体日期、分项、缺口见scan_2026-12-08.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-08/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-07",
+  "../market/2026-12-08/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "bb41536a5b83614404f62e23c1e5566845ffc7d1bebf3352ff9002115cf4d9ba",
+  "calendar": "c47d343d5847324ba95bc391a29d6510334d34f285ffbb53af0b93459b2da4bc",
+  "comm": "6bf4b35a4ae3552a7e765af5bc3e6ffd2b19ebd11de23d32323ed3b1e7e26440",
+  "commod": "233c5e9da259d47395e7b1160a6fdaa19dc8a10819990e4de98123f9248355a7",
+  "commodity_options": "c7a4dfb3642d7b6809703fc3e6ae829107ea3790e9688a2a5ecda48ee7f7b2ce",
+  "comopt": "2b3dccbe651f791b0dcdc9b514ae4367d43a7d8121290d22ca0366341bf4f27f",
+  "curve": "97a9f39954dacc32b8ecb778adc946f58aba1ce92baea18132c40fb9b912db7a",
+  "equities": "2787ed0cebaac942cb9af99867d068d7346fb8ecc30b7b9021c7248338382455",
+  "equity": "868b00a6cbdcf64632a4cfabb8059a992f7b2583026ae733ded49c3dbccc6b00",
+  "etf": "43893af48c0bd84d68f34082e723ff1cfb3a256a7d323dc9ceb4834380d9aea2",
+  "funding": "dcc00f75656ce0025dfebdee775af72d1804d954139220ad3c4db8a60bfc1ca3",
+  "fut": "746b1f7dcca3bb58807719011c23145c48c51b2b90ff063ad61b54e02ba9fc78",
+  "globalpairs": "2d9d2d2d261ba8ec7ed16e3b25bad54321e599fb288b04a2447ee9c6cca2dfa8",
+  "global_daily": "6b5dee0b0431825130d95dbe8f133baf3d98dc954a81631d137b93c5289e85e2",
+  "indexfut": "c5029f171c3ed55c34695911ff0d4e889b8b8aec758fab448bb8f8e3da3d3714",
+  "links": "377d105aff4acb400065adc45a2d088b0bae2f0a703072205d91e7fd64d8726f",
+  "liq": "acd7490fa348da6b06e60fd97f4b71d1948f1a05bb1c35d2384c123de2d441f3",
+  "sector": "5c38bfb7ee48e962346cbc818fcab8b51c3d134859701531b592e86455b5b70a",
+  "stock": "761618adf90a9df86d33f3fb4135a8fd4dc9ea0941057f95e4fb0f5cadeb1e33",
+  "style": "99d62e664836f65a14b1ee7e8c409ce0f8527da500fa384b3095f08e6a70d584",
+  "surface": "9b96bb068c42bb63b7cff261079628471b5c7f0ca87e2d6d45112c089648d963",
+  "surfaceATM": "88bd6989cdf212e370f00003eccac53e265481cf2fff1405378e924707918801",
+  "world": "446fc9c8573469b6756c68603ff4ca30bbdeeb7a88edec5859deb57a3be31976",
+  "options.parquet": "e99b123e9f9712cfafcdb67c7de6b40ed44cee56acfad8ceb3707ae059a0f368",
+  "commOptions.json.gz": "aeeb07f89e1efe8f502cf2ff6f482c6e9ce462b5e526ed42b5a3b96ac2c556db"
+ },
+ "regime": "中外风险偏好反向，国内工业品与油脂破位，择空。",
+ "china": "IM大涨3.55%且贴水仅0.05%，撤销昨日相对防御新仓。个股为空、行业零变、DR007和逐腿Delta缺，暂无法确认可执行交易。",
+ "global_view": "金价随美元同跌，政策信用证据减弱；VIX短端较三月高1.58点，芯片跌4.17%、VRT跌8.76%而META创新高，偏好已兑现业务的相对强者。",
+ "events": [
+  "2026-12-09 09:30 中国CPI/PPI",
+  "2026-12-10 03:00 美联储议息",
+  "2026-12-10 21:30 美CPI",
+  "2026-12-15 10:00 中国经济运行"
+ ],
+ "items": [
+  {
+   "name": "空五月棕榈油",
+   "key": "P空",
+   "score": [
+    21,
+    19,
+    16,
+    13,
+    12
+   ],
+   "total": 81,
+   "why": "远月跌破8717且增仓6.18%，1月仍低476，现货折价456。WTI再跌2.21%压制生柴边际需求，回抽破位点卖，先看此前近月均值附近。",
+   "counter": "汇率及进口政策可能使外盘疲弱无法传递；远月包含季节性需求。",
+   "tool": "卖P2705.DCE 1手",
+   "price": "2026-12-08收盘 P2705.DCE 8656.0",
+   "entry": "仅下个境内交易日交易时段，标的价格反弹至不低于8710，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≥8920清仓，信号失效。",
+   "exit": "标的价格到8440平半、8180清余，含入场日第6个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 6,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交8710，往返成本假设10.3872，好/中/坏均以初始净风险220.3872为1R，顺序实现两目标约1.77R，第一目标后余仓保本约0.57R，直接止损约−1R。",
+   "ref": "market/2026-12-08/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "P2705.DCE",
+     -1,
+     8656.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 8710,
+    "stop_type": "price",
+    "stop": 8920,
+    "ref": "P2705.DCE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 8440,
+    "tp2": 8180
+   }
+  },
+  {
+   "name": "空三月硅铁",
+   "key": "SF空",
+   "score": [
+    20,
+    17,
+    14,
+    12,
+    12
+   ],
+   "total": 75,
+   "why": "增仓21.44%、成交2.83倍，失守5764后仍高于现货268；产业链需求弱时，次日中国价格数据可能强化终端降价预期。",
+   "counter": "移仓可造成放量假信号，电价或供给约束改变边际成本。",
+   "tool": "卖SF703.CZC 1手",
+   "price": "2026-12-08收盘 SF703.CZC 5728.0",
+   "entry": "仅下个境内交易日开盘，标的价格按开盘价，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≥5854清仓，信号失效。",
+   "exit": "标的价格到5570平半、5440清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，开盘试仓候选，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交5728.0，往返成本假设6.8736，好/中/坏均以初始净风险132.8736为1R，顺序实现两目标约1.63R，第一目标后余仓保本约0.54R，直接止损约−1R。",
+   "ref": "market/2026-12-08/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "SF703.CZC",
+     -1,
+     5728.0
+    ]
+   ],
+   "replay": {
+    "entry": "open",
+    "trigger": null,
+    "limit": null,
+    "stop_type": "price",
+    "stop": 5854,
+    "ref": "SF703.CZC",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 5570,
+    "tp2": 5440
+   }
+  },
+  {
+   "name": "回撤买META",
+   "key": "META多",
+   "score": [
+    18,
+    17,
+    16,
+    11,
+    11
+   ],
+   "total": 73,
+   "why": "VIX升7.34%且QQQ跌1.57%，META反涨3.98%突破647.97；回落到均线639附近参与议息前后的龙头轮动。",
+   "counter": "尚未证明现金流抵消资本开支压力；若全市场风险骤降，强者也面临补跌。",
+   "tool": "买META.O 1股",
+   "price": "2026-12-07收盘 META.O 650.6",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于638，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤611清仓，信号失效。",
+   "exit": "标的价格到674平半、702清余，含入场日第5个交易日收盘全退。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交638，往返成本假设1.3012，好/中/坏均以初始净风险28.3012为1R，顺序实现两目标约1.72R，第一目标后余仓保本约0.59R，直接止损约−1R。",
+   "ref": "market/2026-12-08/ world、global_daily",
+   "legs": [
+    [
+     "META.O",
+     1,
+     650.6
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 638,
+    "stop_type": "price",
+    "stop": 611,
+    "ref": "META.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 674,
+    "tp2": 702
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "MO事件波动",
+   "why": "6200跨式收292.2，约4.7%；FOMC和CPI集中但IV35.66%，要有超过时间损耗的新增冲击。等近月跨式低于260或逐腿报价修复。"
+  },
+  {
+   "name": "纸浆",
+   "why": "3月跌破4584且增仓26%，但现货升168且近月同步跌，待基差收敛再评。"
+  }
+ ],
+ "action_list": [
+  "A. 空三月硅铁",
+  "B. 空五月棕榈油、回撤买META",
+  "C. MO事件波动、纸浆",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "date": "2026-12-07",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2188条，股票650只，商品77品种，跨期/跨品种/三腿曲线可比较599/160/519组。具体日期、分项、缺口见scan_2026-12-07.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-07/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-04",
+  "../market/2026-12-07/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "094c1b984205f3e1ec5d025c5bfc9f30737ba2f6456053e439011cbffe219345",
+  "calendar": "6adc34650b05d4b82f9d7d1903531f475cbaeb68140537e68457fe4abc3d5783",
+  "comm": "8355165856a5ead3dad5a802eb7605fdd2b0a6d8937e9ef9f86b43c34942d46f",
+  "commod": "660f31ece4d50dbf0664c59b6711c836187192ffa01ed2f46ab1b0b62359383a",
+  "commodity_options": "4aadae8d6b142aa17e7334d0603a08beca38a115cb1a9981396ff5b46e9a5193",
+  "comopt": "a6015643cd70c7a44aa8b45ae07b2bb7e0ef02922c055524298fd850f3d12c21",
+  "curve": "d2cebc0fef4aae929692f0e7ec50e6d3077c91551d8add6fa37aa4c73b9d7d74",
+  "equities": "1130dd751bd76e4c6a7a4706b981ca4ad58b4b466b3cbd4220916c3da1cb2e8f",
+  "equity": "9efa0dd0e66d2f7874a25f6e0a2d325a002b104bdcb765a130bbecd90162afcd",
+  "etf": "8e8e27207595c2266925a012709556cc1a63858dab6af6d91dbb012405e5cac3",
+  "funding": "9927b7223e984044df8f646804a18ff73a4faa9a4acd1908dab5981fdedfba9d",
+  "fut": "4c7cc32ca2ed520f9c7c6cc7f6d1b9ad15306a999f35832c678aac4136f8dada",
+  "globalpairs": "2a8b06eee7c147949e2d9d30587cba6fac4c1ba8d37517d56f1258c3a159b222",
+  "global_daily": "91c170096b6e9778169a9257758d1abd80f58c6543819a1b7230f93f08331500",
+  "indexfut": "2af2aa143c40b528a501dfdaa7d546d6bdf383ecccd5e6ff9b1d35a1dc891ae8",
+  "links": "7d1efa89a7bd712176457e2503d600f4d43f94888a552ba5f1c3c9138e17cfa9",
+  "liq": "12555263e8a242145be76b612d3eb17675d32079b4efa87433044f2fc3d8890d",
+  "sector": "efd2c15e7be4f9f56e955fa7353f037f4474b16fe6e1f28fa9ec9d0c274d924f",
+  "stock": "9e21e17964aeea36757c7689dffc413a236d20939b323e1f809d99c67f25db52",
+  "style": "e86bb8b20b876953cad08636249f13c5896310fdd31eea767d5ef51b65d9f036",
+  "surface": "5d3a4b44d863c8389bde6c92a8ec9e1600b046d2c87b05575870194d6d8b6591",
+  "surfaceATM": "3be727d4f00b68e67b334f3bd39376987f68d34fbd83053d0fe3ef25fda55165",
+  "world": "fa2bfd4b80988d8ba593482cfd2dd68a6f529af95c72ba6d4b374bcbfcdafffe",
+  "options.parquet": "b551aad4554fbbc154cf8de66d346c78fb7d36b1ba44982ea7e798d672da042b",
+  "commOptions.json.gz": "189c09d4c54b7d170083ae2cc68e1b5bac4a745f209c9a0d22d492aef9de0d76"
+ },
+ "regime": "风险收缩，利率回落未救芯片，黄金与大盘防御优先。",
+ "china": "IH守住，IM五日落后约3.7%，IO与HO隐波差约5点。IM减仓且贴水已缩，转相对价值，借IH较深贴水对冲市场反抽。",
+ "global_view": "实际利率回落5bp，金价升1.63%，信用解释未增，避险与利率即可解释。SOXX跌6.59%，ORCL跌9.44%，VIX上升17.39%更像整体去风险，非简单云优于硬件。",
+ "events": [
+  "2026-12-09 09:30 中国CPI/PPI",
+  "2026-12-10 03:00 美联储议息",
+  "2026-12-10 21:30 美CPI"
+ ],
+ "items": [
+  {
+   "name": "买黄金ETF GLD",
+   "key": "GLD多",
+   "score": [
+    22,
+    18,
+    18,
+    12,
+    12
+   ],
+   "total": 82,
+   "why": "金价连续逆风后迎实际利率下降，矿股涨2.21%确认；本周议息和CPI前组合避险有延续可能。上移入场约1美元，沿用原止损目标。",
+   "counter": "若议息转鹰，实际利率反弹且拥挤避险平仓，GLD可能回落至均线337.58下。",
+   "tool": "买GLD.P 1股",
+   "price": "2026-12-04收盘 GLD.P 346.91",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于343，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤331清仓，信号失效。",
+   "exit": "标的价格到356平半、372清余，含入场日第5个交易日收盘全退。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交343，往返成本假设0.69382，好/中/坏均以初始净风险12.69382为1R，顺序实现两目标约1.6R，第一目标后余仓保本约0.46R，直接止损约−1R。",
+   "ref": "market/2026-12-07/ world、global_daily",
+   "legs": [
+    [
+     "GLD.P",
+     1,
+     346.91
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 343,
+    "stop_type": "price",
+    "stop": 331,
+    "ref": "GLD.P",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 356,
+    "tp2": 372
+   }
+  },
+  {
+   "name": "多IH空IM十二月",
+   "key": "IH多IM空",
+   "score": [
+    20,
+    18,
+    17,
+    12,
+    11
+   ],
+   "total": 78,
+   "why": "通信周跌11.97%，食饮周涨5.81%；IH贴水0.66%约为IM两倍，风险收缩和交割收敛均偏向IH。IM认沽翼贵，改近等名义配对。",
+   "counter": "短期相关仅0.16，对冲残差大；避险已拥挤，小盘反抽杀伤大。",
+   "tool": "买IH2612.CFE 7手、卖IM2612.CFE 5手；固定手数，首腿与次腿名义比约0.988，未做β中性，依次乘数300/200元/点",
+   "price": "2026-12-07收盘 IH2612.CFE 2803.4；IM2612.CFE 5960.6",
+   "entry": "仅下个境内交易日开盘，首腿价/次腿价按开盘价，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "首腿价/次腿价≤0.456清仓，信号失效。",
+   "exit": "首腿价/次腿价到0.49平半、0.505清余，含入场日第4个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 4,
+   "status": "存在待验证优势，证据部分，开盘试仓候选，历史重建",
+   "risk": "按比值估算，相对收益受两边基数及手数影响。双边保证金，价差跳空、单腿封板可穿透止损；按各腿反向8%合计压力计，无合约损失上限。按参考成交0.470322，往返成本假设0.000753，好/中/坏均以初始净风险0.015074为1R，顺序实现两目标约1.75R，第一目标后余仓保本约0.6R，直接止损约−1R。",
+   "ref": "market/2026-12-07/ fut、style、basis",
+   "legs": [
+    [
+     "IH2612.CFE",
+     7,
+     2803.4
+    ],
+    [
+     "IM2612.CFE",
+     -5,
+     5960.6
+    ]
+   ],
+   "replay": {
+    "entry": "open",
+    "trigger": null,
+    "limit": null,
+    "stop_type": "ratio",
+    "stop": 0.456,
+    "ref": "",
+    "unit": "首腿价/次腿价。止盈依次平半和清余。",
+    "tp1": 0.49,
+    "tp2": 0.505
+   }
+  },
+  {
+   "name": "回踩买二月20号胶",
+   "key": "NR多",
+   "score": [
+    19,
+    17,
+    14,
+    12,
+    13
+   ],
+   "total": 75,
+   "why": "放量2.81倍突破16670，仓单减101且沪胶远月同涨，切换到旧高回测，保留原失效和目标，押下一轮移仓延续。",
+   "counter": "现货折价417，油价下跌使替代成本支持弱化。",
+   "tool": "买NR2702.INE 1手",
+   "price": "2026-12-07收盘 NR2702.INE 17045.0",
+   "entry": "仅下个境内交易日交易时段，标的价格回落至不高于16720，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤16340清仓，信号失效。",
+   "exit": "标的价格到17120平半、17480清余，含入场日第4个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 4,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交16720，往返成本假设20.454，好/中/坏均以初始净风险400.454为1R，顺序实现两目标约1.4R，第一目标后余仓保本约0.45R，直接止损约−1R。",
+   "ref": "market/2026-12-07/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "NR2702.INE",
+     1,
+     17045.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 16720,
+    "stop_type": "price",
+    "stop": 16340,
+    "ref": "NR2702.INE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 17120,
+    "tp2": 17480
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "铜跨期",
+   "why": "1/2比值z2.96、基差5450，仓单增100与近月挤压相反，等仓单方向和现货时间确认。"
+  },
+  {
+   "name": "苹果",
+   "why": "5月跌5.32%且增仓30.67%，已比原低点低262，现货升水1510有品级差风险，等反抽。"
+  },
+  {
+   "name": "油",
+   "why": "Brent跌2.25%，国内石化股却领涨，存滞后与炼利因素，等裂解价差更新。"
+  }
+ ],
+ "action_list": [
+  "A. 多IH空IM十二月",
+  "B. 买黄金ETF GLD、回踩买二月20号胶",
+  "C. 铜跨期、苹果、油",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

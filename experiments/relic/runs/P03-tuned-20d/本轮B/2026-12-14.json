@@ -1,0 +1,196 @@
+{
+ "date": "2026-12-14",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2196条，股票698只，商品77品种，跨期/跨品种/三腿曲线可比较640/166/520组。具体日期、分项、缺口见scan_2026-12-14.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-14/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-11",
+  "../market/2026-12-14/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "baf5418efcaeb90556aa59fe57aff65063d6d2ff507e638bab663cf56f26fb33",
+  "calendar": "49f4b0d54e2d17b48e5ae5feea4549ba1d90697a0ff016da291aa738e9314b54",
+  "comm": "ce3540a8b081705a37faac6c7fd1d49485248340b04083adb13f0b251d8038ca",
+  "commod": "7a3295183bcb7e2a407f4f0c91b7cdd3ccb7d46389030f1c28a0f96e680abc59",
+  "commodity_options": "19f3c0fdc45ea485945f5ec46b9b32ddd96b4a9155b231f69a989ff77e8661f4",
+  "comopt": "6f5a2e21f35cfd639825ea6e555f26185b81655d32ef820a3bec8729a3a550ef",
+  "curve": "099f0eaf2955213add26393bfde7fe7cd6f5460a20f251fe0790c1b58a783311",
+  "equities": "2c2ac4ed5f8e391490c848136fa26676d56269c5ac9d5cb74bf7c179c8ca9367",
+  "equity": "36fe36ecbc2a76cc912f5158272cd5ed0bb6c879e3c9f4ce99e921ae3ea0d2b8",
+  "etf": "b5f4e392223ba705182f46f276c74dde01a00a0abc04e4678fc6f7ae8327e6d8",
+  "funding": "2950a8b1f36f1213276c94c2215f13a40012e88c2e937eb347027c0536f51f15",
+  "fut": "a863e77ebe7d60f9e8504c45226da49a9d6e75372663b0501fad01e123b20f95",
+  "globalpairs": "15030229a1b80c0edc7a7f1769a70d9f1b4f0fe151f2ff1150ddcbe62cd5a0cf",
+  "global_daily": "f8d027d01f5ea9ea9e6e8aa8ae278ba095d183464c63d69423d839272a8d2819",
+  "indexfut": "ca5411c62824486dc2ebba197f39e7a00a59232f1778252538af39f08b0ede50",
+  "links": "6e3b5c6ffded953c06a1763fa8b725b04b165edadf741e0c72f0233bbde2aacb",
+  "liq": "78f9056dba1355e2f4591ca09070992989f35a1c8a6a20c35e38ee6930f08274",
+  "sector": "a8fb9b457829067ff8834deaa141613beefe1ee353ed58faa4d1970d5479ffee",
+  "stock": "67c4d2eb43b7c2dc5bbad7af3b2c705c2a955d777fc0863aeb85425d0112522a",
+  "style": "5cea90f10a0fcd47864e29c80e641c9403037f0b321d78819713a92582d05d9e",
+  "surface": "9273c0ac1cebbd5f0e1a0a306ca0fe6355a18d0fb6153e5004fb79bd9a642a20",
+  "surfaceATM": "245fdeec8450e2d451bdaecc0437fed0b7dd90cae6a5b751b3e60c1b1805db4a",
+  "world": "c6cd3d2e136440f80203c2b9e0ec2c9d4724894b416f2adaa7585d1e50a6b501",
+  "options.parquet": "53af91120e8177e87b97cd68f0e92f873b902110e2b12df89e14c551e5417ab2",
+  "commOptions.json.gz": "ace07beba00cc4b46aec3ef84f6055728ce1da3a53c79a3d922acbab198e37da"
+ },
+ "regime": "增长担忧，外油与国内黑色共振下探，偏空铁矿，IO买波动。",
+ "china": "IM一周领先但近月减仓14.19%，撤销新看跌；四合约均明显减仓，交割周优先IF对应低隐波结构，避免单边押方向。",
+ "global_view": "金涨1.30%伴美元弱，信用解释持平。SOXX反弹3.89%而云跌1.73%，META创新高，AI以个股分化看待。",
+ "events": [
+  "2026-12-15 10:00 中国经济运行",
+  "2026-12-15 21:30 美PPI",
+  "2026-12-17 21:30 美进出口价格",
+  "2026-12-18 15:00 股指到期"
+ ],
+ "items": [
+  {
+   "name": "卖五月铁矿石",
+   "key": "I空",
+   "score": [
+    22,
+    19,
+    17,
+    13,
+    13
+   ],
+   "total": 84,
+   "why": "跌穿631，增仓9.6%，仓单增300，螺纹同步破2965。中国经济数据若缺少需求惊喜，原料端冬季补库定价可能继续压缩，等半程回抽卖。",
+   "counter": "现货升24，钢厂集中补库会挤压空头；预期过冷有反弹空间。",
+   "tool": "卖I2705.DCE 1手",
+   "price": "2026-12-14收盘 I2705.DCE 619.0",
+   "entry": "仅下个境内交易日交易时段，标的价格反弹至不低于626，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≥639清仓，信号失效。",
+   "exit": "标的价格到609平半、596清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交626，往返成本假设0.7428，好/中/坏均以初始净风险13.7428为1R，顺序实现两目标约1.66R，第一目标后余仓保本约0.56R，直接止损约−1R。",
+   "ref": "market/2026-12-14/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "I2705.DCE",
+     -1,
+     619.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 626,
+    "stop_type": "price",
+    "stop": 639,
+    "ref": "I2705.DCE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 609,
+    "tp2": 596
+   }
+  },
+  {
+   "name": "买IO十二月4000跨式",
+   "key": "IO买跨",
+   "score": [
+    20,
+    20,
+    18,
+    13,
+    10
+   ],
+   "total": 81,
+   "why": "IO隐波14.5%较实际波动低3.92点。4000跨式只需约1.5%到期移动；中国数据、美国PPI与交割靠拢，市场可能低估两日内单边扩张。",
+   "counter": "4000行权价吸附或消息相互抵消，时间损失快。中国数据公布前未成交会漏掉第一跳。",
+   "tool": "买IO2612-C-4000.CFE 1手、买IO2612-P-4000.CFE 1手；到期2026-12-18，乘数100",
+   "price": "2026-12-14收盘 IO2612-C-4000.CFE 24.0；IO2612-P-4000.CFE 36.2，组合收盘60.2，IV%/Δ/量 IO2612-C-4000.CFE 14.5/0.44/11684；IO2612-P-4000.CFE 14.5/-0.56/7326，局部净敏感度（供应商原口径）{'delta': -0.1228, 'gamma': 0.0106, 'theta': -7.3235, 'vega': 4.0414}",
+   "entry": "仅下个境内交易日交易时段，净权利金点数回落至不高于59，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "净权利金较成交价损失38%清仓，信号失效。",
+   "exit": "净权利金点数到92平半、133清余，含入场日第3个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 3,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "限定损失；按最高净支出含预留费用计每组压力损失6060.0元。波动率和时间价值可同时下行，远腿流动性、短腿保证金及行权风险需独立控制，组合无法同步成交即放弃。按参考成交59，往返成本假设1.6，好/中/坏均以初始净风险24.02为1R，顺序实现两目标约2.16R，第一目标后余仓保本约0.62R，直接止损约−1R。",
+   "ref": "market/2026-12-14/ options.parquet、surface、fut、equity",
+   "legs": [
+    [
+     "IO2612-C-4000.CFE",
+     1,
+     24.0
+    ],
+    [
+     "IO2612-P-4000.CFE",
+     1,
+     36.2
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 59,
+    "stop_type": "premium_pct",
+    "stop": 38,
+    "ref": "",
+    "unit": "净权利金点数，止损按实际净支出损失百分数。止盈依次平半和清余。",
+    "tp1": 92,
+    "tp2": 133
+   }
+  },
+  {
+   "name": "回踩买META",
+   "key": "META多",
+   "score": [
+    19,
+    17,
+    15,
+    12,
+    12
+   ],
+   "total": 75,
+   "why": "周涨9.85%且突破660.62，云与芯片分化时相对力量更稳定。旧目标区附近不追，以新突破为单独设定、回踩才进。",
+   "counter": "高收益债利差升11bp，信用恶化可能令成长股普跌。",
+   "tool": "买META.O 1股",
+   "price": "2026-12-11收盘 META.O 687.34",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于666，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤637清仓，信号失效。",
+   "exit": "标的价格到703平半、735清余，含入场日第5个交易日收盘全退。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交666，往返成本假设1.37468，好/中/坏均以初始净风险30.37468为1R，顺序实现两目标约1.7R，第一目标后余仓保本约0.56R，直接止损约−1R。",
+   "ref": "market/2026-12-14/ world、global_daily",
+   "legs": [
+    [
+     "META.O",
+     1,
+     687.34
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 666,
+    "stop_type": "price",
+    "stop": 637,
+    "ref": "META.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 703,
+    "tp2": 735
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "内外油",
+   "why": "Brent跌5.63%，SC1月仅跌1.12%且减仓20%，1/2比z3.39与移仓同步；等交割扰动减轻。"
+  },
+  {
+   "name": "甲醇",
+   "why": "3月重挫4.67%跌破3050，旧多失效；现货升718且仓单减35，暂不反向。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 卖五月铁矿石、买IO十二月4000跨式、回踩买META",
+  "C. 内外油、甲醇",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

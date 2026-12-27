@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-01",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2112条，股票780只，商品77品种，跨期/跨品种/三腿曲线可比较552/149/494组。具体日期、分项、缺口见scan_2026-12-01.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-01/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-11-30",
+  "../market/2026-12-01/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "c97bda733624b16b0944023b3ade4b2eca3bafd8a76a06f9243a9a5582e15f09",
+  "calendar": "3d6e217073e880c01f94e6e50ad271ae760110203128fd79369af321f7ed4bbc",
+  "comm": "369f1db8a43b3619ad57f5d9b66cc62b2e225a350618319df747a734655103b7",
+  "commod": "e4c797aff947b3d8ccba0719166fcb6fa91487abb160c05edadac1badc468b42",
+  "commodity_options": "2f7e7d2adfe643f0699cfe7e8df4f55e01ac5335f84709c347e11d57df627fb2",
+  "comopt": "62845e678401c697925b238f596c50e4aa2d3bbd72198dbe0cf79480182ff94a",
+  "curve": "31a3777eb4dc1408367de08ea3f0961dd79dce82b621e117122c53ba4f110d02",
+  "equities": "94610a636176849a28b17197d4c1eb16f8e8b825d0648dad185331dc93335146",
+  "equity": "791d611e1204ebba9c95762424e74fb5635f247caa3e7a3606b30d464e6aff3b",
+  "etf": "250ab7588424763792a39d15a8de9301f683c13b6c999c8d71f6e50df9a51698",
+  "funding": "b5f16cd70966c815600228deb7b897b88352f5c392c2c8df8071e2a467db4f15",
+  "fut": "55ebcbffdc6b1669d875141f922315e28cfc4b6b0a39cd0c92b1238f50f9427e",
+  "globalpairs": "8bdec5e9f96bbc4c7b5a1dc68206eaae5060865d4ec9f378649a906ce714cdbd",
+  "global_daily": "c14ef5f41acbf18d9357f507bd1d6eb0f19a73162079cddbc385aad62451faa6",
+  "indexfut": "7b1a7216dbcb168d04dc28defaeece0ac15a8963a118857290aa1b54db7d7085",
+  "links": "e2452091bba3328c5667c8a559623ca63c2b5e1aa097c05aacc582fb121fed6f",
+  "liq": "afe97c82acf600db34871e995dd757408c6752e132f620172c98aa01b2c2f014",
+  "sector": "bcce31ec14ae4a4543a0d268b5b46cd2b3d8ac766a0b1b97e648a78892a44f66",
+  "stock": "12f4c089981fa786633825a403626730a4b093af4057f6b0f95bc170c0632593",
+  "style": "7d1a1838c69ace534660f82dc57b480dff1b3cddf5927b5516e41dbb556322c8",
+  "surface": "33b88a2d2099b16fcad1ece5562e059c6d71cbd6d0c496582e06723f49fd233a",
+  "surfaceATM": "18ee67de04f2a0b851f32419682fc3ac1dc062f2a22831b4add46bfe968c031e",
+  "world": "b6671f79b0c0872ccb49551e704055c860281b7212b1e8339087c3bea826167c",
+  "options.parquet": "b8f38000a6ccc84ddc30350545bcc472b72abf91ed7bb0ce4c4cfd59e853ab24"
+ },
+ "regime": "混合，美股科技与国内小盘背离，优先海外龙头。",
+ "china": "IM跌1.02%且减仓10.67%，样本上涨仅253/780，创业板跌2.88%。更适合IH防守，但IH贴水已收，滚动对冲成本未证明有利。MO看涨候选降级，等电子重新领涨。",
+ "global_view": "实际利率微降而美元再升0.38%，金价回落0.76%，信用解释减弱。SOXX五日涨11.76%，GOOGL月度尤强，软硬均修复。",
+ "events": [
+  "2026-12-01 23:00 美职位空缺",
+  "2026-12-04 21:30 美就业"
+ ],
+ "items": [
+  {
+   "name": "突破买Alphabet",
+   "key": "GOOGL多",
+   "score": [
+    20,
+    18,
+    16,
+    12,
+    12
+   ],
+   "total": 78,
+   "why": "GOOGL涨7.35%，MSFT却跌1.15%；前者20日已转正5.47%，与芯片板块仍有12%跌幅不同。突破298.70后押注职位数据及非农前资金继续集中在修复领先的云龙头。",
+   "counter": "单日跳升可能已耗尽买盘，缺少同步现金流上修信息；强就业抬升折现率。",
+   "tool": "买GOOGL.O 1股",
+   "price": "2026-11-30收盘 GOOGL.O 295.16",
+   "entry": "仅下个美股交易日交易时段，标的价格上破至299，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤287清仓，信号失效。",
+   "exit": "标的价格到314平半、327清余，含入场日第6个交易日收盘全退。",
+   "days": 6,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交299，往返成本假设0.59032，好/中/坏均以初始净风险12.59032为1R，顺序实现两目标约1.66R，第一目标后余仓保本约0.55R，直接止损约−1R。",
+   "ref": "market/2026-12-01/ world、global_daily",
+   "legs": [
+    [
+     "GOOGL.O",
+     1,
+     295.16
+    ]
+   ],
+   "replay": {
+    "entry": "break",
+    "trigger": 299,
+    "limit": null,
+    "stop_type": "price",
+    "stop": 287,
+    "ref": "GOOGL.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 314,
+    "tp2": 327
+   }
+  },
+  {
+   "name": "菜粕一月突破做多",
+   "key": "RM多",
+   "score": [
+    18,
+    17,
+    14,
+    13,
+    11
+   ],
+   "total": 73,
+   "why": "菜粕站上前高2327，1月五日涨5.55%领先5月3.89%，菜油近月也强，交割备货可能令近端偏紧；取消追价，仅回试旧高买。",
+   "counter": "近月减仓1.16%，移仓挤压可能消退，供给未核。",
+   "tool": "买RM701.CZC 1手",
+   "price": "2026-12-01收盘 RM701.CZC 2358.0",
+   "entry": "仅下个境内交易日交易时段，标的价格回落至不高于2332，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤2280清仓，信号失效。",
+   "exit": "标的价格到2398平半、2450清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交2332，往返成本假设2.8296，好/中/坏均以初始净风险54.8296为1R，顺序实现两目标约1.63R，第一目标后余仓保本约0.55R，直接止损约−1R。",
+   "ref": "market/2026-12-01/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "RM701.CZC",
+     1,
+     2358.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 2332,
+    "stop_type": "price",
+    "stop": 2280,
+    "ref": "RM701.CZC",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 2398,
+    "tp2": 2450
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "IM与MO",
+   "why": "MO 6300/6600降至75.8，隐波低于历史19.57点，但回落减仓且宽度不足，暂无法确认可执行交易；等IM带量收复前收。"
+  },
+  {
+   "name": "菜油跨期",
+   "why": "1/5比值20日z约3，1月触前高10227，缺库存证据，等近月转弱。"
+  },
+  {
+   "name": "原油",
+   "why": "WTI跌0.98%，Brent跌0.17%，两油差扩大仅能佐证区域分化，等库存。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 突破买Alphabet、菜粕一月突破做多",
+  "C. IM与MO、菜油跨期、原油",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

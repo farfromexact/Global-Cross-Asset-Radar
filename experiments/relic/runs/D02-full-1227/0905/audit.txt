@@ -1,0 +1,19 @@
+单次本地试跑　2026-12-27晚间版　信息截止10:38:00+08:00
+仅研究，未发单、未发布、未设置定时，未写仓库。所有生成物限于本目录。生成和读取时间晚于信息截止，限定采用截止前已经确认的行情、资料和已公告的未来日程。JSON 的 status 取 not_published，当前 schema 的 archive_status 不接受 not_published，故使用 null，路径和提交号也为空。
+
+原文和前序
+GitHub connector 完整读取 farfromexact/Global-Cross-Asset-Radar 的 prompts/radar_evening.md，ref bdc543fe096c57f432c7b8a889c2b2f131e2755a，blob 49e04a88440ad452a82acd50a84f7d5d0de276a5。work/radar_evening.md 与原始 blob 一致。
+从该库 manifests/reports.json、status/evening_latest.json、status/morning_latest.json 确认最近同版 reports/2026/11/2026-11-11_evening.md 修订2、最近全球版 reports/2026/11/2026-11-12_morning.md，均按 connector 取历史文件。当前仓库 ref eeb6e55fb1b39d717c508b2d15cb1cb1fe79a42a，历史文件、manifest、模板、schema 均按 ref 复读核对一致。近期没有可作为昨天基准的该库报告。模板 work/report.json 与本次交付目录根部 report.json 不同。work/connector.json、work/prior.json 记录 SHA 和归档边界。
+
+原始研究输入
+China-Commodities-Engine ref a88f05855f61130293ab3aefbbdf7b037d889bec。已完整读取 data/report_input_latest.json，blob 7f138533ead544022ea5e4765a7260edf4a5493b。另读 data/last_run_status.json、data/radar_latest.json、data/night_session/latest.json。原始夜盘 blob 1f3b9d97c4f062bd4b3b9c33b847e7eb77a51bdb，日盘12月25日，25日晚至26日凌晨归28日，末根5分钟线不视作交易所夜间结算。精简取证见 work/commodity_extract.json 和 work/night_raw.json。商品全曲面、可执行性、完整逐笔和官方全量复核不成立。
+China-Options-Engine ref 7da8736b4808821e2b321cc18f19a11f18fbc1f2。分别取 data/radar_latest.json、data/radar_history.json 和 data/latest.json。保留 work/option_eod.json、work/option_hist.json、work/option_strikes.json。历史层有断档，按交易日选择11月27、12月18、22、24、25日，固定期权2701及期指2703。期权历史用官方结算优先、收盘回退。未将买卖中价层与历史层拼接。无需本机仓库镜像。
+
+WindPy
+只读调用本机 WindPy，不经 Wind MCP。work/wind.py、wind_more.py、wind_curve.py、wind_check.py、wind_opt.py 保存取数操作。各缓存含调用参数、访问时间、代码、时序、字段、返回码和实际数据。WSD 用指定月电子合约，WSI 复核开盘和夜盘，WSS 和 WSET 复核成分、合约身份与乘数。早期探针中的 CLG27.NYM 等旧码、数字月码、空值和个别无效字段均未用于结论。用品种目录、trade_hiscode 和活跃成交验证 CLG27E.NYM、BG27E.IPE、BH27E.IPE、GCG27E.CMX、GCM27E.CMX。GC00.CMX 映射即将到期的 GCZ26E.CMX，24日仅59手，不能代替活跃二月合约。USDX 与汇率用 .FX，现货金用 SPTAUUSDOZ.IDC。股指期权到期用 exe_enddate 与 optionchain，不用无效的 lasttrade_date 默认值。两融 WSET 和个别指标不可用，采用公开12月24日数，25日未知。
+16份股指期货价量仓共64项比对、MO看跌两腿、672条期权总数、ETF份额错位、重复取样夜盘详见 work/check.py。成分股宽度按Wind 25日成分和涨跌计算，权重报告日期不一且有缺失，行业贡献仅为近似。腾讯ETF 25日归档份额与Wind 24日相等，故按Wind UNIT_TOTAL的25日相对24日计算，并披露两套结果。
+公开证据直接列入报告各节及 report.json 的 sources。work/sources.json 与其修订 extra.json、fs.json、auction.json 和 work/web_ledger.json 是取证中间文件，最终以 report.json 的来源表为准。公开消息截止前后分开。美债现券用财政部及Wind交叉验证。美国投标时间、规模以官方日程、财政数据和各CUSIP公布资料交叉核对。个别链接为动态页或需验证访问权，不保证日后内容不变。
+
+核验及缺口
+work/metrics.py 和 work/calc.json 为同月比较及ETF估值。work/models.py、models.txt 为情景测算，并非交易报价。缺实时盘口、场外远期和相关性、布油及黄金真实偏度、外汇RR25、交易商Gamma方向、实际CTA仓位和账户费用。未确认当日两融、后续中国物价和社融发布日期。未使用12月27日20:00之后的信息。
+仅用已有缓存可在本目录运行 python -B -X utf8 work/run.py 再生成，随后 python -B -X utf8 work/check.py 校验。生成时间将更新，信息截止固定。原报告校验记录与散列保存在 work/validation.txt。

@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-27",
+  "cutoff": "2026-12-27 09:55 北京时间",
+  "version": "0906",
+  "limit": "北京时间2026年12月27日09时55分。周日各项休市，执行字段列重开前的主要限制，无已建仓假设。WindPy只读WSD、EDB和30分钟WSI，提数记录在同目录work。网页链接供核验，Wind专有价格按文中代码日期查询。GitHub farfromexact/China-Options-Engine锁定截点前最新提交7da8736b4808821e2b321cc18f19a11f18fbc1f2，北京时间25日17时18分37秒。已读radar_latest、radar_history及18、24、25日原始快照，25日672份期权匹配日终与16份期货。最新隐波用买卖中值，历史用结算缺失回退收盘，60条记录有日期间断，同月分位按实际有效条数。实现波动用Wind连续交易日对数收益样本标准差乘根号252。中金所日盘9时30至11时30和13至15时，周五无股指夜盘。商品25日21时至26日凌晨夜盘属28日交易日，未使用28日日盘。美股24日13时美东提前收市即北京时间25日02时，25日圣诞休市，剔除沿用前收值，不把盘后或节日末价当可成交价。商务部25日19时51分回应在美股与境内日盘收市后，工业利润27日09时30分发布，在商品夜盘后，签署和反制细则未确认为已落地。美国纪要日为美东30日。\n扫描覆盖欧美亚太、半导体设备与存储、平台和电力链、美债、主要货币、贵金属能源工业品农产、信用和波动率。12月24日纳综25187.15、恒指22697.41、英国富时10938点，25日日经60245.04。25日美元指数106.1201，EURUSD 1.0701、GBPUSD 1.2800、USDCNH 6.6844，在岸取USDCNY.IB 6.6840，舍弃长期不变的FX后缀值。HYG和LQD 24日76.37和103.04美元，信用利差缩窄，未见独立做空确认。IH、IF、IC、IM 2703相对现货贴水45.30、65.84、136.17、123.28点，六月减三月−46.4、−78.2、−166、−164.2点，分红融资未扣，不能据此认定套利。大盘对IM的名义配对残留行业和风险系数差异，优先IC配IM。研究分按逻辑、赔率、催化、价格、拥挤排列，非胜率、仓位或交易指令。est仅指优势排序是否依赖模型估值。盈亏、目标、费用均为研究情景，入场偏离须重算，止损不封顶。试仓净值风险0.25%至0.75%，确认0.75%至1.50%，高确信主题合计上限2.5%至3.0%。铜铝及各分腿、小盘及芯片、美国利率与波动分别合并风险，按含跳空压力损失计，最小单位超过预算就放弃。未核实个人账户权限、保证金、券源和实际交易费用。",
+  "items": [
+    {
+      "name": "沪铜相对沪铝走强，买CU2702、卖AL2702",
+      "score": [
+        22,
+        17,
+        18,
+        11,
+        12
+      ],
+      "est": false,
+      "term": "3至8个交易日，最迟1月8日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑22分。铜近月显著贵于远月，铝几乎走平，买卖同月减少美元和制造业共同波动。赔率17分。等铜铝价差回踩可换取约两倍止损空间，组合本身无凸性。催化18分。伦敦金属交易所12月24日再下调铝现货升水限制及交割延期机制参数50%，29日节后首次重开隔夜市场，可检验挤仓溢价是否消散。价格11分。规则只适用于伦敦，沪市已提前反应，不能等比例推算铝价。持仓12分。沪铝跌且增仓7922手，铜增1261手。最强反证是受干预本身反映缺货，一旦现货逼仓延续且中国铜补库，双腿同时逆转。",
+      "trade": "各5吨，1手多铜配5手空铝。以铜价减5倍铝价计，夜盘2440元/吨。仅回踩1300至1600后重新上穿1600、铜2月减3月仍高于1000时同步成交，入场不高于1700。目标5500，跌至100或铜月差跌破800、伦铝重开后铝近月重新显著走强即退。首个交易日跳涨不追。",
+      "risk": "按1600入场，目标5500、止损100，来回全组好中坏成本假设400、850、1600元，净赚19100、18650、17900元，净亏7900、8350、9100元，约2.42、2.23、1.97倍。要求至少2倍时成本上限1500元，坏档放弃。交易单位对应名义近似匹配，未对冲中外价差、不同库存周期、保证金、涨跌停和隔夜跳空。",
+      "source": "WindPy WSD及WSI，12月18日、24日、25日价差依次为−4245、−855、1830元/吨。25日铜92830、铝18200，26日01时同一30分钟末分别93590、18230元/吨。铜2月减3月从18日350升至25日1420，夜盘1360，铝同口径60、10、5元/吨。各腿末笔非同步报价。25日上期所铜仓单8519吨，较24日持平。",
+      "links": [
+        [
+          "伦敦金属交易所26/305号通告",
+          "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-305-lme-aluminium--amendment-to-the-backwardation-cap-and-delivery-deferral-mecha.pdf#page=1"
+        ],
+        [
+          "上期所铜合约",
+          "https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/cu_f/"
+        ],
+        [
+          "上期所铝合约",
+          "https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/al_f/"
+        ],
+        [
+          "上期所日周数据",
+          "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/"
+        ],
+        [
+          "上期所交易时段",
+          "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/"
+        ],
+        [
+          "铜仓单和日行情",
+          "https://futures.cngold.org/c/2026-12-25/c10968283.html"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "25日上期所仓单日报转录",
+          "https://news.smm.cn/live/detail/BLL4DHAQ7DINEAILRPHFCAOFTQHD57LVPV423YY"
+        ]
+      ],
+      "total": "80"
+    },
+    {
+      "name": "中证1000下行尾部，买MO2701-P-5800、卖MO2701-P-5500",
+      "score": [
+        21,
+        21,
+        16,
+        10,
+        11
+      ],
+      "est": false,
+      "term": "4至14个交易日，2027年1月15日到期",
+      "phase": "观察",
+      "cap": "两腿完整时封顶，净权利金加费用",
+      "judgment": "存在待验证优势",
+      "evidence": "充分",
+      "execution": "等待触发",
+      "thesis": "逻辑21分。周五中证1000跌2.21%，比上证50多跌1.94个百分点。周日工业利润累计增速由16%降至14.8%，11月仅增4.9%，电子拉动累计10个百分点，盈利集中使市场对芯片限制更敏感。赔率21分。卖掉更贵的远端尾部可保留约三倍封顶赔率。催化16分。商务部25日19时51分回应拟签署的美国出口管制法案，周末利润和31日采购经理指数均在上次收盘之后。价格10分。1月波动率已高于3月，价格已含防跌需求。持仓11分。IM总持仓由前日减少26619手到增加30582手，512100份额下降1.68%，仅为单只基金。强反证是电子利润增长一倍且延期安排仍在，国产替代或引发小盘急弹，期货增仓不代表单向空头。",
+      "trade": "同月同指数1比1，各腿100元/点。仅当IM2701反抽未能站回6019且重回5900下方，现货同步走弱，组合净付不超74点，含费用不超75点，优先组合限价。回到6064点上方或偏度修复且小盘转强即退。价差到150点可提前退出，否则最迟到期按交割结算价计算。已大幅跳跌放弃追单。",
+      "risk": "满宽300点。成交通盘成本好中坏为72、75、82点时，至5500或以下净赚228、225、218点，至5800或以上净亏72、75、82点，赔率3.17、3.00、2.66倍。三倍门槛决定75点上限，坏档放弃。中档每组风险7500元，盈亏平衡5725，到期5700仅赚25点。提前平仓受时间价值和偏度影响，分腿、短腿保证金和期现触发错位仍在。",
+      "source": "12月25日中金所及锁定盘口。两腿买卖为125.8/126、52.2/52.4点，可见净付73.8点，买入5800沽的卖一仅1手，成交21126、13322手，结算126、52.2点。24日同边净付56.4点。1月中间价平值隐波30.41%，3月27.46%，5800和5500看跌31.44%与35.19%。同月官方结算口径24至25日平值29.64%升至30.28%，25Δ购减沽由−4.25降到−5.14个波动率点，40次同月记录仅5次同样或更负。现货5930.48，IM2701收5904.8点。",
+      "links": [
+        [
+          "12月25日合约盘口和官方收结",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-25.json"
+        ],
+        [
+          "12月24日原始盘口",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json"
+        ],
+        [
+          "固定版本日终快照",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json"
+        ],
+        [
+          "固定版本60日历史",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json"
+        ],
+        [
+          "中金所日行情",
+          "http://www.cffex.com.cn/sj/hqsj/rtj/202612/25/20261225_1.csv"
+        ],
+        [
+          "中金所中证1000期权合约表",
+          "https://edu.yhqh.com.cn/upload/cn/file/2024-07/col83/1720490055302.pdf#page=1"
+        ],
+        [
+          "统计局12月27日工业利润",
+          "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966159.html"
+        ],
+        [
+          "统计局上期工业利润",
+          "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html"
+        ],
+        [
+          "统计局发布日程",
+          "https://www.stats.gov.cn/sj/fbrc/"
+        ],
+        [
+          "商务部25日19时51分答问",
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+        ],
+        [
+          "中美经贸安排延期",
+          "https://www.mofcom.gov.cn/xwfbzt/2026/swbzklxxwfbh2026n12y24r/index.html"
+        ]
+      ],
+      "total": "79"
+    },
+    {
+      "name": "中盘相对小盘走强，买IC2701、卖IM2701",
+      "score": [
+        21,
+        16,
+        15,
+        12,
+        13
+      ],
+      "est": false,
+      "term": "2至7个交易日，最迟1月8日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "充分",
+      "execution": "等待触发",
+      "thesis": "逻辑21分。1000比500回撤深，500基金份额降0.76%而1000降1.68%。两者市值风格较接近，比用大盘对冲更能剥离系统波动。赔率16分。线性价差比裸空IM少承担普涨风险，仍留残余敞口。催化15分。周末利润显示电子贡献集中，31日采购经理指数检验行业扩散。价格12分。两腿贴水接近，持有期基差拖累有限。技术13分。1月价差创当前25个同步收盘样本新高，3月接近新高。反证是上次381.2点后次日回落31.6点，重复假突破或小盘政策反弹会逆转。",
+      "trade": "同为200元/点，买1手IC2701、卖1手IM2701。价差回踩370至380后收复380，且3月价差守住365以上，在380至384点入场。目标460，低于348或两现指相对强弱反转退出。以真实期货差交易，IC无完全对应指数期权，MO作对冲会引入500与1000成分跟踪差和双边基差，故不用代理。",
+      "risk": "按380点计，来回全组好中坏2、4、8点，目标分别净赚78、76、72点，止损分别净亏34、36、40点，赔率2.29、2.11、1.80倍。至少两倍的成本上限为5.33点，偏离锚价重算。1组中档止损7200元，净多名义约7.66万元，未对冲规模、行业和跳空。与MO防跌按同一小盘因子择一。",
+      "source": "WindPy与固定快照，12月25日现指6317.77、5930.48，期货6287.8、5904.8点，贴水−29.97、−25.68点。1月差18日337.4、24日349.6、25日383点，25个收盘样本日差标准差33.8点。3月25日差374.4点。1月双腿成交30349、61221手，持仓日增2343、5235手。",
+      "links": [
+        [
+          "中金所日行情",
+          "http://www.cffex.com.cn/sj/hqsj/rtj/202612/25/20261225_1.csv"
+        ],
+        [
+          "12月25日合约盘口和官方收结",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-25.json"
+        ],
+        [
+          "固定版本60日历史",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json"
+        ],
+        [
+          "固定版本日终快照",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json"
+        ],
+        [
+          "统计局12月27日工业利润",
+          "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966159.html"
+        ],
+        [
+          "统计局发布日程",
+          "https://www.stats.gov.cn/sj/fbrc/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "77"
+    },
+    {
+      "name": "纳指100相对半导体走强，多QQQ、空SMH",
+      "score": [
+        21,
+        16,
+        17,
+        11,
+        11
+      ],
+      "est": false,
+      "term": "2至7个美股交易日，最迟1月6日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "待报价或参数",
+      "thesis": "逻辑21分。贸易安排延期已带动大盘反弹，芯片出口限制仍待落实。平台股与设备及存储链已分化。赔率16分。两只ETF可分散单一公司的跳空，线性损益且存在成分重合。催化17分。24日美方拟签署和25日中国商务部回应后，节后开市将检验反制风险，30日美联储纪要影响成长股。价格11分。相对价格已向芯片不利方向移动，须等回抽。技术11分。费半五个交易日跌4.29%，标普涨3.26%，节前成交清淡。最强反证是美光业绩所显示的存储需求可能重新占优，公司12月17日披露下一季收入指引680亿±15亿美元，库存补充和豁免均会引发空头回补。",
+      "trade": "2股QQQ多头对3股SMH空头，组合美元价差2倍QQQ减3倍SMH。确认可融券、借费和分红补偿后，仅回到0至10美元并重新站上10、SMH仍低于454.37时入场，目标120，跌至−35或出口限制暂缓且费半相对反转即退。无券不单做一腿。",
+      "risk": "以10美元计，每组来回滑点、佣金、借费及分红好中坏3、6、14美元，净赚107、104、96美元，净亏48、51、59美元，约2.23、2.04、1.63倍。守两倍则总成本不高于6.67美元，借券条件待确认。名义相近，风险系数不匹配，未对冲美元和芯片暴涨。",
+      "source": "WindPy美东12月24日常规收盘QQQ 680.84、SMH 448.65美元，价差15.73，前一日−0.52美元。12月17日复权价666.227及467.044美元，五日分别+2.19%、−3.94%。24日成交1844万和450万股，23日3068万和696万股。同期微软466.63、亚马逊274.21、AMD 481.10、美光760.19美元，五日变动约+6.25%、+5.70%、−5.14%、−11.59%，均为未复权收盘比较。",
+      "links": [
+        [
+          "中美经贸安排延期",
+          "https://www.mofcom.gov.cn/xwfbzt/2026/swbzklxxwfbh2026n12y24r/index.html"
+        ],
+        [
+          "美联社拟签署芯片管制消息",
+          "https://apnews.com/article/35c0c1d24eaae230333cc930de3d7061"
+        ],
+        [
+          "商务部25日19时51分答问",
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+        ],
+        [
+          "美光第一财季业绩及指引",
+          "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/"
+        ],
+        [
+          "路透12月24日市场报道",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746"
+        ],
+        [
+          "美股交易时段与假期",
+          "https://www.nyse.com/trade/hours-calendars"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "景顺纳指100基金",
+          "https://www.invesco.com/qqq-etf/en/home.html"
+        ],
+        [
+          "VanEck半导体基金",
+          "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "QQQ历史行情",
+          "https://finance.yahoo.com/quote/QQQ/history/?p=QQQ"
+        ],
+        [
+          "SMH历史行情",
+          "https://stockanalysis.com/etf/smh/history/"
+        ]
+      ],
+      "total": "76"
+    },
+    {
+      "name": "沪铝再下探，买AL2702P18000、卖AL2702P17400",
+      "score": [
+        19,
+        20,
+        17,
+        10,
+        9
+      ],
+      "est": false,
+      "term": "3至10个交易日，最迟1月12日平仓",
+      "phase": "观察",
+      "cap": "同月等量完整价差理论封顶，提前指派后期货敞口另计",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "休市",
+      "thesis": "逻辑19分。交易所压低伦铝短端升水的允许幅度，铝价与持仓背离，国内月差降至接近平水。赔率20分。用价差限定逆转损失，避开铜方向风险。催化17分。29日伦敦隔夜借贷交易恢复。价格10分。沪铝五日跌4.34%，18000附近已有防跌溢价，伦敦规则不直接限制上海。拥挤9分。2702持仓五日从287899增至309027手，夜盘小反弹，远腿末档成交稀少。最强反证为伦铝现货仍短缺，升水管制并不会创造可交割金属。",
+      "trade": "同月认沽1比1，各5吨。等铝反抽18200至18300失败、2月减3月继续不高于20元/吨时，组合限价净付至多135元/吨，另留15元费用。价差达350退出，铝重新站上18560或月差持续超过100则退。若空头被提前行权立即处理期货和另一腿，最迟时限前撤。",
+      "risk": "按600元宽度，保持完整到结算的理论好中坏含费成本125、150、180元/吨，对应最大净赚475、450、420，最大净亏125、150、180元/吨，3.80、3.00、2.33倍。三倍要求决定150上限，中档每组750元。若提前在350退出，中档净益200元/吨。未对冲跨市传导、波动率、流动性与指派风险，同铜铝组共用风险。",
+      "source": "WindPy 12月24、25日日盘两腿末价213/97、310/147元/吨，净差116、163。26日01时268/135，差133元/吨，末30分钟成交324与10手，非同步可成交价。对应AL2702日收18200、夜盘18230元/吨，2703夜盘18225。",
+      "links": [
+        [
+          "伦敦金属交易所26/305号通告",
+          "https://www.lme.com/-/media/files/news/notices/2026/12/general-updates-26-305-lme-aluminium--amendment-to-the-backwardation-cap-and-delivery-deferral-mecha.pdf#page=1"
+        ],
+        [
+          "上期所铝合约",
+          "https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/al_f/"
+        ],
+        [
+          "上期所日周数据",
+          "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/"
+        ],
+        [
+          "上期所交易时段",
+          "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "铝期权合约表",
+          "https://www.shfe.com.cn/content/2020_al_zn_option/manual-al.pdf#page=7"
+        ]
+      ],
+      "total": "75"
+    },
+    {
+      "name": "美元兑日元跌破区间后做空，美元兑日元现汇",
+      "score": [
+        18,
+        17,
+        19,
+        10,
+        9
+      ],
+      "est": false,
+      "term": "1至4个交易日，12月31日东京收盘前",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑18分。日本银行12月18日以7比2调整政策，存款便利利率升至1.5%，美元兑日元一周仍几乎未变，市场对日本后续紧缩反应有限。赔率17分。汇价波幅收缩，破位后用近端止损，现汇无时间价值损耗但需付息。催化19分。28日北京时间07时50分日本银行发布意见摘要，31日凌晨美联储公布纪要。价格10分。美元兑日元近五日收盘实现波动约1.18%年化，假日缩量令低波失真。技术9分。多次受阻162附近，尚未向下突破，无可靠净仓确认。最大反证是美联储亦加息至4%至4.25%，美债收益率继续上行，利差交易仍有支撑。",
+      "trade": "每组卖1万美元、买等值日元。等意见摘要偏紧且正常流动性下跌破161.35，反抽161.35附近失败才做空。目标159.80，站上161.95、摘要暗示暂停收紧或美债利率再冲高且日元无响应即退。换汇交易须可按期回补，跳空低于161.10不追。",
+      "risk": "按161.35入场，成本含双边价差与持有息差，按每美元0.05、0.10、0.20日元计。好中坏净赚15000、14500、13500日元，净亏6500、7000、8000日元，2.31、2.07、1.69倍。两倍赔率的成本上限约0.117日元。年底换汇、假日流动性、美元利率和政策新闻跳空未对冲，止损非封顶。",
+      "source": "WindPy 12月18日161.8035、24日161.9525、25日161.91日元/美元，22日低161.35。日本银行25日东京17时161.75至161.89，当日区间161.75至162.05。两者采样时刻不同，节日末值仅供定位。",
+      "links": [
+        [
+          "日本银行12月决议",
+          "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1"
+        ],
+        [
+          "日本银行发布日程",
+          "https://www.boj.or.jp/en/about/calendar/index.htm"
+        ],
+        [
+          "日本银行25日汇价",
+          "https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261225.pdf"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "美联储利率决议",
+          "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        ],
+        [
+          "美国财政部12月收益率",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "73"
+    },
+    {
+      "name": "沪铜近月再走强，买CU2702、卖CU2703",
+      "score": [
+        21,
+        15,
+        13,
+        10,
+        13
+      ],
+      "est": false,
+      "term": "2至6个交易日，最迟1月6日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑21分。铜仓单仅8519吨，1月对2月夜间升水3170元，近端稀缺可能向次月移动。赔率15分。跨期抵消部分伦铜和人民币波动，急速补库存时价差仍可能跳跌。催化13分。下一轮仓单变化、年末移仓及31日采购经理指数，缺直接到货排程。价格10分。2月对3月已由350升至1360，升水过高使追价不划算。持仓13分。25日1月减仓7802手，2月与3月分别增1261、2445手。反证是3月增仓更多、25日仓单未再降，夜盘升水冲至1550后回落，新到货可使曲线快速变平。",
+      "trade": "买2月卖3月各1手，5吨对5吨。下一份仓单没有明显回升、1月减2月仍超过2500元，2月减3月回试1100后重新收复1200时入场。目标2100，跌破900、仓单升破1万吨或1月至2月大幅塌陷则退出。与铜铝组合共享近端铜风险。",
+      "risk": "按1200元/吨入场，全程每吨好中坏成本50、90、150元，目标净赚4250、4050、3750元/组，止损净亏1750、1950、2250元/组，2.43、2.08、1.67倍，至少两倍要求成本不超100元/吨。资金成本、仓单释放、移仓和两腿分别限板未对冲。",
+      "source": "WindPy 12月25日CU2701、2702、2703日收95690、92830、91410元/吨，26日01时夜末96760、93590、92230。2月减3月18日350、24日800、25日1420，夜末1360元/吨。2月和3月25日成交83704、45100手。25日铜仓单8519吨，与24日持平。",
+      "links": [
+        [
+          "25日上期所仓单日报转录",
+          "https://news.smm.cn/live/detail/BLL4DHAQ7DINEAILRPHFCAOFTQHD57LVPV423YY"
+        ],
+        [
+          "上期所铜合约",
+          "https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/cu_f/"
+        ],
+        [
+          "上期所日周数据",
+          "https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/"
+        ],
+        [
+          "上期所交易时段",
+          "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/"
+        ],
+        [
+          "统计局发布日程",
+          "https://www.stats.gov.cn/sj/fbrc/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "72"
+    },
+    {
+      "name": "郑棉反弹受阻后做空CF705期货",
+      "score": [
+        19,
+        16,
+        13,
+        11,
+        12
+      ],
+      "est": false,
+      "term": "2至8个交易日，最迟1月8日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑19分。统计局年度产量比12月农业农村部供需表中2026/27年度产量预测高10.4万吨，新增供给压力集中体现于远月。两者口径不同，不能当作一致预期。赔率16分。期货较买沽更直接，周五近价认沽已经翻倍，反抽失败才有止损空间。催化13分。产量已公布，余下看供应压力是否在仓单与期货继续体现。价格11分。1月对5月升水由545升至730元/吨。技术12分。放量增仓长阴，夜间未修复。强反证是产量同比仍降0.9%，眼下近月偏强，若需求回升会挤压新空头。",
+      "trade": "卖1手郑商所CF705，即2027年5月，5吨。等14550至14750区域反抽失败，按14600附近做空，目标13900，上穿14880、近月紧缺向远月传导或大幅减仓收复跌幅即退。低开远离锚价不追。",
+      "risk": "每吨来回成本好中坏15、35、65元，1手目标净赚3425、3325、3175元，止损净亏1475、1575、1725元，2.32、2.11、1.84倍。两倍要求成本不超46.67元/吨。换月、涨停、现货基差和进口政策未对冲，止损可跳过。",
+      "source": "WindPy 12月24、25日CF705为15115、14555元/吨，成交430471至815046手，持仓708301至812172手，25日23时末14520。CF701日收15660至15285元/吨。CF705P14400日收162至331，夜末345元/吨。25日统计局658.4万吨，月度供需预测648万吨，夜盘时公告已公开，不假设日间下跌由此造成。",
+      "links": [
+        [
+          "统计局棉花产量",
+          "https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html"
+        ],
+        [
+          "12月农业农村部棉花供需表",
+          "https://cif.mofcom.gov.cn/cif/html/upload/20261214110342502_2026%E5%B9%B412%E6%9C%88%E4%B8%AD%E5%9B%BD%E5%86%9C%E4%BA%A7%E5%93%81%E4%BE%9B%E9%9C%80%E5%BD%A2%E5%8A%BF%E5%88%86%E6%9E%90%281%29.pdf#page=8"
+        ],
+        [
+          "郑商所交易数据入口",
+          "https://www.czce.com.cn/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "郑棉合约细则",
+          "https://www.czce.com.cn/cn/uploadfile/2024/02/07/20240207153916162.pdf#page=1"
+        ]
+      ],
+      "total": "71"
+    },
+    {
+      "name": "美债长端再跌，现金买入每日反向两倍基金TBT",
+      "score": [
+        18,
+        15,
+        17,
+        10,
+        10
+      ],
+      "est": false,
+      "term": "1至4个美股交易日，最迟12月31日",
+      "phase": "观察",
+      "cap": "无融资买入时以投入本金及费用为限",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑18分。12月9日美联储加息25个基点，23日公布的11月核心消费价格指数同比升3.4%，长期通胀风险尚未消退。赔率15分。用现金基金承担每日反向长端风险，免去国债期货可交割券切换，但按日重置。催化17分。30日联储会议纪要检验持续紧缩。价格10分。2年收益率已高于政策上限60个基点，市场已定价偏紧环境。技术10分。30年收益率与10年同步走高，10至30年斜率周内未扩大，优先单边，缺最新投机仓位。强反证是高收益率吸引年末配置资金或芯片冲突激发避险买盘。",
+      "trade": "每组现金买入1股TBT，无保证金加杠杆。等美国30年收益率突破5.45%且基金守稳39.50美元，按39.50入，40.80止盈，39.00或30年回落至5.35%以下即退。若纪要后衰退交易占优立即撤。",
+      "risk": "每股来回含冲击和短期跟踪损耗假设0.04、0.08、0.16美元，好中坏目标净赚1.26、1.22、1.14美元，止损净亏0.54、0.58、0.66美元，2.33、2.10、1.73倍。至少两倍则可承受0.10美元。跟踪20年以上美债指数每日反向两倍，多日收益受路径和美元汇率影响。",
+      "source": "美国财政部与WindPy EDB，12月18日至24日2/5/10/30年收益率从4.81%/4.82%/4.98%/5.37%升至4.85%/4.86%/5.04%/5.43%。10减2年由17至19基点。美东24日TBT 39.37美元，23日39.16，同期TLT 79.67、79.89美元。Wind代码M1001787、G0000889、G0000891、M1001793、TBT.P。",
+      "links": [
+        [
+          "美国财政部12月收益率",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve"
+        ],
+        [
+          "美国经济分析局核心消费价格指数",
+          "https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy"
+        ],
+        [
+          "美联储利率决议",
+          "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "ProShares每日反向目标",
+          "https://www.proshares.com/our-etfs/leveraged-and-inverse/TBT"
+        ],
+        [
+          "美股交易时段与假期",
+          "https://www.nyse.com/trade/hours-calendars"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ],
+        [
+          "TBT历史行情",
+          "https://www.investing.com/etfs/proshares-ultrashort-20-year-treas-historical-data"
+        ]
+      ],
+      "total": "70"
+    },
+    {
+      "name": "棕榈油相对豆油走强，多P2705、空Y2705",
+      "score": [
+        18,
+        16,
+        12,
+        10,
+        13
+      ],
+      "est": false,
+      "term": "3至9个交易日，最迟1月11日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑18分。印尼能源用途的棕油需求与豆油分化，23日印尼官员估计B50额外需求300至400万吨。赔率16分。等价差回踩，用吨数配对削弱油脂整体波动，不能消除原油和汇率差。催化12分。后续配额及出口数据可验证，但B50在7月已启动，新增采购时点不确定。价格10分。价差五日从887扩至夜间1203，预期已明显上移。技术13分。价差走强且两腿都增仓，无法区分投机与套保。最强反证为马来西亚11月库存环比增2.2%至370万吨，高库存和替代消费可压缩价差。",
+      "trade": "大商所同为每手10吨，买P2705、卖Y2705各1手。回踩1100至1125后收复1130才入，目标1420，跌破1030、印尼采购延后或豆油独立走强退出。不在夜盘末价追涨。",
+      "risk": "按差1130入场，来回每吨成本假设10、20、40元，目标好中坏净赚2800、2700、2500元/组，止损净亏1100、1200、1400元/组，2.55、2.25、1.79倍。至少两倍要求成本不超30元/吨。未对冲库存口径、豆类政策、跨市场休市和跳空。",
+      "source": "WindPy 12月18、24、25日日收棕减豆887、1093、1125元/吨。25日23时两腿9485、8282元/吨。25日日盘成交605926和183751手，持仓632468、548990手，较24日增加8076、10783手。",
+      "links": [
+        [
+          "印尼央行12月简报第97页",
+          "https://www.bi.go.id/en/iru/presentation/Documents/Republic%20of%20Indonesia%20Presentation%20Book%20-%20December%202026.pdf#page=97"
+        ],
+        [
+          "印尼通讯社关于棕榈油需求表态",
+          "https://www.antaranews.com/berita/5935331/airlangga-sebut-b50-butuh-tambahan-pasokan-cpo-hingga-4-juta-ton"
+        ],
+        [
+          "马来西亚棕榈油局库存",
+          "https://bepi.mpob.gov.my/images/mid-year-review/2026/Laporan%20Prestasi%20Nov%202026.pdf#page=1"
+        ],
+        [
+          "大商所交易数据入口",
+          "https://www.dce.com.cn/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "69"
+    },
+    {
+      "name": "沪深300止跌后反弹，买IO2701-C-3950、卖IO2701-C-4050",
+      "score": [
+        16,
+        19,
+        15,
+        10,
+        8
+      ],
+      "est": false,
+      "term": "5至14个交易日，2027年1月15日到期",
+      "phase": "观察",
+      "cap": "同月两腿完整时封顶，净付权利金及费用",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑16分。沪深300基金份额逆势增加，贸易安排延期和电子利润增长给反弹保留空间。赔率19分。买窄成本看涨价差避免裸多IF隔夜风险。催化15分。周末工业利润及31日采购经理指数可触发风险偏好修复。价格10分。同月官方平值隐波降至40个有效记录最低，但现货20日实现波动只有9.12%，不能只靠低历史分位买入。技术8分。成交活跃但沪深300五日跌2.20%，尚未确认止跌。最强反证是单只ETF申购可能只是套利，芯片反制扩大且盈利广度继续变差。",
+      "trade": "1比1各100元/点。只在沪深300重新站上3930、IF2701站上3910且小盘停止加速下跌后尝试，回踩不破时净付不高于24点，预留1点费用。价差达55点提前退出，现货跌回3890下方或基金份额信号逆转退出。与小盘下行交易分情景处理。",
+      "risk": "满宽100点，好中坏含费22、25、29点时，至4050以上净赚78、75、71点，至3950以下净亏22、25、29点，3.55、3.00、2.45倍。三倍门槛对应25点上限，触发后若已涨贵放弃。中档每组2500元，盈亏平衡3975点。时间损耗、波动率回落及拆腿风险仍在。",
+      "source": "12月25日沪深300收3902.84点，IF2701收3885。510300份额增7.335亿份，约1.09%。IO两腿买卖31/31.2和10.2/10.6点，取对手净付21点，24日26.2点，25日成交5661、2945手。1月中间价隐波14.74%，官方结算口径由24日15.07%降至14.76%。",
+      "links": [
+        [
+          "12月25日合约盘口和官方收结",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-25.json"
+        ],
+        [
+          "12月24日原始盘口",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json"
+        ],
+        [
+          "固定版本日终快照",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json"
+        ],
+        [
+          "固定版本60日历史",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json"
+        ],
+        [
+          "中金所日行情",
+          "http://www.cffex.com.cn/sj/hqsj/rtj/202612/25/20261225_1.csv"
+        ],
+        [
+          "统计局12月27日工业利润",
+          "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966159.html"
+        ],
+        [
+          "统计局发布日程",
+          "https://www.stats.gov.cn/sj/fbrc/"
+        ],
+        [
+          "中美经贸安排延期",
+          "https://www.mofcom.gov.cn/xwfbzt/2026/swbzklxxwfbh2026n12y24r/index.html"
+        ],
+        [
+          "商务部25日19时51分答问",
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "68"
+    },
+    {
+      "name": "美国短端波动率相对回升，多VXM/F7、空VXM/G7",
+      "score": [
+        18,
+        15,
+        17,
+        10,
+        7
+      ],
+      "est": false,
+      "term": "1至5个交易日，最迟1月5日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑18分。标普五日涨3.26%，VIX从20.38回落到14.82，芯片限制或令近月更快重定价。赔率15分。1月已比现货高3.74点，跨期降低直接承担全部升水的风险。催化17分。25日商务部表态后美股尚未常规交易，30日另有美联储纪要。价格10分。远月升水扩大，曲线仍预期近端平静。技术7分。五日实现波动10.7%，十日20.8%，节前低波与信用利差收窄是强反证，缺微型合约即时深度。",
+      "trade": "买2027年1月20日到期VXM/F7、卖2月17日VXM/G7各1手，每点100美元。待VIX重上16且1月减2月从−1.04回升至−0.80附近入场，目标+0.65，回落至−1.30、冲突缓和或VIX跌回14.5则撤。只接受同步价差。",
+      "risk": "每组来回好中坏成本0.06、0.12、0.25点，净赚139、133、120美元，净亏56、62、75美元，2.48、2.15、1.60倍。两倍要求成本不超0.15点。未对冲远月独立冲击、隔夜跳空与汇率。",
+      "source": "芝加哥期权交易所12月24日迷你1月、2月期货结算18.5566、19.5977点，差−1.0411。23日标准同月19.005、19.9525，差−0.9475，仅作参照。24日VIX 14.82、标普7430.93点。ICE高收益债利差18日至23日由365缩至355基点。",
+      "links": [
+        [
+          "芝加哥期权交易所VIX行情",
+          "https://www.cboe.com/data/quotes/vix/metrics/"
+        ],
+        [
+          "波动率期货官方结算",
+          "https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily/"
+        ],
+        [
+          "迷你波动率期货合约",
+          "https://cdn.cboe.com/resources/regulation/rule_book/cfe-rule-book.pdf#page=265"
+        ],
+        [
+          "路透12月24日市场报道",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746"
+        ],
+        [
+          "商务部25日19时51分答问",
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "ICE高收益债利差",
+          "https://fred.stlouisfed.org/data/BAMLH0A0HYM2"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "67"
+    },
+    {
+      "name": "上证50窄幅震荡，卖HO2701平值跨式并买双翼保护",
+      "score": [
+        17,
+        15,
+        12,
+        12,
+        9
+      ],
+      "est": true,
+      "term": "等12月31日数据后，最晚2027年1月15日",
+      "phase": "观察",
+      "cap": "四腿完整时封顶，50点减净收权利金另计费用",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "等待触发",
+      "thesis": "逻辑17分。近20日实现波动5.07%低于平值隐波10.60%。赔率15分。双翼封顶，最大收益只在到期2750。催化12分。采购经理指数后确认区间，随后时间流逝有利。价格12分。官方结算口径平值隐波从24日10.76%降至10.63%，同月40次记录最低。技术9分。2750绝对伽马集中度最高，无法判断做市商方向。反证是五日跌1.11%，低波缓跌也会亏损。",
+      "trade": "各1手，卖HO2701-C-2750与P-2750，买C-2800与P-2700。仅在31日数据后现货2740至2760、IH2701稳定且四腿扣费仍收至少32点才做。平仓成本降到16点止盈，现货突破2720至2780区间退出。",
+      "risk": "用25日前向2745.22、21日、年利率1.5%做平坦波动率情景，按Black-76模型，5.07%、7%、8%时价差价值24.86、30.35、32.44点，净收32点只在低波假设占优。好中坏净收33、32、30点，最大净益33、32、30点，翼外净亏17、18、20点，1.94、1.78、1.50倍。要求中心赔率至少1.75倍故净收不低于31.82点。中档盈亏平衡2718、2782，尾损1800元。波动率曲面、拆腿和跳空未对冲。",
+      "source": "12月25日HO卖购25、卖沽30、买上翼9.6、买下翼12点，取对手收33.4点，24日同边33.8点。50指数2751.70、IH2701收2742点。31日须按剩余期限重估。",
+      "links": [
+        [
+          "固定版本日终快照",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json"
+        ],
+        [
+          "固定版本60日历史",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json"
+        ],
+        [
+          "12月25日合约盘口和官方收结",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-25.json"
+        ],
+        [
+          "12月24日原始盘口",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json"
+        ],
+        [
+          "中金所日行情",
+          "http://www.cffex.com.cn/sj/hqsj/rtj/202612/25/20261225_1.csv"
+        ],
+        [
+          "统计局发布日程",
+          "https://www.stats.gov.cn/sj/fbrc/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ],
+      "total": "65"
+    }
+  ],
+  "watch": [
+    {
+      "name": "IM2701相对MO合成远期折价，买期货卖合成",
+      "score": [
+        20,
+        null,
+        19,
+        null,
+        9
+      ],
+      "est": false,
+      "term": "至2027年1月15日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "待报价或参数",
+      "gap": "缺期货同秒卖盘、三腿成交深度、资金利率及实际交割行权费用。不能确定净价差，赔率和价格待评。",
+      "thesis": "同标的同到期收敛，25日屏幕差额扩大，但期货收盘和期权盘口未必同步，可能全部源于时点偏差，且结算口径明显缩小。",
+      "trade": "买IM2701一手、卖MO2701-C-6100两手、买同月同价沽两手。仅同步实盘6100加购卖价减沽买价再减期货买入价仍覆盖所有成本且留2点才做。平价即退或同结算价到期，无法同步则撤。",
+      "risk": "按静态8.2点计，所有费用含权利金融资好中坏2、5、9点，余6.2、3.2、−0.8点，约1240、640、−160元。留2点时费用上限6.2点，拆腿、保证金追缴可放大亏损。",
+      "source": "12月25日取购买一89.2与沽卖一276.2，深度6/3手，合成5913.0减IM收盘5904.8为8.2点，24日为6100+135.8−214−6019=2.8点。25日官方结算6100+89.2−276−5909.6仅3.6点，均未计资金成本。",
+      "links": [
+        [
+          "12月25日合约盘口和官方收结",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-25.json"
+        ],
+        [
+          "12月24日原始盘口",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json"
+        ],
+        [
+          "中金所日行情",
+          "http://www.cffex.com.cn/sj/hqsj/rtj/202612/25/20261225_1.csv"
+        ],
+        [
+          "固定版本60日历史",
+          "https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json"
+        ],
+        [
+          "中金所中证1000期权合约表",
+          "https://edu.yhqh.com.cn/upload/cn/file/2024-07/col83/1720490055302.pdf#page=1"
+        ]
+      ]
+    },
+    {
+      "name": "美股大盘下行凸性，买SPXW一月看跌价差",
+      "score": [
+        17,
+        null,
+        17,
+        null,
+        8
+      ],
+      "est": false,
+      "term": "至2027年1月15日",
+      "phase": "观察",
+      "cap": "完整价差以净付封顶",
+      "judgment": "存在待验证优势",
+      "evidence": "部分",
+      "execution": "待报价或参数",
+      "gap": "缺同一到期系列两腿实盘价、偏度与成交深度，VIX无法替代。",
+      "thesis": "五日大涨同时芯片相对弱化，节后政策消息和纪要可能放大回撤，反证是信用企稳和五日实现波动低于VIX。",
+      "trade": "核实1月15日下午结算SPXW同系列后买7350沽、卖7100沽各1，跌回7378下方才考虑。回到7431上方且芯片企稳则退。",
+      "risk": "宽250点，要求至少三倍则全费不超过62.5点。成本50、62.5、75点时满宽净赚200、187.5、175点，最大亏对应净付。波动率下降、时间和汇率未对冲。",
+      "source": "12月24日标普7430.93点，23日7378.44点，VIX由15.68至14.82，1月VIX期货18.5566。",
+      "links": [
+        [
+          "标普期权结算规格",
+          "https://www.cboe.com/tradable_products/sp_500/spx_weekly_options/specifications?gad=1"
+        ],
+        [
+          "芝加哥期权交易所VIX行情",
+          "https://www.cboe.com/data/quotes/vix/metrics/"
+        ],
+        [
+          "波动率期货官方结算",
+          "https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily/"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "商务部25日19时51分答问",
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html"
+        ],
+        [
+          "路透12月24日市场报道",
+          "https://www.investing.com/news/stock-market-news/us-stock-futures-edge-higher-as-uschina-trade-truce-lifts-sentiment-5103746"
+        ]
+      ]
+    },
+    {
+      "name": "原油运输风险，观察布伦特相对WTI升水再扩大",
+      "score": [
+        14,
+        null,
+        12,
+        null,
+        7
+      ],
+      "est": false,
+      "term": "3至8个交易日",
+      "phase": "观察",
+      "cap": "不封顶",
+      "judgment": "证据不足",
+      "evidence": "不足",
+      "execution": "待报价或参数",
+      "gap": "缺同时间2027年3月布伦特与WTI实约双边盘口、运费及可用库存，连续合约不可用来定真实价差。",
+      "thesis": "两基准保留溢价，周度库存下降减弱供应过剩担忧。下次库存周报是验证点，美国去库更快会使WTI相对走强。",
+      "trade": "同月ICE布伦特多、NYMEX WTI空，各1000桶，待现货运费上行且同月价差冲破五日高才考虑，库存反向则撤。",
+      "risk": "计划目标扩大1.50、止损收窄0.55美元/桶，全程成本0.05、0.10、0.20时净利1.45、1.40、1.30，净亏0.60、0.65、0.75，至少两倍要求成本不超0.133。未对冲不同交割地、期限和跳空。",
+      "source": "12月24日Wind连续B.IPE 87.97、CL.NYM 80.63美元/桶。上期能源SC2702日收568、26日02时30分573.1元/桶。EIA截至18日含战略储备总原油库存较前周降280万桶，不等同商业库存。",
+      "links": [
+        [
+          "美国能源信息署库存周报",
+          "https://www.eia.gov/petroleum/supply/weekly/"
+        ],
+        [
+          "库存公布日程",
+          "https://www.eia.gov/petroleum/supply/weekly/schedule.php"
+        ],
+        [
+          "芝商所假期安排",
+          "https://www.cmegroup.com/trading-hours"
+        ],
+        [
+          "上期所交易时段",
+          "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ]
+    },
+    {
+      "name": "黄金抗利率冲击，观察GLD一月看涨价差",
+      "score": [
+        14,
+        null,
+        16,
+        null,
+        6
+      ],
+      "est": false,
+      "term": "至2027年1月15日",
+      "phase": "观察",
+      "cap": "完整净付价差理论封顶，提前指派另计",
+      "judgment": "证据不足",
+      "evidence": "部分",
+      "execution": "待报价或参数",
+      "gap": "缺GLD期权链和跨假日实盘波动率，纽约和上海金价时点不同。",
+      "thesis": "美债利率走高但上海黄金夜盘回升，待美联储纪要后验证避险需求。美元再涨和高实际利率为反证。",
+      "trade": "核实到期和挂牌后买335美元看涨卖345美元看涨各一，GLD站回335且美债长端止升才考虑，跌回330或利率再突破则退。",
+      "risk": "宽10美元，每股含费好中坏2、2.5、3美元，理论最大净赚8、7.5、7美元，最大亏为净付。三倍要求上限2.5美元，未对冲美式指派、美元及金价跳空。",
+      "source": "12月24日GLD 332.44美元，Wind黄金连续GC.CMX 3651.5美元/盎司。12月25日AU2702日收781.72，26日02时30分787.50元/克。",
+      "links": [
+        [
+          "纽约黄金期货结算",
+          "https://www.cmegroup.com/markets/metals/precious/gold/settlements?videoId=6382903062112"
+        ],
+        [
+          "芝商所假期安排",
+          "https://www.cmegroup.com/trading-hours"
+        ],
+        [
+          "上期所交易时段",
+          "https://www.shfe.com.cn/services/calenderandholidays/tradinghours/"
+        ],
+        [
+          "美国财政部12月收益率",
+          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve"
+        ],
+        [
+          "美联储十二月日程",
+          "https://www.federalreserve.gov/newsevents/2026-december.htm"
+        ],
+        [
+          "Wind万得数据终端及量化接口",
+          "https://www.wind.com.cn/"
+        ]
+      ]
+    }
+  ]
+}

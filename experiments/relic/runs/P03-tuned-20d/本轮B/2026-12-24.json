@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-24",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权1766条，股票533只，商品77品种，跨期/跨品种/三腿曲线可比较661/163/487组。具体日期、分项、缺口见scan_2026-12-24.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-24/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-23",
+  "../market/2026-12-24/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "667468ecf490b90db53d6990da70f1259248470e1bceee800eff3397f98d6a09",
+  "calendar": "5f157529ac35f0c1f760707dd0656cb33e297500dfa9786c91e3b0463ba77161",
+  "comm": "88c8038a117930c116897e54b8698af4f31508ac3d7308be4e1cb7d5e12ee3c8",
+  "commod": "5d9b27a03e6c86f902790cc304f2ffb9e59fc5e91057ac3131a8f85c200d014c",
+  "commodity_options": "9f06fbb4043a5e0a5151ca1b019fabd796c5f2c3c4a91f7c1a7e1e17afb10c73",
+  "comopt": "8df1e8a92258b770dd6468f591c45d45803988f0727bb6ec31416ac155474086",
+  "curve": "e3c0ddaa6c7a55ec7410c85a485d48bd0b25bce3e517e9c4687ac27e9c78c64c",
+  "equities": "55e1d1eb392f86615c4547ecdaa96065b39dbc6315b2c4878c68187f4b9d26a1",
+  "equity": "894705ce9dbd8d6b19a35b48407f89bada18df924a40e03d32aba4365195e8ff",
+  "etf": "7e85b294c89a3af27fc26d6b116b41e34455315fed30afaaa771fa84bcdeb395",
+  "funding": "8651eefa4f38837a313ddc42b2e1ff54281e448c2ded18c81d685dba8ff06e19",
+  "fut": "92361234524c19f9f2f35592414dee5733857bd5fda7850834dfd6d27500dab6",
+  "globalpairs": "276a466e379ffb49d8124c74f0efe9c6d35d12925a07c7bdeb78ca96b8c9bb9f",
+  "global_daily": "8e8c018a1965212c36fd677c40fff416926c20ea764d4c90e7254477876278ae",
+  "indexfut": "a94b7a97ea1c4a8b43cde222c9773153e1ea16d54021cd84b0e76280322b62ba",
+  "links": "614e05a51d3d96687948c3fa73ddb9bb910fa6964fbced6be42101d00f380c10",
+  "liq": "d6c26d17a1f6a4d4b7fc3a46a6a4e1cb02a499690ee7b9bc6f4f10825043a461",
+  "sector": "643cb8ca8482e010ab91d661bf571a28f66b5a663677b2b5d8cd2dda7ae81a8c",
+  "stock": "69ff76434476aa9d6b77855fd1ee5e3f7a8d1b43c4f7432c620f065b3c9d2152",
+  "style": "b80641b436dd177014fab25908e8d071a1cb26e3afc888069b169571cf5f1c32",
+  "surface": "ed4dd0000899a7d36e8600d0aa266def72e9b90ad96a9715a536b584f0733c88",
+  "surfaceATM": "002562f2b8a8f908a0b08c50a15599cda7d5c82c467f8c9309a8736ba646e859",
+  "world": "cbec0beafe966ea6005b3a16c8f4a1b181d90149b37f0df06ad6ac994a3cbc97",
+  "options.parquet": "6d8e790555892e61f124c98b33845914c69995e4922d9e6ef126b7be411e6d9e",
+  "commOptions.json.gz": "aca1ab7fcc2c0c615e5f9a7210946801f268c06642440a72e0ac3af598b3d268"
+ },
+ "regime": "国内小盘缩仓反弹，油脂原料承压，贵金属内部铂金强。",
+ "china": "IM反弹1.13%却减仓6.38%，仍低于5973均线，近月MO偏度−4.19，追空不划算也未确认转多。暂停昨日方向新增。",
+ "global_view": "美元升0.19%金升0.71%，实际利率略降，信用机制证据有限。芯片恢复上涨而VIX短端折价6.41点，半日市前不追。",
+ "events": [
+  "2026-12-25 02:00 美股提前收市",
+  "2026-12-25 22:30 美股休市",
+  "2026-12-31 09:30 中国PMI"
+ ],
+ "items": [
+  {
+   "name": "反弹空三月豆一",
+   "key": "A空",
+   "score": [
+    20,
+    18,
+    15,
+    13,
+    12
+   ],
+   "total": 78,
+   "why": "破5014且成交3.09倍、增仓12.24%，花生同步破位，油料端共同走弱；豆一基差仅51，相对花生318，逆向逼仓风险较低。借回试旧低卖。",
+   "counter": "仓单减1491且现货正基差，节前补库或打断下跌。",
+   "tool": "卖A2703.DCE 1手",
+   "price": "2026-12-24收盘 A2703.DCE 4989.0",
+   "entry": "仅下个境内交易日交易时段，标的价格反弹至不低于5012，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≥5090清仓，信号失效。",
+   "exit": "标的价格到4910平半、4830清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交5012，往返成本假设5.9868，好/中/坏均以初始净风险83.9868为1R，顺序实现两目标约1.62R，第一目标后余仓保本约0.54R，直接止损约−1R。",
+   "ref": "market/2026-12-24/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "A2703.DCE",
+     -1,
+     4989.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 5012,
+    "stop_type": "price",
+    "stop": 5090,
+    "ref": "A2703.DCE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 4910,
+    "tp2": 4830
+   }
+  },
+  {
+   "name": "二月铂金突破做多",
+   "key": "PT多",
+   "score": [
+    19,
+    18,
+    14,
+    12,
+    12
+   ],
+   "total": 75,
+   "why": "越过339.9且增仓9.34%，钯金同步涨近4%。若外盘假期国内仍能续破343，押节前薄市动量延续，采用旧均线328失效。",
+   "counter": "现货折15.34，国内期价溢价较高，外盘重开可能跳空回吐。",
+   "tool": "买PT2702.GFE 1手",
+   "price": "2026-12-24收盘 PT2702.GFE 341.25",
+   "entry": "仅下个境内交易日交易时段，标的价格上破至343，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤328清仓，信号失效。",
+   "exit": "标的价格到363平半、378清余，含入场日第4个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 4,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交343，往返成本假设0.4095，好/中/坏均以初始净风险15.4095为1R，顺序实现两目标约1.76R，第一目标后余仓保本约0.62R，直接止损约−1R。",
+   "ref": "market/2026-12-24/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "PT2702.GFE",
+     1,
+     341.25
+    ]
+   ],
+   "replay": {
+    "entry": "break",
+    "trigger": 343,
+    "limit": null,
+    "stop_type": "price",
+    "stop": 328,
+    "ref": "PT2702.GFE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 363,
+    "tp2": 378
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "中国股指",
+   "why": "今日中国股指无合格交易。IM一月需收复6078且持仓止降；MO6100/6400约90，卖翼隐波较低，先等待。"
+  },
+  {
+   "name": "棉花",
+   "why": "1/3比价z3.46，但1月减仓13.45%，仓单仅431；挤压风险未消，暂不反套。"
+  },
+  {
+   "name": "聚丙烯",
+   "why": "WTI跌3.95%而PP涨0.3%，仓单增300，最新证据不支持追价。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 反弹空三月豆一、二月铂金突破做多",
+  "C. 中国股指、棉花、聚丙烯",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

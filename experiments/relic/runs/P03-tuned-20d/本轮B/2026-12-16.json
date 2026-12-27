@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-16",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2196条，股票602只，商品77品种，跨期/跨品种/三腿曲线可比较669/173/507组。具体日期、分项、缺口见scan_2026-12-16.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-16/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-15",
+  "../market/2026-12-16/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "f42f46d3465d241db6f6a1c2ce76cb20f05a721f0630b9b2b08ec3611a5e97cf",
+  "calendar": "240185015fcae35cfffa50bf66e249bc27e506dde7d64ee9900b23982c9a1a41",
+  "comm": "93f72e575e67cee25d4ff31a664b028c0e4e1c992b32ef986ca96603bfa5e82c",
+  "commod": "6dce29bb9ce6d84188e29986dce4848c42514193b598454e4ff06134d9e21c1e",
+  "commodity_options": "a2fb9931870bf7ee0758fbd2a046bf3497df8eb46f5e9dfb470c0e04185c89ff",
+  "comopt": "d1e75524d03d101edbab287b6f4299edecb1e6178edf44f3dbfba8d480fcc0ac",
+  "curve": "8bf45a01f4081867d2deeb5c1faa5c782dc416be649b720766910540c2c2d5db",
+  "equities": "55d1a39833f745973b48580f60ddf278bf8a6a0a686a23a051e6380063615d4d",
+  "equity": "93dfecdae59ee52cd2a79192e5ba3840172d16fab3363e8f9316c08d90ce8dd8",
+  "etf": "f0a0768354f5abce4ea48c822bfb2714e3a7cbf8e2ffc1869834897c577231c8",
+  "funding": "de2ef195f33ceab46f7eb3870306af15ea3406c4e3da86a41676798a7e10495d",
+  "fut": "8378dd01457c6182bbad79e0a93ef0c9a83ed1d605fcab92800acf18b356846d",
+  "globalpairs": "2c777d9dee37957820c2f3fda1ec100dd3663f1dff752d8c8e145bace6788bb3",
+  "global_daily": "d4bc3889739c949cd5073c5004e079b5003cd93a9af8c69de8b0bad47fea2c1c",
+  "indexfut": "4afda6efb3f4ec8e8859350e50e24b56e559de7a46c661634e7e40eec5112a13",
+  "links": "d9d564f7df153aa70b49948e34a1bdd04d203aec9628a66adf73f067b99eac01",
+  "liq": "4259337e70604ac58310583b629892934947cd441cf7d401bdb800b90063bf29",
+  "sector": "a5bc67193f1ce850e75e78cf0039316a6db3c77668db89820d63c4d3eb43aadf",
+  "stock": "444d49b38e8496f5b95752acce07eda59f31da80507bd23de5508479a46734a8",
+  "style": "c038c7edb79671637e07975b3f5345147f76479b114c690cec6f65181bf616a5",
+  "surface": "a2037aaf89c6f8d87ced073fbdc0a31249585c30773a5e4e8739ed9f9bab91d0",
+  "surfaceATM": "c8c65746f5148e3611f3d532931e16ad08288c18c3c402147dd9497a12fb9cec",
+  "world": "60cc3e29e3eedcd22ad11e8a46a46ea5abe54a5c3be40faac65a244b2354f19c",
+  "options.parquet": "4c653a2a6dd83b338a5d8a1ee0f9223287beec6c7e7a5e8e3d15bd8052c09937",
+  "commOptions.json.gz": "5d3e0c27f8d1ef6314dd29eab649fc683d55abd9de23fd96f0a9339bfe0685db"
+ },
+ "regime": "增长担忧与国内新能源重定价并存，关注螺卷相对价值。",
+ "china": "IC一月站上6510，仍强于IH，移仓期两腿增仓不可归因新多，下行IV未给更优代理；IC无原生指数期权。",
+ "global_view": "金价升1.04%伴美元跌0.1%，避险解释占优。ORCL反弹9.86%而云周跌6.47%，不足以确认资本开支需求反转；油价续弱与增长担忧相符。",
+ "events": [
+  "2026-12-17 21:30 美进出口价格",
+  "2026-12-18 15:00 股指到期",
+  "2026-12-23 15:00 境内ETF期权到期"
+ ],
+ "items": [
+  {
+   "name": "多五月螺纹空热卷",
+   "key": "RB多HC空",
+   "score": [
+    22,
+    19,
+    15,
+    13,
+    12
+   ],
+   "total": 81,
+   "why": "5月比值约0.946、z−2.90，3月也达−3.3。螺纹现货升89、热卷贴9，仓单分别减6600、4420，螺纹相对降幅更大。若库存继续消化，期货价差可向现货差异靠拢。",
+   "counter": "冬季施工弱可能维持卷强螺弱，仓单下降也可能仅为注销。",
+   "tool": "买RB2705.SHF 1手、卖HC2705.SHF 1手；固定手数，首腿与次腿名义比约0.946，未做β中性",
+   "price": "2026-12-16收盘 RB2705.SHF 2961.0；HC2705.SHF 3129.0",
+   "entry": "仅下个境内交易日开盘，首腿价/次腿价按开盘价，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "首腿价/次腿价≤0.9375清仓，信号失效。",
+   "exit": "首腿价/次腿价到0.957平半、0.965清余，含入场日第6个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 6,
+   "status": "存在待验证优势，证据部分，开盘试仓候选，历史重建",
+   "risk": "按比值估算，相对收益受两边基数及手数影响。双边保证金，价差跳空、单腿封板可穿透止损；按各腿反向8%合计压力计，无合约损失上限。按参考成交0.946309，往返成本假设0.002271，好/中/坏均以初始净风险0.01108为1R，顺序实现两目标约1.12R，第一目标后余仓保本约0.28R，直接止损约−1R。",
+   "ref": "market/2026-12-16/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "RB2705.SHF",
+     1,
+     2961.0
+    ],
+    [
+     "HC2705.SHF",
+     -1,
+     3129.0
+    ]
+   ],
+   "replay": {
+    "entry": "open",
+    "trigger": null,
+    "limit": null,
+    "stop_type": "ratio",
+    "stop": 0.9375,
+    "ref": "",
+    "unit": "首腿价/次腿价。止盈依次平半和清余。",
+    "tp1": 0.957,
+    "tp2": 0.965
+   }
+  },
+  {
+   "name": "买中期美债ETF IEF",
+   "key": "IEF多",
+   "score": [
+    20,
+    16,
+    15,
+    13,
+    12
+   ],
+   "total": 76,
+   "why": "两年降5bp，三十年不变，2s30s变陡5bp，高收益利差升至3.85%。中段比长债少受期限溢价压制，买入对92.06突破的回踩，博风险收缩延续。",
+   "counter": "美元再强或通胀反弹会限制降息交易，低波动下成本不能忽略。",
+   "tool": "买IEF.O 1股",
+   "price": "2026-12-15收盘 IEF.O 92.17",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于92.07，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤91.42清仓，信号失效。",
+   "exit": "标的价格到92.96平半、93.54清余，含入场日第6个交易日收盘全退。",
+   "days": 6,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交92.07，往返成本假设0.18434，好/中/坏均以初始净风险0.83434为1R，顺序实现两目标约1.19R，第一目标后余仓保本约0.31R，直接止损约−1R。",
+   "ref": "market/2026-12-16/ world、global_daily",
+   "legs": [
+    [
+     "IEF.O",
+     1,
+     92.17
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 92.07,
+    "stop_type": "price",
+    "stop": 91.42,
+    "ref": "IEF.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 92.96,
+    "tp2": 93.54
+   }
+  },
+  {
+   "name": "回调多四月多晶硅",
+   "key": "PS多",
+   "score": [
+    19,
+    18,
+    14,
+    11,
+    12
+   ],
+   "total": 74,
+   "why": "4月放量9.77倍增仓32.84%突破32330，2月同步突破且4月基差2990，冬季供给预期重估仍可能向远月传递。",
+   "counter": "仓单增340，移仓或短期投机可放大成交，等待回踩会错过直涨。",
+   "tool": "买PS2704.GFE 1手",
+   "price": "2026-12-16收盘 PS2704.GFE 33460.0",
+   "entry": "仅下个境内交易日交易时段，标的价格回落至不高于32500，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤31500清仓，信号失效。",
+   "exit": "标的价格到33900平半、35200清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "线性保证金工具，无合约限损，压力按跳空12%计，单边封板可能无法退出。按参考成交32500，往返成本假设40.152，好/中/坏均以初始净风险1040.152为1R，顺序实现两目标约1.93R，第一目标后余仓保本约0.63R，直接止损约−1R。",
+   "ref": "market/2026-12-16/ comm、commod、calendar、links",
+   "legs": [
+    [
+     "PS2704.GFE",
+     1,
+     33460.0
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 32500,
+    "stop_type": "price",
+    "stop": 31500,
+    "ref": "PS2704.GFE",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 33900,
+    "tp2": 35200
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "碳酸锂",
+   "why": "五月仓单减2439、价涨4.77%，但现货贴2320且尚未越90620，等现货跟进。"
+  },
+  {
+   "name": "IC/IH",
+   "why": "次月比价约2.368，尚低于昨日2.371收盘确认参考，原卡仅作跟踪，等待交割后重估。"
+  }
+ ],
+ "action_list": [
+  "A. 多五月螺纹空热卷",
+  "B. 买中期美债ETF IEF、回调多四月多晶硅",
+  "C. 碳酸锂、IC/IH",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

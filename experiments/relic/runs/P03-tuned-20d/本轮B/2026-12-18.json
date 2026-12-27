@@ -1,0 +1,153 @@
+{
+ "date": "2026-12-18",
+ "cutoff": "20:00+08:00",
+ "coverage": "历史重建，逐日空仓。分析23份当日截面，海外97条，期指16个，股指及ETF期权2196条，股票583只，商品77品种，跨期/跨品种/三腿曲线可比较665/170/488组。具体日期、分项、缺口见scan_2026-12-18.txt与method.md。",
+ "prompt_version": "radar_2026-09-06_coverage_v1",
+ "sources": [
+  "../market/2026-12-18/*.csv，境内按当日收市，海外逐行见world.date，美股截至2026-12-17",
+  "../market/2026-12-18/options.parquet（收市截面，取数时间可能滞后）",
+  "https://www.bls.gov/schedule/2026/12_sched_list.htm",
+  "https://www.federalreserve.gov/newsevents/2026-december.htm",
+  "https://www.stats.gov.cn/sj/fbrc/bnxxfb/",
+  "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/"
+ ],
+ "hashes": {
+  "basis": "7afce734270643a6178f02205d30aafd0045f8bdd0675e142d2d34158195faee",
+  "calendar": "ca63e2cf6865e5cfca28b094cbb078e8fb099301842411c42acf6f13ffc0c4e9",
+  "comm": "4c2a6eeeb04b96266ba49a2a20d3bf99174a409111c42760a6b2d751be0fcc68",
+  "commod": "b210151644da3e9dbbea1542e67d74c0a28819539c1c8947622b9a6fffbe1db3",
+  "commodity_options": "8945dbcb0e1410407e70694bdda251a9d15f9528291f852dd8227911ee5c000e",
+  "comopt": "4d51956133b1e2ed2cd8653ee036b4e671fdadc0af208c750a04e418aec89d17",
+  "curve": "bb2e45aa877ddfa90f53f6a42c01cfd540163c5680edabead4218929adfaf50a",
+  "equities": "a128cc83bc43759d3a9c101d0fa6efd5e8eedce0af9e57ed3fb37a542a92db00",
+  "equity": "3d990501e5e37ab1bed05c410b1eb7b4eb90bc808d96129a499b4139c7f4232d",
+  "etf": "d6781edf9f09a6f4d118d12afb919c37cae1f48a5ff21c3c9051664c3a479a71",
+  "funding": "a33361d4e8d25e1de7b7666320d521022280e5a2d4aeec07ee74a1b3e28d5595",
+  "fut": "5ed09c293e8175a00fe0e4339ed8a34a8bee3ce85d5ab3077a2037a4977fa7bb",
+  "globalpairs": "19777534b05cb6096e9a7ba1dcc98c239c111fc40ec03756d7e7041187533dd6",
+  "global_daily": "2bf2d7edb2971c1ecb1d80604ea68cd5f18e65a236cc5182d90484d688c0006f",
+  "indexfut": "6b8c52c667a831d58ab7ccc05cad6630875cf5c0fc2e06b6cfcfedbf80da680e",
+  "links": "71ea3a07915236f97de768b89a03c21e9ea171df46301697d6078d74cb19137a",
+  "liq": "321c09f0dc1b3ca7467be24fddd6d18c06232a8cabf6f49422d678df786d0c15",
+  "sector": "e9d9446397ead3f4dabf1f7e48830cd330b735647e479fbcc90562e061cbd140",
+  "stock": "56fee9f4970942174f50338e77001943e0bd47b54308c53f7c89c411118224b3",
+  "style": "ab8cd7dcbe9590e9acadb2ed469f464bd7445da71b52b3a75f12d71ab9df3351",
+  "surface": "075f18fe8ad6ad6d261a3f7924245d0ac3653e0ca719ee12c437435a60512cba",
+  "surfaceATM": "266f36006b9f6c857f3581ae3cc97f4196273e87e2b1e2ada1cf6b4e1cb95039",
+  "world": "810bc7c676ec79fb819dbc74f49f59521940fdf1f5565b7ae1effcaf8e186510",
+  "options.parquet": "75169499ba5105da7e6610a3e2c8f09b066b2516e991adaf81cc45d4cc56d372",
+  "commOptions.json.gz": "f3c925547971c8d4f92b22e6394b10ecb13499e51c71abd7714ad4cad3cd1e9f"
+ },
+ "regime": "美股风险偏好扩张，A股风格转向大盘，IH强而IM弱。",
+ "china": "三月IH升0.65%、IM跌1.37%，IM基差恶化0.19点且跌破6023均线，通信领跌，取消昨日新增看涨。IC也转弱，考虑用MO左翼表达。",
+ "global_view": "10年升9bp且美元跌0.49%，黄金涨1.03%有汇率支撑，信用解释未变。SOXX周涨15.57%，AMD与网络同强，延续资本开支修复的价格判断。",
+ "events": [
+  "2026-12-23 15:00 境内ETF期权到期",
+  "2026-12-25 02:00 美股提前收市"
+ ],
+ "items": [
+  {
+   "name": "回踩买半导体ETF SOXX",
+   "key": "SOXX多",
+   "score": [
+    21,
+    19,
+    15,
+    13,
+    12
+   ],
+   "total": 80,
+   "why": "SOXX站上147.3，VIX短端折价2.53点，AMD与ANET同涨。高实际利率未压制板块，若节前回补延续，分散化ETF可降低财报依赖。只接约半日波动回落。",
+   "counter": "五日升15.57%已透支修复，信用利差仍高，反弹可能是空头平仓。",
+   "tool": "买SOXX.O 1股",
+   "price": "2026-12-17收盘 SOXX.O 148.78",
+   "entry": "仅下个美股交易日交易时段，标的价格回落至不高于144，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "标的价格≤134清仓，信号失效。",
+   "exit": "标的价格到158平半、169清余，含入场日第5个交易日收盘全退。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "全额持有，最大损失为买入金额及费用；压力按跳空12%计。按参考成交144，往返成本假设0.29756，好/中/坏均以初始净风险10.29756为1R，顺序实现两目标约1.86R，第一目标后余仓保本约0.65R，直接止损约−1R。",
+   "ref": "market/2026-12-18/ world、global_daily",
+   "legs": [
+    [
+     "SOXX.O",
+     1,
+     148.78
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 144,
+    "stop_type": "price",
+    "stop": 134,
+    "ref": "SOXX.O",
+    "unit": "标的价格。止盈依次平半和清余。",
+    "tp1": 158,
+    "tp2": 169
+   }
+  },
+  {
+   "name": "买一月MO 6000卖5600看跌",
+   "key": "MO熊市看跌价差",
+   "score": [
+    20,
+    20,
+    15,
+    13,
+    11
+   ],
+   "total": 79,
+   "why": "仅196/583上涨，海外大涨也未带动小盘。1月低执行价IV高3.6点，收取翼部保护溢价，押交割后中小盘对冲压力进一步落地。",
+   "counter": "移仓本身可能扭曲风格，海外科技反弹滞后传入会抬升小盘，IV也可能下降。",
+   "tool": "买MO2701-P-6000.CFE 1手、卖MO2701-P-5600.CFE 1手；到期2027-01-15，乘数100",
+   "price": "2026-12-18收盘 MO2701-P-6000.CFE 159.2；MO2701-P-5600.CFE 54.8，组合收盘104.4，IV%/Δ/量 MO2701-P-6000.CFE 29.61/-0.41/15670；MO2701-P-5600.CFE 33.21/-0.17/3684，局部净敏感度（供应商原口径）{'delta': -0.2416, 'gamma': 0.0003, 'theta': -1.3641, 'vega': 2.2855}",
+   "entry": "仅下个境内交易日交易时段，净权利金点数回落至不高于103，一笔试仓。跳过止损、第一目标或无法同时成交则放弃。",
+   "stop": "净权利金较成交价损失39%清仓，信号失效。",
+   "exit": "净权利金点数到165平半、235清余，含入场日第5个交易日收盘全退，最迟到期前一交易日收盘退出。",
+   "days": 5,
+   "status": "存在待验证优势，证据部分，等待触发，历史重建",
+   "risk": "限定损失；按最高净支出含预留费用计每组压力损失10460.0元。波动率和时间价值可同时下行，远腿流动性、短腿保证金及行权风险需独立控制，组合无法同步成交即放弃。到期宽度400.0，最高支出占宽度25.75%，代表盈亏边界，不能解释为概率。按参考成交103，往返成本假设1.6，好/中/坏均以初始净风险41.77为1R，顺序实现两目标约2.28R，第一目标后余仓保本约0.7R，直接止损约−1R。",
+   "ref": "market/2026-12-18/ options.parquet、surface、fut、equity",
+   "legs": [
+    [
+     "MO2701-P-6000.CFE",
+     1,
+     159.2
+    ],
+    [
+     "MO2701-P-5600.CFE",
+     -1,
+     54.8
+    ]
+   ],
+   "replay": {
+    "entry": "limit",
+    "trigger": null,
+    "limit": 103,
+    "stop_type": "premium_pct",
+    "stop": 39,
+    "ref": "",
+    "unit": "净权利金点数，止损按实际净支出损失百分数。止盈依次平半和清余。",
+    "tp1": 165,
+    "tp2": 235
+   }
+  }
+ ],
+ "watch": [
+  {
+   "name": "多晶硅",
+   "why": "四月35400高于原第二目标，基差仅300，SI/PS两期异月比z−2.71，暂不追或反手，等基差与工业硅确认。"
+  },
+  {
+   "name": "液化气",
+   "why": "2/3月回到1.057，但仓单增加413且三月涨4.42%更强，原候选取消。"
+  }
+ ],
+ "action_list": [
+  "A. 无直接开仓",
+  "B. 回踩买半导体ETF SOXX、买一月MO 6000卖5600看跌",
+  "C. 多晶硅、液化气",
+  "D. 避免裸卖及超限叠加，失效按卡片退出。"
+ ]
+}

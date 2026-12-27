@@ -1,0 +1,2387 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球跨资产机会雷达 · 同口径盲跑｜2026.12.26</title>
+<style>
+:root{--paper:#f5f5f1;--ink:#182e36;--dim:#546972;--line:#dce2de;--sea:#056959;--copper:#a34c20;--wash:#f0f6f5;--face:"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--serif:"Source Han Serif SC","Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;font:16px/1.8 var(--face);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(95%,1580px);margin:0 auto}
+header{color:#fff;background:#102e35;padding:34px 0 28px}
+header .wrap{display:flex;gap:24px;align-items:flex-end;justify-content:space-between}
+.kicker{font-size:13px;color:#bcd5d4;font-weight:500;letter-spacing:2px}
+header h1{letter-spacing:1px;margin:12px 0 9px;font-size:clamp(25px,3.15vw,46px);line-height:1.25;font-weight:600}
+header p{margin:0;font-size:14px;color:#c9d9dc}
+header strong{color:#85dac0;font-weight:500}
+.date{min-width:178px;border-left:1px solid #547076;padding-left:21px;color:#d6e5e6;font-size:13px}
+.date b{display:block;font:25px/1.5 Georgia,serif;letter-spacing:1px;color:white}
+button,select,input{font:inherit;color:inherit;font-size:14px;cursor:pointer;border-radius:7px;background:white;border:1px solid #cdd8d4;padding:7px 14px;line-height:1.6}
+button:hover,select:hover{border-color:var(--sea)}
+button.on,[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d28c40;outline-offset:2px}
+nav{position:sticky;top:0;background:var(--paper);z-index:10;border-bottom:1px solid var(--line);padding:12px 0}
+nav .wrap,.choices,.pick,.sectionHead,.tools,.two,.leadTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav .wrap,.sectionHead,.leadTools{justify-content:space-between}
+.tools input{cursor:text;width:128px;min-width:50px;padding-right:5px}
+nav small{font-size:13px;color:var(--dim)}
+nav .tool{background:transparent}
+main{min-height:62vh;padding:10px 0}
+main section{margin:10px 0}
+.sheet,.card{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2vw,31px);margin-bottom:15px}
+.note,.eyebrow,footer{font-size:13px;color:var(--dim)}
+.eyebrow{font-weight:600;letter-spacing:1.15px;text-transform:uppercase}
+h1,h2,h3,h4,h5{line-height:1.5;text-wrap:pretty;scroll-margin:8px}
+h2{font-size:23px;margin:1.3em 0 .45em}
+h3{font-size:18px;margin:1.3em 0 .35em}
+h4{font-size:16px;margin:1em 0 .3em}
+p{margin:.45em 0 .8em}
+strong,b{font-weight:650}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3.5px}
+a:hover{color:#a44b24}
+sup a{font-size:12px}
+code{font-size:.93em;line-height:1.6;white-space:pre-wrap;border-radius:4px;background:#f3f5f6;padding:.06em .22em}
+blockquote{margin:12px 0;padding:6px 18px;color:#264850;background:var(--wash);border-left:3px solid var(--sea);font-size:15px}
+hr{border:0;border-bottom:1px solid var(--line);margin:20px auto}
+ol,ul{padding-left:1.65em}
+li{margin:.2em 0}
+li p{margin:.25em 0}
+.tablebox{max-width:100%;overflow:auto;overscroll-behavior-x:contain;margin:.75em 0 1.15em;scrollbar-width:thin;scrollbar-color:#a6b9b7 #edf2f3;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:0;table-layout:auto;font-size:14px;line-height:1.62}
+th,td{padding:9px 12px;vertical-align:top;text-align:left;min-width:65px;max-width:520px;border-bottom:1px solid #e4e9e6;overflow-wrap:normal;word-break:normal;white-space:normal}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;color:#315159;background:#ebf1f0;vertical-align:middle;white-space:nowrap}
+td:first-child{font-weight:550;min-width:84px}
+td.words{min-width:164px;overflow-wrap:anywhere}
+td.notes{min-width:245px;overflow-wrap:anywhere}
+td.num{font-variant-numeric:tabular-nums;min-width:48px;white-space:nowrap}
+tr:nth-child(even) td{background:#fafbf9}
+tr:hover td{background:#f0f7f4}
+#overview .intro{border-left:5px solid #167160}
+.sheet>:first-child,.doc>:first-child,.card h2:first-child{margin-top:0}
+.sheet>:last-child,.card>:last-child{margin-bottom:0}
+.dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{--tone:var(--sea);border-top:4px solid var(--tone);min-width:0}
+.card.b{--tone:var(--copper)}
+.card .eyebrow,.card .tag,.card .avg,.sum b,.edition{color:var(--tone)}
+.tag{font-size:13px;display:inline-block;letter-spacing:1px}
+.big{font-size:25px;line-height:1.45;font-weight:600;margin-top:4px}
+.big span{font-size:15px;color:var(--dim)}
+.sum p{font-size:16px;min-height:3em;line-height:1.8;margin:.6em 0}
+.rank{padding:0;list-style:none;position:relative;margin:18px 0}
+.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) 42px;gap:8px;align-items:center;border-top:1px solid var(--line);padding:12px 0 13px;font-size:15px}
+.rank .nr{font:17px Georgia,serif;color:var(--dim)}
+.rank .pts{color:var(--tone);text-align:right;font-size:22px;font-weight:600}
+.rank .name{position:relative}
+.scoreline{width:100%;height:3px;margin-top:6px;background:#edf1ef;border-radius:5px}
+.scoreline i{display:block;height:3px;border-radius:5px;background:var(--tone);opacity:.65}
+.rank small{font-size:13px;color:var(--dim);display:block;line-height:1.6}
+.pick{margin-bottom:16px}
+.pick button{font-size:13px;padding:6px 11px}
+#read.single .dual{display:block}
+#read.single section.dual{max-width:1320px;margin:auto}
+#read .card{padding-top:16px}
+#read .sectionHead{border-bottom:1px solid var(--line);padding-bottom:12px}
+.chapter{margin:26px 0 12px;line-height:1.87}
+.chapter h2{border-left:4px solid var(--tone);padding-left:13px;margin:.8em 0}
+.chapter h1{font-size:23px}
+.doc{font-size:15px}
+#read.single .doc{font-size:16px}
+#read.compare .chapter h2{font-size:20px}
+#read.compare .tablebox table{font-size:13px}
+#read.compare .chapter{overflow-x:clip}
+#read .chapter[hidden]{display:none}
+#read.compare .sectionHead{position:sticky;top:62px;background:white;z-index:2}
+select{max-width:100%}
+.affix{font-size:14px}
+#methods{max-width:1250px;margin-left:auto;margin-right:auto}
+#methods h1{font-size:25px}
+#methods td:first-child{min-width:130px}
+#methods td.num{min-width:60px}
+details{padding:0}
+summary{cursor:pointer;font-weight:600}
+details[open]>summary{margin-bottom:12px}
+.note a{white-space:normal}
+.tiny{font-size:13px}
+button.cross{color:var(--sea);background:#edf6f2;border:0}
+button.cross:hover{background:#ddeeeb}
+footer{padding:20px 0 42px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:28px}
+@media(max-width:1060px){.tools{width:100%}nav{position:static}#read.compare .sectionHead{position:static}html{scroll-padding-top:20px}.wrap{width:96%}.sheet,.card{padding:16px}td,th{padding:8px}.dual{gap:10px}.tools input{flex:1}.doc{font-size:15px}.date{display:none}}
+@media(max-width:780px){.dual{display:block}header{padding:23px 4px}.wrap{width:94%}header .kicker{letter-spacing:1px}header p{font-size:13px}button,select{padding:6px 10px;font-size:13px}.choices,.pick,.tools{gap:7px}.sheet,.card{padding:14px}.pick{gap:6px}.pick button{font-size:13px;padding:5px 8px}h2{font-size:19px}h3{font-size:17px}table{font-size:13px}.sum p{min-height:0}#read .chapter{margin-top:14px}td.notes,td.words{min-width:155px}.doc{font-size:15px}#read.single .doc{font-size:15px}.tablebox{font-size:13px}footer .wrap{display:block}#methods td:first-child{min-width:97px}}
+@media print{html{scroll-padding-top:0}header,.wrap,.sheet,.card,body,header p,header strong,.kicker,.date{background:white;color:#111;width:100%;max-width:none}nav,.leadTools,.pick,.sectionHead button,footer,.cross,button{display:none!important}.dual{display:block}header{padding:3px 0 8px}header h1{font-size:19px}.card,.sheet{padding:6px;border:none}.tablebox{overflow:visible;border:0}table{font-size:8.5pt;table-layout:auto;width:100%}td,th,td.notes,td.words,td.num,td:first-child,#methods td:first-child{font-size:8pt;padding:3px;min-width:0;white-space:normal;overflow-wrap:anywhere}tr{break-inside:avoid}h2,h3{break-after:avoid}.doc,#read.single .doc{font-size:10.5pt}a{text-decoration:none;color:inherit}.chapter h2{font-size:14pt}}
+ 
+.doc .roll{overflow:auto;margin:.8em 0 1em;border:1px solid var(--line);border-radius:8px}.src,.record{font-size:13px;line-height:1.8}.src a{display:inline-block;margin:3px 6px 3px 0}.doc .dark,.doc .stats{background:#eef5f3;padding:1em}.doc .stats{display:flex;flex-wrap:wrap;gap:18px}.doc .stats b,.s4{display:block;font-size:1.15em}.doc details{padding:.5em;border-bottom:1px solid var(--line);max-width:100%;overflow-wrap:anywhere}.doc pre{white-space:pre-wrap}.doc .note{font-size:14px;padding:8px 12px;background:var(--wash)}.doc .roll.numeric td{white-space:nowrap}.scorepick{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}.scorepick label{display:block;font-weight:650;color:var(--tone);font-size:14px;flex:1;min-width:230px}.scorepick select{display:block;width:100%;font-weight:400;margin-top:6px}.pairrow{display:grid;grid-template-columns:minmax(70px,1.3fr) 5fr 60px;align-items:center;gap:18px;font-size:15px;line-height:1.35;padding:12px 3px;border-bottom:1px solid var(--line)}.pairrow small{display:block;color:var(--dim)}.twobars{display:grid;gap:6px}.bar{display:flex;align-items:center;gap:13px}.bar>div{position:relative;height:8px;background:#e9eeec;flex:1;border-radius:10px}.bar i{display:block;border-radius:8px;height:100%;background:var(--tone)}.bar span{font-weight:600;color:var(--tone);width:28px;text-align:right}.tone-a{--tone:var(--sea)}.tone-b{--tone:var(--copper)}.delta{text-align:right;font-size:17px;font-weight:600}.numhead{text-align:right;font-size:12px;color:var(--dim)}.tinyref{font-size:13px;color:var(--dim)}.pairrow.total{font-weight:600;border-top:1.5px solid #567d77;background:#f5f8f6;margin-top:6px}.pairrow.total .bar i,.pairrow.total .bar>div{height:11px}.delta[aria-label]{font-weight:700}.tablebox td{word-break:normal}.pill{display:inline-block;margin:3px 8px 3px 0;color:#113e3a;background:#eff6f3;border-radius:6px;padding:4px 11px}.sheet .intro h2{font-size:24px}.note+.tablebox{margin-top:12px}button[disabled]{opacity:.6}.chapter h2>span{color:var(--tone);margin-right:10px}#methods .wide{overflow:auto}#methods .sourceList{font-size:13px}#methods ul{padding:0 18px}#methods li{margin:5px 2px}.leadTools>p{margin:0}
+@media(max-width:780px){.pairrow{grid-template-columns:82px 1fr 34px;gap:9px;font-size:13px}.scorepick label{min-width:190px}.delta{font-size:15px}.bar{gap:2px}td.notes{min-width:170px}th{font-size:12px}}
+</style>
+</head>
+<body><header><div class="wrap">
+<div><div class="kicker">RADAR　 /　全球跨资产研究　 /　同截点复跑</div><h1>同一份提示词，<strong>两次判断</strong></h1><p>9 月 5 日原版晚报　 ·　GPT 留存报告与 Max 独立复跑　 ·　历史截点</p></div>
+<div class="date"><div>北京时间 · 共同截点</div><b>2026.12.26</b>10:03　星期六</div></div></header>
+<nav><div class="wrap"><div class="choices"><button data-page="overview">对照结果</button><button data-page="a">GPT 原文</button><button data-page="b">Max 全文</button><button data-page="both">逐节对读</button><button data-page="methods">核验记录</button></div><div class="tools"><select id="part" aria-label="选择章节"><option value="all">全部章节</option><option value="1">1 · 一句话结论</option><option value="2">2 · 市场仪表盘</option><option value="3">3 · 交易变化</option><option value="4">4 · 机会排行榜</option><option value="5">5 · 前三交易卡</option><option value="6">6 · 黄金专项</option><option value="7">7 · AI 专项</option><option value="8">8 · 中国股指专项</option><option value="9">9 · 事件日历</option><option value="10">10 · 行动清单</option></select><button id="print" class="tool">打印当前页</button></div></div></nav>
+<main class="wrap">
+<section id="overview">
+<div class="sheet intro"><h2>选中同一组 MO，没复现 90 分</h2>
+<p>两次研究的前两名都是中国小盘和原油，顺序互换。GPT 给中国方案 <strong>90 分</strong>，比原油高 3 分。Max 给中国方案 <strong>77 分</strong>，比原油低 3 分。两份报告都要求等小盘反弹失败，都选了 1 月 MO 5900/5600 认沽价差，都没有在周六提出立即建仓。</p>
+<p>真正影响下一个交易日决策的分歧在于，<strong>多大的反弹才值得做，最多愿意为这组期权付多少钱</strong>。下方可直接切换两份交易卡，或按主题查看五项分数。</p>
+</div>
+<div class="dual"><section class="card sum a"><div class="sectionHead"><div class="eyebrow">GPT 留存报告</div><div class="note">4 项　 ·　均分 <b>85.00</b></div></div><p>第一名可选三月期货双腿或一月 MO。周六没有新增仓位。</p><ol class="rank"><li><span class="nr">01</span><div class="name">IH 强于 IM，反弹后做空弱腿<small>条件试仓　·　2–4 日</small><div class="scoreline"><i style="width:90%"></i></div></div><div class="pts">90</div></li><li><span class="nr">02</span><div class="name">原油上行尾部<small>重开后观察　·　2–9 日</small><div class="scoreline"><i style="width:87%"></i></div></div><div class="pts">87</div></li><li><span class="nr">03</span><div class="name">软件强，芯片反弹受阻<small>条件试仓　·　3–14 日</small><div class="scoreline"><i style="width:85%"></i></div></div><div class="pts">85</div></li><li><span class="nr">04</span><div class="name">金强、美元弱、长债跌<small>观察　·　5–20 日</small><div class="scoreline"><i style="width:78%"></i></div></div><div class="pts">78</div></li></ol><div class="choices"><button data-jump="a/all">阅读十章</button><button data-jump="a/5">交易卡</button><button data-jump="a/10">行动清单</button></div><div class="note" style="margin-top:10px">来自会话附件 Radar_Classic_20261226.html。保留十章正文和表格。</div></section><section class="card sum b"><div class="sectionHead"><div class="eyebrow">Max 新会话</div><div class="note">3 项　 ·　均分 <b>75.33</b></div></div><p>先等 WTI 近月与月差确认。中国只选 MO，周六继续空仓。</p><ol class="rank"><li><span class="nr">01</span><div class="name">海湾运输中断风险上升<small>观察→条件试仓　·　1–5 个交易日</small><div class="scoreline"><i style="width:80%"></i></div></div><div class="pts">80</div></li><li><span class="nr">02</span><div class="name">中证 1000 反弹后再弱<small>观察→条件试仓　·　1–4 个交易日</small><div class="scoreline"><i style="width:77%"></i></div></div><div class="pts">77</div></li><li><span class="nr">03</span><div class="name">芯片弱势扩散至美股大盘科技<small>观察　·　2–6 个交易日</small><div class="scoreline"><i style="width:69%"></i></div></div><div class="pts">69</div></li></ol><div class="choices"><button data-jump="b/all">阅读十章</button><button data-jump="b/5">交易卡</button><button data-jump="b/10">行动清单</button></div><div class="note" style="margin-top:10px">全新会话只跑一次。原始报告已封存，五项分数与原文逐行核对。</div></section></div>
+<div class="sheet"><h2>逐项核对评分差在哪里</h2><div class="scorepick"><label class="tone-a">GPT 留存报告<select id="selA"><option value="0" selected>1 · IH 强于 IM，反弹后做空弱腿　90 分</option><option value="1">2 · 原油上行尾部　87 分</option><option value="2">3 · 软件强，芯片反弹受阻　85 分</option><option value="3">4 · 金强、美元弱、长债跌　78 分</option></select></label><label class="tone-b">Max 新会话<select id="selB"><option value="0">1 · 海湾运输中断风险上升　80 分</option><option value="1" selected>2 · 中证 1000 反弹后再弱　77 分</option><option value="2">3 · 芯片弱势扩散至美股大盘科技　69 分</option></select></label></div><div class="numhead">右列差值为 Max 分数减去 GPT 分数</div><div data-dim="0" class="pairrow"><div>逻辑强度<small>满分 25</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><div data-dim="1" class="pairrow"><div>赔率与凸性<small>满分 25</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><div data-dim="2" class="pairrow"><div>催化剂<small>满分 20</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><div data-dim="3" class="pairrow"><div>价格与波动<small>满分 15</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><div data-dim="4" class="pairrow"><div>拥挤与技术<small>满分 15</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><div data-dim="5" class="pairrow total"><div>总分<small>满分 100</small></div><div class="twobars"><div class="bar tone-a"><div><i></i></div><span></span></div><div class="bar tone-b"><div><i></i></div><span></span></div></div><div class="delta"></div></div><p class="note">默认按中国小盘主题配对。两版选中同一组 MO，GPT 还同时评价了可替代的两腿期货。选原油时用左侧第 2 项与右侧第 1 项。美股两笔需要相反的软件信号，不能解释成同一笔交易的调分。</p></div><div class="sheet"><h2>90 分究竟给了什么</h2>
+<p>GPT 给 <strong>一套风格交易计划</strong> 打了 90 分。它用三月 IH 和 IM 判断反弹是否失败，允许在两种风险中二选一。做相对收益可以多 10 手 IH2703、空 7 手 IM2703。想把损失限制在权利金内，则买 1 月 MO 5900 认沽、卖 5600 认沽。GPT 在交易卡里明确偏好后者。</p>
+<p>Max 的 <strong>77 分只对应 MO 方案</strong>。它认为金融板块支撑了 IH，但证据还不足以单独做多大盘。小盘空头还面对政策跳涨、期货贴水收窄和早盘回补。它放弃了期货双腿，只保留反弹失败后买入有限损失的认沽价差。</p>
+<p>这一区别会决定盈亏。假设大盘涨 2%、小盘也涨 1%，等名义双腿仍能赚取相对收益。若中证 1000 到期交割结算价在 5900 以上，认沽价差则损失全部支出。<strong>原报告没有单独给 MO 打分。两套中国方案相差 13 分，不能把其中任意几分直接归因于多了一条 IH 腿。</strong></p>
+<h3>哪几项拉开了分数</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>五项评分</th>
+<th style="text-align:right">逻辑 /25</th>
+<th style="text-align:right">赔率与凸性 /25</th>
+<th style="text-align:right">催化 /20</th>
+<th style="text-align:right">价格与波动 /15</th>
+<th style="text-align:right">拥挤与技术 /15</th>
+<th style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT 中国</td>
+<td class="num">24</td>
+<td class="num">22</td>
+<td class="num">18</td>
+<td class="num">13</td>
+<td class="num">13</td>
+<td class="num">90</td>
+</tr>
+<tr>
+<td>Max 中国</td>
+<td class="num">21</td>
+<td class="num">19</td>
+<td class="num">16</td>
+<td class="num">11</td>
+<td class="num">10</td>
+<td class="num">77</td>
+</tr>
+<tr>
+<td>中国差值</td>
+<td class="num">−3</td>
+<td class="num">−3</td>
+<td class="num">−2</td>
+<td class="num">−2</td>
+<td class="num">−3</td>
+<td class="num"><strong>−13</strong></td>
+</tr>
+<tr>
+<td>GPT 原油</td>
+<td class="num">22</td>
+<td class="num">23</td>
+<td class="num">19</td>
+<td class="num">11</td>
+<td class="num">12</td>
+<td class="num">87</td>
+</tr>
+<tr>
+<td>Max 原油</td>
+<td class="num">20</td>
+<td class="num">21</td>
+<td class="num">19</td>
+<td class="num">10</td>
+<td class="num">10</td>
+<td class="num">80</td>
+</tr>
+<tr>
+<td>原油差值</td>
+<td class="num">−2</td>
+<td class="num">−2</td>
+<td class="num">0</td>
+<td class="num">−1</td>
+<td class="num">−2</td>
+<td class="num"><strong>−7</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>把整体给分和相对偏好分开看。</strong> 两个共同主题的均分从 88.5 降至 78.5，均值低了 10 分。两者之间的相对名次变化更小。中国相对原油从领先 3 分变成落后 3 分，共变化 6 分。五项中催化贡献了 2 分，其余四项各贡献 1 分。原油的催化两边都给了 19 分。这个拆法只描述这两对分数，不能据此断言 Max 普遍少打 10 分。</p>
+<p>9 月 5 日原文规定了五项的满分，对什么证据足以给逻辑 24 分或 21 分没有逐档定义。两份报告都看到了小盘弱势和昂贵的下跌保护。GPT 更看重可以盘中验证的失败信号，以及卖出较贵的低行权价认沽来降低成本。Max 在此基础上更重视稳市风险和反弹后是否还能便宜买到。<strong>相同输入下，标的选择比具体分数更一致。</strong></p>
+<h2>两张中国交易卡会在哪一步分开</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>关键问题</th>
+<th>GPT 原报告</th>
+<th>Max 复跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主信号</td>
+<td class="notes">看三月 IH 相对 IM。价差指标 S 先到 −0.70 以下，再有一根 5 分钟线收回 −0.40 以上</td>
+<td class="notes">看一月 IM2701。先到 5990 以上，再有一根 5 分钟线回到 5960–5985</td>
+</tr>
+<tr>
+<td>首次考虑</td>
+<td class="notes">10:00–10:15，S 位于 −0.40 至 0，IM 回到日内成交量加权均价下方，IH 稳定</td>
+<td class="notes">10:15–11:25，中证 1000 现货在 6000 下，下一根 5 分钟内只核一次</td>
+</tr>
+<tr>
+<td>市场宽度</td>
+<td class="notes">1000 上涨比例低于 35%，落后上证 50 至少 10 个百分点，配合价差回测再补第二份</td>
+<td class="notes">1000 上涨比例不超过 35%，落后沪深 300 至少 10 个百分点，首笔就要满足。下腿隐波至少高 2 个百分点</td>
+</tr>
+<tr>
+<td class="words">为同一组 MO 付多少</td>
+<td class="words">上限 95 点，未计费用。可分两次</td>
+<td class="words">上限 82 点，含至少 3 点摩擦。只做一次</td>
+</tr>
+<tr>
+<td>预算用满时</td>
+<td class="words">每组 9,500 元另计费用，到期保本 5805 点</td>
+<td class="words">每组预算 8,200 元，到期保本 5818 点</td>
+</tr>
+<tr>
+<td>提前退出</td>
+<td class="notes">价差可卖价降至成本 60%、S 回退 1.10 点或宽度修复，任一出现就退出</td>
+<td class="notes">组合净回收不高于 45 点、IM2701 收复 6019、宽度转强或政策显著扩大等，任一出现就退出</td>
+</tr>
+<tr>
+<td>最晚退出</td>
+<td class="words">12 月 31 日 14:45</td>
+<td class="words">12 月 31 日 14:45</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>反弹幅度得按各自合约算。</strong> GPT 的 S 等于 100 ×（IH2703 ÷ 2706.4 − IM2703 ÷ 5807.2）。假设 IH 不动，相当于三月 IM 先反弹约 0.70% 至 5848，再退到约 5830。Max 要求一月 IM 从 5904.8 至少反弹约 1.44% 至 5990。若只有一轮较浅的反弹，GPT 可能已经试仓，Max 还会继续等。两个月份基差不同，这个例子只说明门槛差异。</p>
+<h3>复算支付上限</h3>
+<p>周五留存的两腿最新价之差为 165.4 − 70.2 ＝ <strong>95.2 点</strong>，按买入腿卖一减卖出腿买一为 166.8 − 70.0 ＝ <strong>96.8 点</strong>。两个上限都没有满足。Max 预留至少 3 点后，留给价差报价的预算最多 79 点，较 GPT 的 95 点少 16 点。相对当时的跨价，分别还要改善 17.8 点和 1.8 点。周五旧盘口无法证明周一能成交。</p>
+<p><strong>低限价是否完全碰不到？</strong> 我在交卷后用 Max 的假设复算了两种情景。采用 Black–76，余 18 个自然日、年利率 1.5%，5900 和 5600 两腿隐波分别固定为 30.3% 和 33.8%。合成远期不同于 IM 期货报价。下表只检查预算，不假设入场信号已经出现。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">假设 1 月 MO 合成远期</th>
+<th style="text-align:right">模型价差</th>
+<th style="text-align:right">加 3 点预留</th>
+<th>GPT 费前 95 点</th>
+<th>Max 含费 82 点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">5960</td>
+<td class="num">81.49</td>
+<td class="num">84.49</td>
+<td>预算内</td>
+<td>超预算</td>
+</tr>
+<tr>
+<td class="num">5980</td>
+<td class="num">76.88</td>
+<td class="num">79.88</td>
+<td>预算内</td>
+<td>预算内</td>
+</tr>
+</tbody>
+</table></div>
+<p>Max 给反弹设置了更高的门槛，也按更高的远期价格估算买入成本。<strong>同一个方向判断可以落成两种不同的等待成本。</strong> 等得更久有机会买到更便宜的保护，也可能在反弹不足时错过整段下跌。提前离场的损益还受波动率和剩余期限影响，到期保本点不能当成 12 月 31 日的盈亏线。</p>
+<h2>海外三处差别</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>GPT 原报告</th>
+<th>Max 复跑</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原油</td>
+<td class="notes">第 2，87 分。三月微型 WTI 82/88 看涨价差。初次触发要求二减三月价差至少 0.90 美元，限付 2.00</td>
+<td class="notes">第 1，80 分。二月微型 WTI 83/89 看涨价差。月差两次至少 1.10 美元，预算 1.60</td>
+<td class="notes">都要运输风险传到近月。Max 选择更近月份，要求美国市场给出更强确认。月份不同，两份预算无法直接比便宜程度</td>
+</tr>
+<tr>
+<td>美国科技</td>
+<td class="notes">第 3，85 分。软件 ETF IGV 守住 103.58，半导体 ETF SOXX 反弹失败，考虑二月 SOXX 140/125 认沽价差</td>
+<td class="notes">第 3，69 分。IGV 跌破 103.58，SOXX 和 QQQ 也转弱，才评估一月 QQQ 670/645 认沽价差</td>
+<td class="notes">同一个 103.58，方向相反。GPT 交易板块分化，Max 等弱势扩散。不能把 16 分视作同一笔交易被降分</td>
+</tr>
+<tr>
+<td>黄金</td>
+<td class="words">第 4，78 分，仅观察</td>
+<td class="words">未入榜，保留完整黄金专项和观察条件</td>
+<td class="words">都没有提出立即建仓。落榜不能记为零分</td>
+</tr>
+</tbody>
+</table></div>
+<h2>哪些证据经得起复算</h2>
+<ul>
+<li><strong>短期与中期方向相反。</strong> 以相同三月合约收盘对收盘算，IH 减 IM 的收益差在 1、3、5 日为 +1.84、+2.73、+2.16 个百分点，20 日为 −2.78 个百分点。完整交易日历回到 11 月 27 日。期权仓的历史表缺四个交易日，直接倒数 20 行会落到 11 月 20 日。两版正文都使用了正确的区间。原报告用展示收益相减得到 −2.77，原始价复算的尾差来自舍入。</li>
+<li><strong>名义中性仍可能接近单空小盘。</strong> 取 11 月 27 日至 12 月 25 日的 21 个收盘，比较每日上证 50 与中证 1000 的对数收益之差和中证 1000 对数收益的相反数，相关系数为 0.98753。按 252 日年化，波动率分别为 31.35% 和 32.14%，相对降幅 2.44%。这是现货近似，未计基差、成本或期权非线性。该样本能解释为什么两边最终都重视小盘下跌，但两种工具的风险仍有区别。</li>
+<li><strong>行动比榜单接近。</strong> 两份报告都撤销旧郑棉方案，周六继续空仓，下一交易日优先等原油和小盘信号。美股是实质分歧最大的地方。一次复跑可以检验方向、工具和触发条件能否重现，尚不能检验哪份更赚钱。</li>
+</ul>
+</div>
+<div class="sheet"><div class="leadTools"><h2 style="margin:0">从同一节开始对照</h2><small class="note">两份原始次序与打分分别保留</small></div><div style="height:16px"></div><div class="pick"><button data-jump="both/1">1 一句话结论</button><button data-jump="both/2">2 市场仪表盘</button><button data-jump="both/3">3 交易变化</button><button data-jump="both/4">4 机会排行榜</button><button data-jump="both/5">5 前三交易卡</button><button data-jump="both/6">6 黄金专项</button><button data-jump="both/7">7 AI 专项</button><button data-jump="both/8">8 中国股指专项</button><button data-jump="both/9">9 事件日历</button><button data-jump="both/10">10 行动清单</button></div></div>
+</section>
+<section id="read" hidden><div class="leadTools"><div class="pick"><button data-part="all">全文</button><button data-part="1">1 一句话结论</button><button data-part="2">2 市场仪表盘</button><button data-part="3">3 交易变化</button><button data-part="4">4 机会排行榜</button><button data-part="5">5 前三交易卡</button><button data-part="6">6 黄金专项</button><button data-part="7">7 AI 专项</button><button data-part="8">8 中国股指专项</button><button data-part="9">9 事件日历</button><button data-part="10">10 行动清单</button></div></div><section class="dual"><article class="card a" data-book="a"><div class="sectionHead"><strong class="edition">GPT 留存报告</strong><button data-jump="a/all" class="cross">本版全文</button></div><div class="doc chapter" data-section="1"><h2><span>01</span>今日一句话结论</h2>
+<p><strong>有。混合市场，指数波动回落，芯片与小盘仍在被卖。全球第一是多 IH、空 IM 的回撤机会。周一先看小盘反弹能否守住，海外盯油价上跳和半导体反弹失败。</strong></p>
+（原附件中的交互图省略，行情与交易参数见正文和表格。）<div class="note">六个交易日收盘，起点归零。图中为各自累计价格收益，未计分红或交易成本。两地休市安排不同。</div>
+<p><strong>如果周一只能看一眼盘，我看 10:00 的 IM2703。</strong> 周三收在 5850.2，周四反弹到 5916.2，周五收在 5807.2。要是周一能回到 5850 附近，却连周三收盘都守不住，而 IH 仍稳，做空的价格会比周五尾盘好。反过来，IM 走强而且中证 1000 成分股一起修复，这笔交易我就放掉。直接跌破前低就不追。</p>
+<blockquote>
+<p><strong>先对前一份账。</strong> <a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/latest/global.md" rel="noopener noreferrer" target="_blank">今早 07:21 的 GPT 版<span> ↗</span></a>等 IM2701 先到 5985 再转弱，68 分，只看日内。此后没有新的中国日盘。这次用九月规则，评的是未来几天哪个方向最值得冒险，允许在完全确认之前设计试仓。两个分数对应的合约、持有期和风险不同。<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/reports/2026/12/25/20261225T170945+0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md" rel="noopener noreferrer" target="_blank">昨天 16:38 的郑棉条件单<span> ↗</span></a>在夜盘开盘即撤。郑棉已无有效信号，IM 的观察窗口还没开始。</p>
+</blockquote>
+</div><div class="doc chapter" data-section="2"><h2><span>02</span>隔夜与国内市场仪表盘</h2>
+<h3>高利率下，资金还愿意买什么</h3>
+<p>海外为当地日期，目标周比较取 12 月 24 日对 17 日。美股 24 日提前收市，25 日圣诞节休市。日变动用同一序列的上一观察值。周变动用未复权价格，不含分红。利率表的变化单位为基点，波动指数为点，空白数据用「—」。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>美国利率或汇率</th>
+<th>最新</th>
+<th>一日</th>
+<th>一周</th>
+<th>收盘或观测</th>
+<th>交易含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>美国 2 年</td>
+<td class="num">4.85%</td>
+<td class="num">−1</td>
+<td class="num">+4</td>
+<td class="words">12/24 官方曲线</td>
+<td>再加息已有相当定价</td>
+</tr>
+<tr>
+<td>5 年</td>
+<td class="num">4.86%</td>
+<td class="num">−1</td>
+<td class="num">+4</td>
+<td>同上</td>
+<td>下周有供给</td>
+</tr>
+<tr>
+<td>10 年</td>
+<td class="num">5.04%</td>
+<td class="num">+1</td>
+<td class="num">+5</td>
+<td>同上</td>
+<td>没有给估值扩张顺风</td>
+</tr>
+<tr>
+<td>30 年</td>
+<td class="num">5.43%</td>
+<td class="num">+1</td>
+<td class="num">+5</td>
+<td>同上</td>
+<td>财政策略敏感端</td>
+</tr>
+<tr>
+<td class="words">2s10s / 2s30s / 5s30s</td>
+<td class="words">19 / 58 / 57 bp</td>
+<td>各 +2</td>
+<td>各 +1</td>
+<td>同上，长减短</td>
+<td>边际陡峭，幅度小</td>
+</tr>
+<tr>
+<td>10 年实际</td>
+<td class="num">2.87%</td>
+<td class="num">+1</td>
+<td class="num">+1</td>
+<td class="words">12/24 TIPS</td>
+<td>黄金仍有持有成本</td>
+</tr>
+<tr>
+<td>30 年实际</td>
+<td class="num">3.27%</td>
+<td class="num">+1</td>
+<td class="num">+3</td>
+<td>同上</td>
+<td>长久期压力更清楚</td>
+</tr>
+<tr>
+<td class="words">10 年 BEI 代理</td>
+<td class="num">2.17%</td>
+<td class="num">0</td>
+<td class="num">+4</td>
+<td>名义减实际</td>
+<td class="words">解释本周名义升幅的大部分</td>
+</tr>
+<tr>
+<td>10 年期限溢价</td>
+<td>约 66 bp</td>
+<td class="num">0</td>
+<td class="num">—</td>
+<td class="words">12/23 ACM 模型估计</td>
+<td class="words">比曲线晚一档，不能用它解释周四日变动</td>
+</tr>
+<tr>
+<td>DXY</td>
+<td class="num">106.091</td>
+<td class="num">−0.26%</td>
+<td class="num">+0.04%</td>
+<td class="words">12/24 纽约尾盘</td>
+<td class="words">美债长端走高，美元没有跟</td>
+</tr>
+<tr>
+<td>EUR/USD</td>
+<td class="num">1.0710</td>
+<td class="num">+0.35%</td>
+<td class="num">−0.16%</td>
+<td>同上</td>
+<td>日内美元回吐</td>
+</tr>
+<tr>
+<td>USD/JPY</td>
+<td class="num">161.82</td>
+<td class="num">−0.06%</td>
+<td class="num">—</td>
+<td class="words">12/25 东京 17 时买卖中点</td>
+<td class="words">前日同口径 161.92，薄市价差宽</td>
+</tr>
+<tr>
+<td>USD/CNH</td>
+<td>约 6.68</td>
+<td>近持平</td>
+<td class="num">—</td>
+<td class="words">12/25 离岸报价汇总</td>
+<td class="words">来源尾值 6.6810–6.6849，24 日国内库 6.6809</td>
+</tr>
+<tr>
+<td class="words">中国 10 年活跃券</td>
+<td class="num">1.530%</td>
+<td class="num">+1.1</td>
+<td class="num">—</td>
+<td class="words">12/25 16:30，260016</td>
+<td class="words">债市没有给出更强宽松信号</td>
+</tr>
+</tbody></table></div>
+<p><strong>政策与供给。</strong> 美联储 12 月 9 日加息 25 bp 至 4%–4.25%。12 月 23 日利率期货隐含下月再加 25 bp 的概率约 85%，这是当时的市场定价。单纯押鹰派，留给意外的空间偏小。12 月 22 日美国 20 年券拍卖 130 亿美元，高标 5.440%，尾差仅 0.1 bp，投标倍数 2.80。若下周连续两场拍卖尾差超过 2 bp、长端实际利率再走高，我才提高对供给压力的判断。</p>
+<p>日本央行已把隔夜政策目标调至约 1.5%。美元兑日元仍在 162 附近，利差支持套息，日元突然升值会给高波动持仓添一重风险。没拿到同步场外汇率风险逆转和杠杆仓位，不能据此断言套息已经拥挤到拐点。</p>
+<div class="src"><b>资料</b><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&amp;type=daily_treasury_yield_curve" rel="noopener noreferrer" target="_blank">美财政部名义曲线<span> ↗</span></a><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&amp;type=daily_treasury_real_yield_curve" rel="noopener noreferrer" target="_blank">实际曲线<span> ↗</span></a><a href="https://en.macromicro.me/series/20480/us-10-treasury-term-premium" rel="noopener noreferrer" target="_blank">ACM估算<span> ↗</span></a><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2" rel="noopener noreferrer" target="_blank">FOMC声明<span> ↗</span></a><a href="https://www.reuters.com/markets/stocks/traders-bet-further-fed-rate-hikes-2027-2026-12-23/" rel="noopener noreferrer" target="_blank">利率期货<span> ↗</span></a><a href="https://www.newsquawk.com/headlines/us-sells-usd-13bln-of-20-year-bonds-tails-01bps" rel="noopener noreferrer" target="_blank">20年拍卖<span> ↗</span></a><a href="https://www.xinhuanet.com/fortune/20261225/8927c2c3e6054eb287b21b9e28ee59e2/c.html" rel="noopener noreferrer" target="_blank">纽约汇市<span> ↗</span></a><a href="https://www3.xinhuanet.com/world/20261218/20c5b8d1bc494caab1bfb812a9f543af/c.html" rel="noopener noreferrer" target="_blank">上周汇市<span> ↗</span></a><a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261225.pdf#page=1" rel="noopener noreferrer" target="_blank">日本银行汇价<span> ↗</span></a><a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1" rel="noopener noreferrer" target="_blank">日本银行决议<span> ↗</span></a><a href="https://www.investing.com/currencies/usd-cnh-historical-data" rel="noopener noreferrer" target="_blank">离岸人民币<span> ↗</span></a><a href="https://www.cls.cn/detail/2573075" rel="noopener noreferrer" target="_blank">国内债市<span> ↗</span></a></div>
+<h3>股票、能源、黄金与风险价格</h3>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>标的</th>
+<th>最新</th>
+<th>一日</th>
+<th>一周</th>
+<th>时间与属性</th>
+<th>信号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纳斯达克综合指数</td>
+<td class="num">25,187.15</td>
+<td class="num">+0.63%</td>
+<td class="num">—</td>
+<td>12/24 收盘</td>
+<td class="words">上涨 3,144 家，下跌 1,446 家</td>
+</tr>
+<tr>
+<td>QQQ</td>
+<td class="num">680.84</td>
+<td class="num">+0.53%</td>
+<td class="num">+2.02%</td>
+<td class="words">12/24 美元收盘</td>
+<td>大盘成长有承接</td>
+</tr>
+<tr>
+<td>IGV 软件</td>
+<td class="num">104.87</td>
+<td class="num">+1.25%</td>
+<td class="num">+3.63%</td>
+<td>同上</td>
+<td class="words">相对 SOXX 强 8.34 个百分点</td>
+</tr>
+<tr>
+<td>SOXX 半导体</td>
+<td class="num">141.76</td>
+<td class="num">−0.96%</td>
+<td class="num">−4.72%</td>
+<td>同上</td>
+<td>反弹遇阻</td>
+</tr>
+<tr>
+<td>SMH 半导体</td>
+<td class="num">448.65</td>
+<td class="num">−0.67%</td>
+<td class="num">−4.19%</td>
+<td>同上</td>
+<td class="words">不同权重也偏弱，有除息影响</td>
+</tr>
+<tr>
+<td>英伟达</td>
+<td class="num">141.83</td>
+<td class="num">+0.72%</td>
+<td class="num">+2.95%</td>
+<td>同上</td>
+<td>芯片内部也在分化</td>
+</tr>
+<tr>
+<td class="words">WTI 2027 年 2 月</td>
+<td class="num">80.93</td>
+<td class="num">−0.44%</td>
+<td class="num">+0.02%</td>
+<td class="words">12/24 美元/桶，结算</td>
+<td>同月对同月</td>
+</tr>
+<tr>
+<td class="words">Brent 2027 年 2 月</td>
+<td class="num">90.80</td>
+<td class="num">+0.17%</td>
+<td class="num">+1.27%</td>
+<td>同上</td>
+<td class="words">与 WTI 价差扩至 9.87 美元</td>
+</tr>
+<tr>
+<td>现货黄金</td>
+<td class="num">3,639.72</td>
+<td class="num">+0.45%</td>
+<td class="num">—</td>
+<td class="words">12/24 美元/盎司，供应商日线</td>
+<td class="words">场外收盘因截点有差异</td>
+</tr>
+<tr>
+<td class="words">COMEX 2027 年 2 月金</td>
+<td class="num">3,646.70</td>
+<td class="num">+0.78%</td>
+<td class="num">−1.82%</td>
+<td class="words">12/24 美元/盎司，收盘</td>
+<td>一日反弹，周线仍弱</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td class="num">14.82</td>
+<td class="num">−0.86</td>
+<td class="num">−5.56</td>
+<td>12/24 指数</td>
+<td>短期保护降价</td>
+</tr>
+<tr>
+<td>MOVE</td>
+<td class="num">82.73</td>
+<td class="num">−2.32</td>
+<td class="num">−5.11</td>
+<td>12/24 指数</td>
+<td>债券波动同步退潮</td>
+</tr>
+<tr>
+<td class="words">美国高收益债 OAS</td>
+<td>355 bp</td>
+<td>−3 bp</td>
+<td>−34 bp</td>
+<td class="words">12/23 对 12/22、12/16</td>
+<td class="words">没有全面去杠杆的信用确认</td>
+</tr>
+<tr>
+<td>OVX</td>
+<td class="num">38.04</td>
+<td class="num">−1.70</td>
+<td class="num">—</td>
+<td class="words">12/23，原油 ETF 波动指数</td>
+<td>在周五油轮消息之前</td>
+</tr>
+</tbody></table></div>
+<p><strong>风险没有平均分配。</strong> VIX9D、VIX、VIX3M 分别为 11.71、14.82、18.71。Cboe 一至三月 VX 结算约 18.56、19.60、20.11。用 14.82 估算远月 VIX 看涨期权会低估成本。全美缩短交易日成交约 104.2 亿股，20 日均值 186 亿，低量一部分来自时长。缺少可核实的 CTA 当日净流量和有方向的做市商 Gamma，不能把指数平稳归因于特定仓位。</p>
+<div class="src"><b>资料</b><a href="https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&amp;lid=SGENCGGCGMITLForeignExchange" rel="noopener noreferrer" target="_blank">纽约交易所<span> ↗</span></a><a href="https://www.reuters.com/world/china/us-stock-futures-edge-higher-us-china-trade-truce-lifts-sentiment-2026-12-24/" rel="noopener noreferrer" target="_blank">路透美股收盘<span> ↗</span></a><a href="https://static.cdsb.com/micropub/Articles/202612/357b14b6fa947d5b4182f025868ad3ca.html" rel="noopener noreferrer" target="_blank">股指与金油<span> ↗</span></a><a href="https://stockanalysis.com/etf/qqq/history/" rel="noopener noreferrer" target="_blank">QQQ<span> ↗</span></a><a href="https://stockanalysis.com/etf/soxx/history/" rel="noopener noreferrer" target="_blank">SOXX<span> ↗</span></a><a href="https://finance.yahoo.com/quote/SMH/history/" rel="noopener noreferrer" target="_blank">SMH<span> ↗</span></a><a href="https://finance.yahoo.com/quote/IGV/history/" rel="noopener noreferrer" target="_blank">IGV<span> ↗</span></a><a href="https://stockanalysis.com/stocks/nvda/history/?t=daily" rel="noopener noreferrer" target="_blank">NVDA<span> ↗</span></a><a href="https://www.reuters.com/business/energy/oil-prices-drop-supply-fears-recede-after-trump-rules-out-immediate-iran-action-2026-12-24/" rel="noopener noreferrer" target="_blank">两油结算<span> ↗</span></a><a href="https://finance.yahoo.com/quote/CLG27.NYM/history/" rel="noopener noreferrer" target="_blank">固定月WTI<span> ↗</span></a><a href="https://7fx.net/news/brent-wti-settlement-december-17-2026/" rel="noopener noreferrer" target="_blank">上周Brent<span> ↗</span></a><a href="https://www.investing.com/currencies/xau-usd-historical-data" rel="noopener noreferrer" target="_blank">现货金<span> ↗</span></a><a href="https://www.cnfin.com/dz-lb/detail/20261218/4510727_1.html" rel="noopener noreferrer" target="_blank">上周黄金<span> ↗</span></a></div>
+<div class="src"><b>资料</b><a href="https://www.cboe.com/tradable-products/vix/?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Cboe现货<span> ↗</span></a><a href="https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily" rel="noopener noreferrer" target="_blank">Cboe期货<span> ↗</span></a><a href="https://www.optionsanalysissuite.com/market/vix-term-structure" rel="noopener noreferrer" target="_blank">波动率期限<span> ↗</span></a><a href="https://fred.stlouisfed.org/series/VIXCLS/" rel="noopener noreferrer" target="_blank">VIX历史<span> ↗</span></a><a href="https://www.eoddata.com/stockquote/INDEX/MOVE.htm?e=INDEX&amp;s=MOVE" rel="noopener noreferrer" target="_blank">MOVE<span> ↗</span></a><a href="https://fred.stlouisfed.org/data/BAMLH0A0HYM2" rel="noopener noreferrer" target="_blank">ICE高收益利差<span> ↗</span></a><a href="https://fred.stlouisfed.org/graph/?g=lfjA" rel="noopener noreferrer" target="_blank">OVX<span> ↗</span></a></div>
+<h3>中国股指同一张表</h3>
+<div class="roll numeric group"><table><thead><tr><th>资产</th><th>最新</th><th>一日</th><th>五日</th><th>属性</th></tr></thead><tbody><tr><td>上证 50</td><td class="num">2,751.70</td><td class="num">−0.27%</td><td class="num">−1.11%</td><td>12/25 现货</td></tr><tr><td>IH2703</td><td class="num">2,706.4</td><td class="num">0.00%</td><td class="num">−0.73%</td><td>主力期货</td></tr><tr><td>IH 主力基差</td><td class="num">−45.30</td><td class="num">+7.52</td><td class="num">+10.87</td><td>收盘点差</td></tr><tr><td class="words">HO2701 ATM IV</td><td class="num">10.63%</td><td class="num">−0.12</td><td class="num">−1.43</td><td>结算为先的估值</td></tr><tr><td>沪深 300</td><td class="num">3,902.84</td><td class="num">−0.68%</td><td class="num">−2.20%</td><td>12/25 现货</td></tr><tr><td>IF2703</td><td class="num">3,837.0</td><td class="num">−0.48%</td><td class="num">−1.95%</td><td>主力期货</td></tr><tr><td>IF 主力基差</td><td class="num">−65.84</td><td class="num">+8.06</td><td class="num">+11.66</td><td>收盘点差</td></tr><tr><td class="words">IO2701 ATM IV</td><td class="num">14.76%</td><td class="num">−0.31</td><td class="num">−1.26</td><td>结算为先的估值</td></tr><tr><td>中证 500</td><td class="num">6,317.77</td><td class="num">−1.46%</td><td class="num">−2.47%</td><td>12/25 现货</td></tr><tr><td>IC2703</td><td class="num">6,181.6</td><td class="num">−1.25%</td><td class="num">−2.20%</td><td>主力期货</td></tr><tr><td>IC 主力基差</td><td class="num">−136.17</td><td class="num">+15.68</td><td class="num">+21.10</td><td>收盘点差</td></tr><tr><td>中证 1000</td><td class="num">5,930.48</td><td class="num">−2.21%</td><td class="num">−3.26%</td><td>12/25 现货</td></tr><tr><td>IM2703</td><td class="num">5,807.2</td><td class="num">−1.84%</td><td class="num">−2.90%</td><td>主力期货</td></tr><tr><td>IM 主力基差</td><td class="num">−123.28</td><td class="num">+24.89</td><td class="num">+26.48</td><td>收盘点差</td></tr><tr><td class="words">MO2701 ATM IV</td><td class="num">30.28%</td><td class="num">+0.64</td><td class="num">+0.82</td><td>结算为先的估值</td></tr></tbody></table></div>
+<p>日盘为 12 月 25 日收盘，周比较为 18 日。主力按当日成交量，基差为期货收盘减现货收盘，IV 取 2027 年 1 月同一到期。基差和 IV 变化分别为指数点和波动率点。IC 没有直接配对的股指期权。</p>
+<div class="src"><b>资料</b><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">股票与资金<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">商品主输入<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json" rel="noopener noreferrer" target="_blank">期指期权快照<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json" rel="noopener noreferrer" target="_blank">固定期限历史<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="3"><h2><span>03</span>相比上一期，哪些变化值得交易</h2>
+<ol>
+<li><strong>周四反弹，周五连周三收盘也没守住。</strong> IM2703 从 5850.2 上到 5916.2，再跌至 5807.2，反弹的 66 点被回吐了 109 点。全 A 上涨比例本周三到五依次为 12.86%、52.81%、13.18%。但 IM 全月份周四减仓 26,619 手，周五增仓 30,582 手，两天净增只有 3,963 手。把周五单日增量全部认作新空，证据不够。</li>
+<li><strong>中证 1000 现货跌得更猛，保护也涨价。</strong> 周五现货跌 2.21%，IM2703 跌 1.84%，贴水收窄 24.89 点。MO 一月 25Δ 认沽 IV 一天升 1.13 个波动率点，10Δ 认沽升 1.77 个点。股票在卖，期货相对抗跌，尾部保险有人肯付钱。这里更愿意在反弹后买平值附近认沽、卖出同月隐含波动率更贵的虚值认沽。</li>
+<li><strong>贸易缓和与芯片限制可以同时成立。</strong> 中美贸易休战延长六个月，美国总统又表示将签署收紧先进 AI 芯片限制的法案。截点内核到的是签署意向，尚未据此认定细则生效。周四 QQQ、IGV 上涨而两个芯片 ETF 下跌，不能把所有科技资产都当同一笔宏观交易。</li>
+<li><strong>外盘休市期间新增油轮消息，国内夜盘已有反应。</strong> UKMTO 25 日通报波斯湾油轮遇袭，第三方报告称火已扑灭、人员安全。另有也门 Ras Isa 港卸油船受袭报道。尚无可靠证据显示出口量减少。国内 SC2702 从 568 到 573.1，AU2702 从 781.72 到 787.50，CU2702 从 92,830 到 93,590。分别为 +0.90%、+0.74%、+0.82%，用夜盘最后完整五分钟线对日收，交易日归属 28 日。三者一起涨，不能把 SC 的全部涨幅归给袭击。</li>
+<li><strong>旧单的结果已经确定。</strong> CF705 原定先见 14810，触及 14555 或以下就撤。夜盘开 14510，最高 14540、最低 14435、末值 14520。先撤销、后到低点。这笔交易按规则没有成交，低点不能算利润。</li>
+</ol>
+<div class="src"><b>资料</b><a href="https://github.com/farfromexact/China-Equity-Engine/blob/f2ff0571214b7332a44fb6b0309ef26bedf58f2d/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">周三广度<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/e652cfb4a42960bf6765eb866e72002cbb5dc14d/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">周四广度<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/market_breadth/trade_date=2026-12-25/part-dfd280a3da56dd1c4cc1.parquet" rel="noopener noreferrer" target="_blank">周五成分<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/index_derivatives/radar_history.json" rel="noopener noreferrer" target="_blank">股指历史<span> ↗</span></a><a href="https://www.reuters.com/world/china/us-china-agree-6-month-extension-busan-trade-pact-2026-12-23/" rel="noopener noreferrer" target="_blank">贸易协议<span> ↗</span></a><a href="https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/" rel="noopener noreferrer" target="_blank">芯片限制表态<span> ↗</span></a><a href="https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea#page=1" rel="noopener noreferrer" target="_blank">UKMTO通报<span> ↗</span></a><a href="https://www.reuters.com/world/middle-east/vessel-struck-yemens-ras-isa-port-military-sources-say-2026-12-25/" rel="noopener noreferrer" target="_blank">也门港口<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">夜盘汇总<span> ↗</span></a><a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/reports/2026/12/25/20261225T170945+0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md" rel="noopener noreferrer" target="_blank">棉花原单<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="4"><h2><span>04</span>全球机会排行榜</h2>
+<div class="roll ranking"><table><thead><tr><th>方向</th><th>总分</th><th>逻辑<br/>25</th><th>赔率<br/>25</th><th>催化<br/>20</th><th>价与波<br/>15</th><th>技术<br/>15</th><th>预期持有</th><th>阶段</th><th>工具</th><th>亏损封顶</th></tr></thead><tbody><tr><td class="words">1　IH 强于 IM，反弹后做空弱腿</td><td class="num"><b>90</b></td><td class="num">24</td><td class="num">22</td><td class="num">18</td><td class="num">13</td><td class="num">13</td><td>2–4 日</td><td>条件试仓</td><td class="words">三月期货双腿 / 一月 MO 价差</td><td>期货否，价差是</td></tr><tr><td>2　原油上行尾部</td><td class="num"><b>87</b></td><td class="num">22</td><td class="num">23</td><td class="num">19</td><td class="num">11</td><td class="num">12</td><td>2–9 日</td><td>重开后观察</td><td class="words">三月微型 WTI 看涨价差</td><td>是</td></tr><tr><td class="words">3　软件强，芯片反弹受阻</td><td class="num"><b>85</b></td><td class="num">23</td><td class="num">21</td><td class="num">17</td><td class="num">12</td><td class="num">12</td><td>3–14 日</td><td>条件试仓</td><td class="words">二月 SOXX 看跌价差</td><td>是</td></tr><tr><td class="words">4　金强、美元弱、长债跌</td><td class="num"><b>78</b></td><td class="num">21</td><td class="num">21</td><td class="num">15</td><td class="num">11</td><td class="num">10</td><td>5–20 日</td><td>观察</td><td class="words">六月金看涨价差，可配 TLT 认沽</td><td>价差是</td></tr></tbody></table></div>
+<p><strong>中国股指有合格的条件交易。</strong> 第一名给到 90 分，依据是风险偏好再次转弱时，能在盘中检验修复是否失败，也可以卖出高隐含波动率的虚值认沽来降低成本。扣分在于 20 日方向仍反过来、现货弱势未在期货上等幅反映、交易可能与直接空 IM 高度重合。分数评价这份条件计划的吸引力，不能读作胜率或即时成交信号。</p>
+<p>排名按逻辑、赔率与凸性、催化、价格与波动率、拥挤与技术确认五项相加。第一名把两种互斥表达放一起评分。没有第五笔独立交易。用 QQQ 认沽再押芯片走弱会重复宏观风险，美元兑日元缺少同一截点的偏度和仓位，不额外给一笔。</p>
+</div><div class="doc chapter" data-section="5"><h2><span>05</span>前三名交易卡</h2>
+<p>以下触发位、限价、持有天数、情景波动率及风险额度均为本次研究判断。成交检查以当时真实盘口为准，所有目标在扣除手续费和滑点之前。触发前先碰失效条件则撤销。交易卡没有创建任何订单。</p>
+<h3>01　中国风格反转能否延续 · 90 分</h3>
+<p><strong>我的选择是用 IH 和 IM 找入场时机，小风险账户优先用一月 MO 认沽价差承担风险。</strong> 如果想交易纯粹的相对表现，才用两腿三月期货。两种做法只选一个。</p>
+<p><strong>为什么要等反弹。</strong> 周四全市场一半以上股票反弹，周五 1,000 只指数成分里只有 198 只收涨。小盘多头经历了一次实际的修复尝试，第二天仍然失守。若下一次反弹又被卖掉，解套卖盘可能早于大盘重新转跌出现。对手最好的论据是贴水在收、下跌保护已经很贵，一次政策驱动的回补就能打穿空头。</p>
+<h4>周一 09:30–10:15 只看一主两辅</h4>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>具体读法</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="words">主信号 · 两腿相对表现</td>
+<td class="notes">令 S＝100 ×（IH2703 ÷ 2706.4 − IM2703 ÷ 5807.2）。先到 −0.70 以下，再有一根完整 5 分钟线收回 −0.40 以上。以 IH 不动为例，约等于 IM 先回到 5848 上方，再落回 5830 附近</td>
+<td class="notes">10:00 起，首次满足时只在 −0.40 至 0.00 间考虑试仓。开盘就一路走弱则不追</td>
+</tr>
+<tr>
+<td class="words">辅助一 · 反弹质量</td>
+<td class="words">IM2703 收回当日成交量加权均价下方，IH 相对稳定</td>
+<td class="words">与主信号同现可用半份试仓预算。若 10:15 之前都没有，撤掉首轮计划</td>
+</tr>
+<tr>
+<td class="words">辅助二 · 成分是否跟随</td>
+<td class="notes">中证 1000 上涨占比低于 35%，同时比上证 50 低至少 10 个百分点</td>
+<td class="words">首次回测 S＝−0.40 仍守住才补另一半。缺可靠盘中广度，就不补</td>
+</tr>
+</tbody></table></div>
+<p>开仓前若 S 先跌至 −1.50，或中证 1000 连续两根 5 分钟线有超过 55% 成分上涨且不弱于上证 50，取消。开仓后同样的广度修复即退出。周一不触发，收盘重算。<strong>5850.2 只是帮助读盘的锚，IH 自己也动时以 S 为准。</strong></p>
+<h4>表达一 · 用两条期货腿，付出的代价是什么</h4>
+<p>12 月 25 日收盘，多 10 手 IH2703 每点每手 300 元，空 7 手 IM2703 每点每手 200 元。两边名义分别 811.92 万与 813.008 万元，差 1.088 万元，错配约 0.13%。<strong>这组比例只用于测算风险。</strong> 价差盈利随价差每扩大 1 个百分点约增加 8.12 万元，精确盈亏为 3000 × IH 点数变化 − 1400 × IM 点数变化。</p>
+<aside class="dark"><div class="over">等名义 ≠ 等风险　/　最近 20 个现货交易日</div><div class="stats"><div><b>0.988</b>与单空 1000 的相关系数</div><div><b>31.35%</b>多 50 空 1000 年化波动</div><div><b>2.44%</b>相对单空 1000 的降幅</div></div><p>用两指数日对数收益之差做近似，单空中证 1000 波动为 32.14%。样本小，未含期货基差、资金、滑点。IH 这一腿在这段时间里提供的对冲很少，账面上两边金额接近也会受小盘急涨冲击。</p></aside>
+<p><strong>退出。</strong> 相对入场 S 回退 1.10 个百分点就同时平仓，参考计划损失约 8.94 万元。向好 1.90 个百分点减半，3.30 个点全部止盈。一整组无法拆半时第一目标平整组。最晚 12 月 31 日 14:45 平。以最近 20 个现货日收益估算，价差日波动约 1.98 个百分点，止损相当紧，二次试错不在计划内。组合为正 IH Delta、负 IM Delta，直接 Gamma、Vega、Theta 近零，仍有基差和资金占用。</p>
+<p><strong>把多头腿加回来，到底改变了什么？</strong> 若 IH 涨 0.5%、IM 跌 1%，双腿约赚 12.19 万元，单空同样的 7 手 IM 约赚 8.13 万元。若 IH 跌 1.5%、IM 只跌 1%，明明看对小盘下跌，双腿却约亏 4.05 万元。这就是两种交易各自押的东西。</p>
+<p><strong>隔夜与强平。</strong> 若双边均按 15% 假设、无抵扣，需约 243.74 万元保证金，实际以开户机构为准。若 IH 跌 3%、IM 涨 3%，一组损失约 48.75 万元。双边反向各 10% 的机械压力损失约 162.49 万元，仍不是损失上限。按 3% 双边压力和净值 0.5% 的风险额倒推，单边名义上限约净值的 8.33%。一组至少要约 9,750 万元净值才能通过这项压力筛选。若按硬上限管理，<strong>不用期货组</strong>。不得先成交一腿后隔夜等另一腿，对手盘不足、临时提高保证金或无法成组撤退就放弃。</p>
+<h4>表达二 · 更愿意花钱买哪一段下跌</h4>
+<p><strong>买入 MO2701 的 5900 Put，同时卖出同到期 5600 Put。</strong> 2027 年 1 月 15 日到期，每点 100 元。按周五收盘 165.4 − 70.2＝95.2 点，每组 9,520 元。收盘截面买高卖低按 166.8 − 70.0＝96.8 点，仅作价差压力检查，不能认作周一可成交价。买腿 Delta 约 −0.475，卖腿标的 Delta 约 −0.239，组合初始约 −0.236。净 Gamma、Vega 小幅为正，Theta 为负，跌到短腿附近可能翻转。</p>
+<p><strong>只在上述反弹失败时，组合可买价不高于 95 点才试。</strong> 先半份，第二份仍受 95 点限制。一组无法再分就只做一次。成本最多 9,500 元，最大净收益 20,500 元。按限价到期平衡点 5805，约比周五中证 1000 现货低 2.12%。这是指数交割结算价的门槛，IM2703 收盘 5807.2 与它数值接近纯属巧合。</p>
+（原附件中的交互图省略，行情与交易参数见正文和表格。）
+<p><strong>止损与时间。</strong> 买入后按组合可卖价跌至成本的 60%、S 比入场回退 1.10 点、或广度修复，任一项先到即退出。到成本的 1.45 倍、1.95 倍各出一半，单组到第一目标即出。最晚 12 月 31 日 14:45 平。若大盘整体上涨、IH 涨得更快，期货价差可以赢而 MO 仍可能亏掉全部权利金。若周一大幅低开，或无法锁定两腿价格，放弃。这笔交易承担绝对下跌风险。</p>
+<p><strong>还有一个看似漂亮、我不会优先选的组合。</strong> 两组 HO2701 的 2750/2800 看涨价差配一组上述 MO 价差，按收盘共付 2 ×（26.0 − 9.6）＋95.2＝128 点，最大损失 12,800 元，最大净收益 27,200 元。初始两边 Delta 名义约 +13.75 万、−13.97 万元。倘若 50 横盘、1000 下跌，额外的 3,280 元就可能白花。用它需要更强的判断，即金融板块能把 50 绝对价格也推上去。</p>
+<div class="src"><b>资料</b><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/latest.json" rel="noopener noreferrer" target="_blank">逐执行价收盘与盘口<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet" rel="noopener noreferrer" target="_blank">Wind希腊值<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet" rel="noopener noreferrer" target="_blank">期限截面<span> ↗</span></a><a href="https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/yjs/kj/jyxl_3495/202302/P020230301605501986986.pdf#page=11" rel="noopener noreferrer" target="_blank">MO合约规则<span> ↗</span></a><a href="https://futures.hnchasing.com/cx-website/sys/common/static/temp/C00872331F805EBE1C3922D4E7EF3377.pdf#page=4" rel="noopener noreferrer" target="_blank">股指期权参数<span> ↗</span></a><a href="https://htfc.com/wz_upload/png_upload/20250703/175153382525404e38d.pdf#page=7" rel="noopener noreferrer" target="_blank">期指乘数<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/index_derivatives/radar_history.json" rel="noopener noreferrer" target="_blank">现货收益<span> ↗</span></a></div>
+<h3>02　波斯湾消息之后，买原油右尾 · 87 分</h3>
+<p><strong>价格还没覆盖周五新消息，但市场早就在收地缘风险费。</strong> 12 月 24 日 2 月 Brent 比 WTI 贵 9.87 美元，前一日约 9.36。WTI 二月 80.93、三月 80.03，近月高 0.90。美国同月 3∶2∶1 裂解价差估计 31.29 美元/桶。若周一油价和近月溢价一起走高，市场才开始为即期交付多付钱。</p>
+<p>反面证据也清楚。美国截至 12 月 18 日一周商业原油库存增加约 82.8 万桶至 4.233 亿桶，汽油和馏分油库存也增加。沙特能源大臣称出口安全问题解决前不设新配额。尚无可验证的持续新增供应损失，库存不支持单靠需求讲中期牛市。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>交易要素</th>
+<th>本次计划</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表达与定价</td>
+<td class="notes">2027 年 3 月 Micro WTI 月度看涨价差，买 82、卖 88，100 桶/组，现金结算。下单前核对两档挂牌和流动性。看三月期货，不能拿二月 80.93 当作三月入场价</td>
+</tr>
+<tr>
+<td>试仓</td>
+<td class="notes">周一北京时间 07:00 重开后至少等 30 分钟。若三月先越 81.00，回踩 80.60–81.10 后 15 分钟收回 81.00，且二减三月仍 ≥0.90，价差支出 ≤2.00 美元/桶，试一半。10:30 前无回踩即撤</td>
+</tr>
+<tr>
+<td>加仓与放弃</td>
+<td class="notes">只有二减三月 ≥1.20、三月站上 81.50 且新一组仍能按上限买入，才补余下半份。若直接跳到 83 以上、买卖价差吃掉 0.20 美元以上、或消息澄清使运输风险消失，放弃</td>
+</tr>
+<tr>
+<td>失效与退出</td>
+<td class="notes">三月 30 分钟收破 79.80，或二减三月缩至 0.50 以下，或组合可卖价仅剩成本 55%，先到即平。组合到 3.10 和 4.50 分批止盈。最晚 2027 年 1 月 8 日美盘收市前退出，单组到第一目标即平</td>
+</tr>
+<tr>
+<td>最大损失与隔夜</td>
+<td class="notes">按 2.00 上限，每组最多亏 200 美元，最大净赚 400 美元，期满平衡点 84。停火、恢复通行或库存再增会令油价与 IV 同跌，跳空可能直接损失整笔支出</td>
+</tr>
+</tbody></table></div>
+<p><strong>估值检查。</strong> 用三月 80.03、假设剩余 48 天、年利率 4.25% 做 Black–76 敏感性。平坦 IV 为 33% / 38% / 43% 时，净支出约 1.73 / 1.84 / 1.93 美元。若 82 档为 38%、88 档贵 4 个波动率点，则约 1.45。两腿 Delta 基准约 +0.45 / +0.27，组合 +0.19。入场附近通常正 Gamma、正 Vega、负 Theta，靠近 88 后可能变化。12 月 24 日 USO 30 天 IV 约 32.47%，25Δ 认沽比认购约贵 0.30 个点。它和 OVX 都不能替代三月 WTI 实际偏度。实际报价超限就不买。</p>
+<p><strong>催化。</strong> 重开后的航运警报、出口装载及周三 EIA。若 Brent 相对 WTI 继续大幅走强而 WTI 月差走弱，说明选错了工具，撤回这笔计划。</p>
+<div class="src"><b>资料</b><a href="https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea#page=1" rel="noopener noreferrer" target="_blank">UKMTO<span> ↗</span></a><a href="https://www.reuters.com/world/middle-east/vessel-struck-yemens-ras-isa-port-military-sources-say-2026-12-25/" rel="noopener noreferrer" target="_blank">路透港口消息<span> ↗</span></a><a href="https://www.reuters.com/business/energy/us-crude-stocks-gasoline-distillate-inventories-rise-eia-says-2026-12-23/" rel="noopener noreferrer" target="_blank">美国库存<span> ↗</span></a><a href="https://www.reuters.com/business/energy/opec-set-output-quotas-when-security-issues-resolved-saudi-arabia-says-2026-12-15/" rel="noopener noreferrer" target="_blank">OPEC+表态<span> ↗</span></a><a href="https://whittakertec.com/futures/crude-oil/" rel="noopener noreferrer" target="_blank">WTI曲线<span> ↗</span></a><a href="https://whittakertec.com/futures/3-2-1-crack-spread/" rel="noopener noreferrer" target="_blank">裂解价差<span> ↗</span></a><a href="https://optionskew.com/options/USO" rel="noopener noreferrer" target="_blank">USO曲面<span> ↗</span></a><a href="https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil/specs/options" rel="noopener noreferrer" target="_blank">CME合约<span> ↗</span></a><a href="https://www.cmegroup.com/articles/faqs/micro-wti-crude-oil-options-faq.html" rel="noopener noreferrer" target="_blank">CME结算<span> ↗</span></a></div>
+<h3>03　软件守住，卖半导体反弹 · 85 分</h3>
+<p><strong>押半导体再弱一段，不押 AI 需求崩塌。</strong> IGV 一周涨 3.63%，SOXX 跌 4.72%，英伟达自己却涨了 2.95%。即使 AI 最终需求没问题，设备、存储与二线供应商也可能先承受估值折价。反例是出口限制出现豁免，板块比大盘反弹更快。已经拉开 8.34 个百分点的相对表现，不适合直接追。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>交易要素</th>
+<th>本次计划</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工具</td>
+<td class="notes">以 IGV 做过滤，买入 2027 年 2 月 19 日 SOXX 140 Put，卖出 125 Put。选标准每张 100 股合约，先核挂牌、乘数与除息。没有软件多头腿，仍承担美股方向风险</td>
+</tr>
+<tr>
+<td>何时试</td>
+<td class="notes">周一或周二美股常规时段，SOXX 先回到 143.13–143.83，30 分钟收回 143.13 以下。若同期 IGV 守住 103.58，组合支出 ≤5 美元/股，先用半份。开盘直破 138.11 不追</td>
+</tr>
+<tr>
+<td>何时补</td>
+<td class="notes">SOXX 反抽同一区间再次被拒、SMH 仍低于 451.68、IGV 高于 104.87，且组合仍 ≤5，补余下半份。若软件先破 102.59，撤销相对强弱逻辑</td>
+</tr>
+<tr>
+<td>何时错</td>
+<td class="notes">SOXX 30 分钟收复 147.52、出现足以改变许可范围的正式豁免、或组合可卖价降至成本 60%，先到即退。两日无触发就撤</td>
+</tr>
+<tr>
+<td>止盈和期限</td>
+<td class="notes">可卖价 7.50、10.50 美元各减半，单组到首目标出。股价 138.11 是复核点，不承诺期权在该处达到目标。最晚 1 月 15 日美股收市前退出</td>
+</tr>
+<tr>
+<td>最大损失</td>
+<td class="notes">按 5 美元限价，每组净支出最多 500 美元，最大净收益 1,000 美元，到期平衡点 135。若限制落空、空头回补，次日跳高可能损失全部净支出。保留长腿覆盖短腿，防范美式提前指派，整组提前退出</td>
+</tr>
+</tbody></table></div>
+<p><strong>波动率和偏度决定怎么买。</strong> 同源 12 月 24 日 30 天 ATM IV 分别为 SOXX 44.28%、IGV 25.94%、QQQ 17.02%。认沽比认购贵约 6.07、1.57、4.88 个波动率点。单买深虚值认沽很贵，卖出 125 档回收部分溢价。按远期 142、假设剩余 53 天、利率 4.25%、两档 IV 44% / 48% 的欧式近似，价差约 4.93 美元，Delta 约 −0.43 减 −0.21，净 −0.22。近端正 Gamma、正 Vega、负 Theta。美国 ETF 为美式期权，分红与早行权会影响价格，以上估值不代表盘口。</p>
+<p><strong>催化。</strong> 关注法案文本、许可范围、客户是否调整订单，以及 12 月 31 日凌晨的联储纪要。若宽基下跌、芯片反而领涨，放弃这笔相对弱势交易。</p>
+<div class="src"><b>资料</b><a href="https://stockanalysis.com/etf/soxx/history/" rel="noopener noreferrer" target="_blank">SOXX日线<span> ↗</span></a><a href="https://finance.yahoo.com/quote/SMH/history/" rel="noopener noreferrer" target="_blank">SMH日线<span> ↗</span></a><a href="https://finance.yahoo.com/quote/IGV/history/" rel="noopener noreferrer" target="_blank">IGV日线<span> ↗</span></a><a href="https://optionskew.com/options/SOXX" rel="noopener noreferrer" target="_blank">SOXX曲面<span> ↗</span></a><a href="https://optionskew.com/options/IGV" rel="noopener noreferrer" target="_blank">IGV曲面<span> ↗</span></a><a href="https://optionskew.com/zh/options/QQQ" rel="noopener noreferrer" target="_blank">QQQ曲面<span> ↗</span></a><a href="https://www.reuters.com/legal/government/what-has-trump-said-bill-passed-by-congress-restrict-chinas-access-ai-chips-2026-12-25/" rel="noopener noreferrer" target="_blank">法案进度<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="6"><h2><span>06</span>黄金专项 · 信用保险本周减弱</h2>
+<p><strong>给黄金信用交易 78 分，维持观察。</strong> 过去一周 10 年实际收益率只升 1 bp，DXY 几乎没动，二月黄金却跌 1.82%。周四金价上涨时美元也走弱。现有证据更符合美元回吐时的技术反弹，尚不足以确认资金愿意同时抛售长债和美元、持续买入黄金。</p>
+<p><strong>长端上升的性质。</strong> 10 年名义收益率一周抬升 5 bp，其中约 4 bp 来自名义减实际的差值。增长乐观引起的实际利率上行解释力有限，通胀补偿上升更明显。20 年债拍卖尚可，期限溢价也没有给出当日急升证据。若以后长端实际利率再涨、美元走弱、黄金却连续创新高，我才把财政或政策信用放在第一位。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>本次读数</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>官方需求</td>
+<td class="notes">世界黄金协会统计 10 月央行净购约 40 吨。中国 11 月储备 7,894 万盎司，环比增加 64 万盎司</td>
+<td class="words">中期支撑，不能用来确定周一入场</td>
+</tr>
+<tr>
+<td>投资需求</td>
+<td class="words">12 月 24 日 GLD 持金 1,036.93 吨，与上一日相同</td>
+<td>尚缺新增资金确认</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td class="notes">12 月 23 日 GVZ 26.96。24 日 GLD 30 天 IV 23.39%，25Δ 认沽较认购贵 0.90 个波动率点</td>
+<td class="words">两种指标方法和日期不同。六月黄金实际偏度另核</td>
+</tr>
+<tr>
+<td>CFTC</td>
+<td class="words">可见公开表的头寸日期和合并口径未能可靠对应</td>
+<td class="words">本期不以投机净多是否拥挤加分</td>
+</tr>
+</tbody></table></div>
+<p><strong>三个表达择一，按本次价格重算。</strong></p>
+<ul>
+<li><strong>主表达。</strong> 12 月 24 日 COMEX 四月金 3,676.50，六月金 3,708.60 美元/盎司。六月期货日收站上 3,738，下一交易日回测 3,720 不破，同时美国 30 年收益率不低于 5.43%，才考虑六月 3800/4300 看涨价差。按约 150 天、年利率 4.25%、平坦 IV 20% / 25% / 30% 估，净支出约 116 / 133 / 145 美元每盎司，基准 Delta 约 0.46 减 0.20。上限 135，标准 100 盎司最多付 13,500 美元、到期最大净收益 36,500 美元。若六月金日收跌回 3,680 下方或价差损失 40% 即退，价差 210 / 300 分批止盈，20 个交易日无进展退出。按限价到期平衡点 3,935。</li>
+<li><strong>突破确认仓。</strong> 仅在上述确认出现且六月微型黄金 MGC 自身站稳 3,738 后，考虑 3,738–3,750 之间的一次回测，失守 3,700 立即退出，目标 3,820 / 3,900，最多五个交易日。每手 10 盎司，3,750 时名义 37,500 美元，按 15% 假设保证金约 5,625 美元，计划亏损最多约 500 美元，跳空低开 8% 可亏 3,000 美元，止损单不能保证成交价。按净值 0.25% 的压力预算，名义不超过净值 3.125%。预算不够、不同步或跳过区间就放弃，优先用价差。</li>
+<li><strong>政策信用组合。</strong> 若黄金触发且美债 30 年突破 5.50%、DXY 同时跌破 105.5，再将同一份风险额中三分之一分给 2027 年 3 月 TLT 79/75 认沽价差。TLT 12 月 24 日收 79.67，按剩余约 82 天、远期简化为现价、IV 12%–15%、低档认沽贵 1 点估，支出 1.06–1.21 美元/股。限价 1.20，标准组最大损失 120 美元、最大净赚 280 美元。若美债 30 年回落至 5.35% 下方或 TLT 收复 81，撤掉该腿，价差 1.90 / 2.70 止盈，最迟 20 个交易日复核退出。若是实际利率上涨、美元一起走强，黄金可能抵消债券腿收益，组合不成立。</li>
+</ul>
+<div class="src"><b>资料</b><a href="https://finance.yahoo.com/quote/GCJ27.CMX/history/" rel="noopener noreferrer" target="_blank">四月金<span> ↗</span></a><a href="https://finance.yahoo.com/quote/GCM27.CMX/history/" rel="noopener noreferrer" target="_blank">六月金<span> ↗</span></a><a href="https://www.cmegroup.com/markets/metals/precious/gold/specs/options?videoId=6374185538112" rel="noopener noreferrer" target="_blank">黄金期权<span> ↗</span></a><a href="https://www.cmegroup.com/markets/metals/precious/e-micro-gold/specs?videoId=6396155692112" rel="noopener noreferrer" target="_blank">微型黄金<span> ↗</span></a><a href="https://stockanalysis.com/etf/tlt/history/" rel="noopener noreferrer" target="_blank">TLT<span> ↗</span></a><a href="https://www.cngold.org/c/2026-12-25/c10967997.html" rel="noopener noreferrer" target="_blank">GLD持仓<span> ↗</span></a><a href="https://fred.stlouisfed.org/graph/?f_link_type=f_linkinlinenote&amp;g=mYIG" rel="noopener noreferrer" target="_blank">GVZ<span> ↗</span></a><a href="https://optionskew.com/zh/options/GLD" rel="noopener noreferrer" target="_blank">GLD偏度<span> ↗</span></a><a href="https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october" rel="noopener noreferrer" target="_blank">央行购买<span> ↗</span></a><a href="https://www.safe.gov.cn/en/file/file/20261207/98745280e8cf40f4a831a96e7230f13b.pdf?n=pdf#page=1" rel="noopener noreferrer" target="_blank">中国外储<span> ↗</span></a><a href="https://www.thepaper.cn/newsDetail_forward_34645921" rel="noopener noreferrer" target="_blank">中国增量<span> ↗</span></a><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm?page=1" rel="noopener noreferrer" target="_blank">CFTC日历<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="7"><h2><span>07</span>AI 股票专项 · 英伟达和芯片指数走出了相反的周线</h2>
+<p><strong>判断为估值分化叠加出口风险。</strong> 如果是整个 AI 硬件需求反转，很难解释英伟达一周跑赢 SOXX 约 7.67 个百分点。若是系统性去杠杆，也很难解释软件和宽基都上涨、信用利差还收窄。节日短市和指数成分不同会放大读数，至少要看一个完整交易日的相对反应。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>可核实事实</th>
+<th>决定下一步的变量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加速芯片</td>
+<td class="notes">英伟达 FY2027 第三季数据中心收入 1,076 亿美元，同比 +110%。12 月 24 日收 141.83，第三方滚动市盈率 15.24 倍、前瞻 9.83 倍</td>
+<td class="notes">保持当期盈利不变，按上周股价倒算约 14.80 倍，龙头并未同步杀估值。前瞻盈利若下修，低倍数不能提供保护</td>
+</tr>
+<tr>
+<td>存储和设备</td>
+<td class="notes">美光 12 月 17 日宣布在 Marcy 投资 250 亿美元，支持 HBM 生产</td>
+<td class="notes">资本开支承诺先于有效产能和客户验收。若设备许可豁免、设备订单扩散，停止做空板块</td>
+</tr>
+<tr>
+<td>云与网络</td>
+<td class="notes">Alphabet 三季度资本开支 514 亿美元，技术基础设施投入约 65% 用于服务器和网络。季度自由现金流 −91 亿，过去 12 个月 +197 亿美元</td>
+<td class="notes">TPU 库存与罚款也拖累当季。看云毛利和增量经营现金能否追上折旧，不能用单季现金流否认需求</td>
+</tr>
+<tr>
+<td>云基础设施融资</td>
+<td class="notes">Oracle 第二财季剩余履约义务 6,380 亿美元，当季新签 420 亿美元云基础设施合同</td>
+<td class="words">合同额、预付款、交付和回款分开跟。回款提前会缓解融资折价</td>
+</tr>
+<tr>
+<td>软件应用</td>
+<td class="words">IGV 相对走强，但 ETF 本身不能证明客户付费改善</td>
+<td class="words">后续看续费、席位提价和推理边际成本。此刻只做过滤条件</td>
+</tr>
+<tr>
+<td>电力和配套</td>
+<td class="words">未取得本周新增、可逐项验证的送电或并网进度</td>
+<td class="words">若云厂商延后接电，设备交付也可能顺延。没有个股证据就不扩散空头</td>
+</tr>
+</tbody></table></div>
+<p><strong>为什么不用多软件、空芯片整套结构。</strong> 软件的周涨幅主要出现在 18 日，从 18 日收盘 104.43 到 24 日只涨了 0.42%。这几天最有力的证据是芯片相对走弱。再付一笔 IGV 看涨期权费，就要额外赌软件会继续绝对上涨。若两边同步快速下跌，改看整体风险，不再给“软件强”加分。</p>
+<div class="src"><b>资料</b><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx" rel="noopener noreferrer" target="_blank">英伟达财报<span> ↗</span></a><a href="https://stockanalysis.com/stocks/nvda/statistics/" rel="noopener noreferrer" target="_blank">估值快照<span> ↗</span></a><a href="https://stockanalysis.com/stocks/nvda/history/?t=daily" rel="noopener noreferrer" target="_blank">股价<span> ↗</span></a><a href="https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx" rel="noopener noreferrer" target="_blank">美光项目<span> ↗</span></a><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx" rel="noopener noreferrer" target="_blank">Alphabet业绩会<span> ↗</span></a><a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx?trk=public_post_comment-text" rel="noopener noreferrer" target="_blank">Oracle财报<span> ↗</span></a><a href="https://finance.yahoo.com/quote/IGV/history/" rel="noopener noreferrer" target="_blank">软件价格<span> ↗</span></a><a href="https://stockanalysis.com/etf/soxx/history/" rel="noopener noreferrer" target="_blank">半导体价格<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="8"><h2><span>08</span>中国 50、300、500、1000 专项</h2>
+<h3>风格有短期切换，20 日趋势还未翻转</h3>
+<p><strong>做多腿更适合 IH，做空腿更适合 IM，IF 放在中间做验证。</strong> 银行、非银的韧性让 50 的跌幅最小，电子和通信偏弱令广度恶化。若周一 IM 回升、IF 同步走强而 IH 落后，继续做多 IH 对空 IM 就失去依据。IC 的一日跌幅和隐含风险介于两者之间，使用 500ETF 期权只能做近似代理。</p>
+<div class="roll numeric"><table><thead><tr><th>12 月 25 日</th><th>涨 / 跌 / 平</th><th>上涨占比</th><th>收益中位数</th><th>成交亿元</th><th>在20日线上</th><th>20日收盘新低</th></tr></thead><tbody><tr><td>上证 50</td><td class="num">21 / 28 / 1</td><td class="num">42.00%</td><td class="num">−0.30%</td><td class="num">882.71</td><td class="num">44.00%</td><td class="num">17</td></tr><tr><td>沪深 300</td><td class="num">109 / 183 / 8</td><td class="num">36.33%</td><td class="num">−0.44%</td><td class="num">3,054.81</td><td class="num">38.33%</td><td class="num">92</td></tr><tr><td>中证 500</td><td class="num">153 / 334 / 13</td><td class="num">30.60%</td><td class="num">−0.94%</td><td class="num">2,025.97</td><td class="num">36.87%</td><td class="num">156</td></tr><tr><td>中证 1000</td><td class="num">198 / 785 / 17</td><td class="num">19.80%</td><td class="num">−2.05%</td><td class="num">2,619.78</td><td class="num">29.83%</td><td class="num">395</td></tr><tr><td>全 A</td><td class="num">735 / 4,788 / 54</td><td class="num">13.18%</td><td class="num">−3.21%</td><td class="num">12,349.95</td><td class="num">22.09%</td><td class="num">2,759</td></tr><tr><td>市值最小千家</td><td class="num">33 / 961 / 2</td><td class="num">3.31%</td><td class="num">−4.24%</td><td class="num">304.37</td><td class="num">5.47%</td><td class="num">723</td></tr></tbody></table></div>
+<p><strong>最容易误读的地方。</strong> 市值最小 1,000 家的有效样本为 996 只，只有 33 只上涨，个股收益中位数 −4.24%。这组股票和中证 1000 成分当日重合 <strong>0 只</strong>。用 3.31% 的微盘上涨比例去给 IM 定方向，会夸大做空标的实际承受的压力。申万一级非银金融 +0.82%、银行 +0.75%，电子 −3.89%、通信 −3.51%，后两者 5 日分别 −9.54%、−12.25%。这里描述行业表现，没有逆推指数贡献点数。</p>
+<div class="roll numeric"><table><thead><tr><th>两腿收益差，百分点</th><th>1 日</th><th>3 日</th><th>5 日</th><th>20 日</th></tr></thead><tbody><tr><td class="words">IF − IH　现货</td><td class="num">−0.41</td><td class="num">−0.87</td><td class="num">−1.09</td><td class="num">−1.02</td></tr><tr><td class="words">IF − IH　三月</td><td class="num">−0.48</td><td class="num">−0.80</td><td class="num">−1.21</td><td class="num">−1.80</td></tr><tr><td class="words">IM − IF　现货</td><td class="num">−1.53</td><td class="num">−1.94</td><td class="num">−1.06</td><td class="num">+3.07</td></tr><tr><td class="words">IM − IF　三月</td><td class="num">−1.36</td><td class="num">−1.93</td><td class="num">−0.95</td><td class="num">+4.57</td></tr><tr><td class="words">IM − IH　现货</td><td class="num">−1.94</td><td class="num">−2.81</td><td class="num">−2.15</td><td class="num">+2.05</td></tr><tr><td class="words">IM − IH　三月</td><td class="num">−1.84</td><td class="num">−2.73</td><td class="num">−2.16</td><td class="num">+2.77</td></tr></tbody></table></div><div class="note">用各自价格收益率相减，不直接用指数点数相减。三月期货 20 日由两腿展示收益相减，保留两位小数。</div>
+<p><strong>资金。</strong> 按代表性 ETF 份额变动乘收盘价估算，510050、510300、510500、512100 分别约 −1.25、+29.18、−7.03、−12.93 亿元。510300 增 7.335 亿份，512100 减 5.34 亿份。全市场基金样本没有同样覆盖，无法确认申赎方身份。两融最近完整日为 24 日，25 日共同样本不完整，不用作净买卖证据。</p>
+<p><strong>宏观。</strong> 25 日 DR007 从 1.2473% 到 1.3009%，R007 为 1.3973%，GC007 为 1.44%，跨年资金略紧。11 月制造业 PMI 49.4，大型 49.6、小型 47.8。11 月末社融存量同比 +7%，对实体人民币贷款余额 +4.5%，前 11 个月房地产投资同比 −22.1%。适度宽松政策有助于降低尾部风险，但尚未在小企业订单上形成全面扩张。周日工业利润若明显改善并在周一带动小盘广度修复，优先撤销空头计划。</p>
+<div class="src"><b>资料</b><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/market_breadth/trade_date=2026-12-25/part-dfd280a3da56dd1c4cc1.parquet" rel="noopener noreferrer" target="_blank">成分与成交<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/sector_rotation/trade_date=2026-12-25/part-7ed6f3ef07e242d88909.parquet" rel="noopener noreferrer" target="_blank">行业截面<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">分组交集与两融<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json" rel="noopener noreferrer" target="_blank">代表性ETF<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">资金面<span> ↗</span></a><a href="https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html" rel="noopener noreferrer" target="_blank">规模分项<span> ↗</span></a><a href="https://news.10jqka.com.cn/20261214/c682857456.shtml" rel="noopener noreferrer" target="_blank">信用数据<span> ↗</span></a><a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966081.html" rel="noopener noreferrer" target="_blank">房地产<span> ↗</span></a><a href="https://www.csrc.gov.cn/csrc/c100028/c7677394/content.shtml" rel="noopener noreferrer" target="_blank">政策表述<span> ↗</span></a></div>
+<h3>期货与基差</h3>
+<div class="roll numeric"><table><thead><tr><th>合约</th><th>收盘</th><th>收对收</th><th>成交手</th><th>持仓手</th><th>日增仓</th><th>基差点</th><th>简单年化</th></tr></thead><tbody><tr><td>IH2703</td><td class="num">2,706.4</td><td class="num">0.00%</td><td class="num">24,858</td><td class="num">56,961</td><td class="num">+2,862</td><td class="num">−45.30</td><td class="num">−7.15%</td></tr><tr><td>IH2701</td><td class="num">2,742.0</td><td class="num">−0.02%</td><td class="num">11,037</td><td class="num">22,207</td><td class="num">−19</td><td class="num">−9.70</td><td class="num">−6.13%</td></tr><tr><td>IF2703</td><td class="num">3,837.0</td><td class="num">−0.48%</td><td class="num">44,816</td><td class="num">150,770</td><td class="num">+4,433</td><td class="num">−65.84</td><td class="num">−7.33%</td></tr><tr><td>IF2701</td><td class="num">3,885.0</td><td class="num">−0.56%</td><td class="num">24,334</td><td class="num">64,469</td><td class="num">+2,282</td><td class="num">−17.84</td><td class="num">−7.94%</td></tr><tr><td>IC2703</td><td class="num">6,181.6</td><td class="num">−1.25%</td><td class="num">76,902</td><td class="num">150,389</td><td class="num">+5,099</td><td class="num">−136.17</td><td class="num">−9.37%</td></tr><tr><td>IC2701</td><td class="num">6,287.8</td><td class="num">−1.27%</td><td class="num">30,349</td><td class="num">62,974</td><td class="num">+2,343</td><td class="num">−29.97</td><td class="num">−8.25%</td></tr><tr><td>IM2703</td><td class="num">5,807.2</td><td class="num">−1.84%</td><td class="num">193,140</td><td class="num">264,488</td><td class="num">+18,956</td><td class="num">−123.28</td><td class="num">−9.03%</td></tr><tr><td>IM2701</td><td class="num">5,904.8</td><td class="num">−1.90%</td><td class="num">61,221</td><td class="num">115,544</td><td class="num">+5,235</td><td class="num">−25.68</td><td class="num">−7.53%</td></tr></tbody></table></div><div class="note">各品种三月为成交主力，一月为成交次主力兼近月。日收益用收对收，不混用前结算。简单年化为（期货 ÷ 现货 − 1）× 365 ÷ 剩余日历天数，一月 21 天，三月 84 天。</div><h4>完整期货曲线与三月减一月的变化</h4><div class="roll numeric"><table><thead><tr><th>品种</th><th>一月</th><th>二月</th><th>三月</th><th>六月</th><th>三减一</th><th>Δ 1 日</th><th>Δ 3 日</th><th>Δ 5 日</th><th>Δ 20 日</th></tr></thead><tbody><tr><td>IH</td><td class="num">2,742.0</td><td class="num">2,722.0</td><td class="num">2,706.4</td><td class="num">2,660.0</td><td class="num">−35.6</td><td class="num">+0.6</td><td class="num">+1.8</td><td class="num">+4.6</td><td class="num">+5.4</td></tr><tr><td>IF</td><td class="num">3,885.0</td><td class="num">3,860.0</td><td class="num">3,837.0</td><td class="num">3,758.8</td><td class="num">−48.0</td><td class="num">+3.4</td><td class="num">+7.2</td><td class="num">+4.6</td><td class="num">−2.8</td></tr><tr><td>IC</td><td class="num">6,287.8</td><td class="num">6,230.2</td><td class="num">6,181.6</td><td class="num">6,015.6</td><td class="num">−106.2</td><td class="num">+2.6</td><td class="num">−1.0</td><td class="num">+1.6</td><td class="num">+4.8</td></tr><tr><td>IM</td><td class="num">5,904.8</td><td class="num">5,854.8</td><td class="num">5,807.2</td><td class="num">5,643.0</td><td class="num">−97.6</td><td class="num">+5.2</td><td class="num">+11.6</td><td class="num">+13.0</td><td class="num">+16.6</td></tr></tbody></table></div>
+<p><strong>为什么不抢基差。</strong> 三月相对一月均为贴水，IM 三减一为 −97.60 点，五天收窄 13.00 点。与一月相比，空三月有更大的绝对贴水收敛风险，换来盘口和持仓集中。若相对价格不动，深贴水期货向现货回归会伤害空头。未计股息、融资、融券及冲击成本前，不把简单年化视作可赚的套利利差。</p>
+<details><summary>展开八份合约的 1、3、5、20 日价格、量仓与基差变化</summary><p>每格从上到下为收盘收益率、成交量变化 / 持仓变化（手）、基差变化（点）。成交量为两个交易日之差。</p><div class="roll numeric dense"><table><thead><tr><th>固定合约</th><th>1 日</th><th>3 日</th><th>5 日</th><th>20 日</th></tr></thead><tbody><tr><td>IH2703</td><td class="words"><b>0.00%</b><br/>+6,457 / +2,862<br/>+7.52</td><td class="words"><b>−0.32%</b><br/>+1,935 / +1,641<br/>+4.88</td><td class="words"><b>−0.73%</b><br/>+1,067 / +1,237<br/>+10.87</td><td class="words"><b>−2.47%</b><br/>+4,268 / +23,175<br/>+14.38</td></tr><tr><td>IH2701</td><td class="words"><b>−0.02%</b><br/>+642 / −19<br/>+6.92</td><td class="words"><b>−0.38%</b><br/>−627 / −456<br/>+3.08</td><td class="words"><b>−0.89%</b><br/>−3,703 / +1,446<br/>+6.27</td><td class="words"><b>−2.63%</b><br/>+6,972 / +18,337<br/>+8.98</td></tr><tr><td>IF2703</td><td class="words"><b>−0.48%</b><br/>+7,573 / +4,433<br/>+8.06</td><td class="words"><b>−1.12%</b><br/>−7,711 / −162<br/>+10.31</td><td class="words"><b>−1.95%</b><br/>−7,988 / +4,791<br/>+11.66</td><td class="words"><b>−4.27%</b><br/>−9,957 / +49,917<br/>−10.78</td></tr><tr><td>IF2701</td><td class="words"><b>−0.56%</b><br/>+1,300 / +2,282<br/>+4.66</td><td class="words"><b>−1.29%</b><br/>−2,918 / +383<br/>+3.11</td><td class="words"><b>−2.04%</b><br/>−8,333 / +1,450<br/>+7.06</td><td class="words"><b>−4.15%</b><br/>+13,444 / +52,661<br/>−7.98</td></tr><tr><td>IC2703</td><td class="words"><b>−1.25%</b><br/>+8,102 / +5,099<br/>+15.68</td><td class="words"><b>−2.50%</b><br/>−6,096 / +378<br/>+8.81</td><td class="words"><b>−2.20%</b><br/>−12,007 / −4,997<br/>+21.10</td><td class="words"><b>+0.45%</b><br/>+18,635 / +62,834<br/>+23.26</td></tr><tr><td>IC2701</td><td class="words"><b>−1.27%</b><br/>+6,565 / +2,343<br/>+13.08</td><td class="words"><b>−2.45%</b><br/>−6,280 / +115<br/>+9.81</td><td class="words"><b>−2.19%</b><br/>−12,013 / −2,066<br/>+19.50</td><td class="words"><b>+0.36%</b><br/>+20,636 / +54,026<br/>+18.46</td></tr><tr><td>IM2703</td><td class="words"><b>−1.84%</b><br/>+17,977 / +18,956<br/>+24.89</td><td class="words"><b>−3.05%</b><br/>−3,196 / +11,157<br/>+19.39</td><td class="words"><b>−2.90%</b><br/>−8,621 / +4,084<br/>+26.48</td><td class="words"><b>+0.30%</b><br/>+103,213 / +129,777<br/>+70.03</td></tr><tr><td>IM2701</td><td class="words"><b>−1.90%</b><br/>+2,325 / +5,235<br/>+19.69</td><td class="words"><b>−3.19%</b><br/>−6,932 / +1,150<br/>+7.79</td><td class="words"><b>−3.06%</b><br/>−21,689 / −5,900<br/>+13.48</td><td class="words"><b>+0.02%</b><br/>+41,420 / +98,886<br/>+53.43</td></tr></tbody></table></div></details>
+<h3>期权曲面与期货的交叉检查</h3>
+<div class="roll numeric group"><table><thead><tr><th>系列</th><th>ATM IV</th><th>RR25</th><th>合成远期</th><th>期货结算</th><th>远期减结算</th></tr></thead><tbody><tr><td>HO2701</td><td class="num">10.63%</td><td class="num">−0.10</td><td class="num">2,745.13</td><td class="num">2,745.4</td><td class="num">−0.27</td></tr><tr><td>HO2702</td><td class="num">11.54%</td><td class="num">−0.31</td><td class="num">2,724.54</td><td class="num">2,722.6</td><td class="num">+1.94</td></tr><tr><td>HO2703</td><td class="num">13.19%</td><td class="num">0.00</td><td class="num">2,710.95</td><td class="num">2,710.6</td><td class="num">+0.35</td></tr><tr><td>HO2706</td><td class="num">13.77%</td><td class="num">+0.88</td><td class="num">2,672.08</td><td class="num">2,664.0</td><td class="num">+8.08</td></tr><tr><td>IO2701</td><td class="num">14.76%</td><td class="num">−0.61</td><td class="num">3,890.19</td><td class="num">3,892.8</td><td class="num">−2.61</td></tr><tr><td>IO2702</td><td class="num">15.09%</td><td class="num">−0.43</td><td class="num">3,866.98</td><td class="num">3,867.0</td><td class="num">−0.02</td></tr><tr><td>IO2703</td><td class="num">16.33%</td><td class="num">−0.49</td><td class="num">3,845.67</td><td class="num">3,842.8</td><td class="num">+2.87</td></tr><tr><td>IO2706</td><td class="num">17.04%</td><td class="num">0.00</td><td class="num">3,774.87</td><td class="num">3,763.0</td><td class="num">+11.87</td></tr><tr><td>MO2701</td><td class="num">30.28%</td><td class="num">−5.14</td><td class="num">5,911.92</td><td class="num">5,909.6</td><td class="num">+2.32</td></tr><tr><td>MO2702</td><td class="num">27.78%</td><td class="num">−4.55</td><td class="num">5,861.83</td><td class="num">5,857.0</td><td class="num">+4.83</td></tr><tr><td>MO2703</td><td class="num">27.59%</td><td class="num">−4.48</td><td class="num">5,817.00</td><td class="num">5,806.6</td><td class="num">+10.40</td></tr><tr><td>MO2706</td><td class="num">27.59%</td><td class="num">−3.48</td><td class="num">5,653.28</td><td class="num">5,639.4</td><td class="num">+13.88</td></tr></tbody></table></div>
+<p>以 1 月为例，期权合成远期与同月期货结算差分别约 −0.27、−2.61、+2.32 点。收盘口径与结算口径不能混用。合成远期来自认购认沽平价估计，未逐腿同时锁定买卖价。<strong>无确定套利。</strong></p>
+<div class="roll numeric"><table><thead><tr><th>一月期权</th><th>ATM %</th><th>RV5 %</th><th>RV20 %</th><th>IV−RV20</th><th>RR25</th><th>BF25</th><th>成交PCR</th><th>持仓PCR</th></tr></thead><tbody><tr><td>HO2701</td><td class="num">10.63</td><td class="num">3.68</td><td class="num">5.07</td><td class="num">+5.56</td><td class="num">−0.10</td><td class="num">+0.43</td><td class="num">0.58</td><td class="num">0.62</td></tr><tr><td>IO2701</td><td class="num">14.76</td><td class="num">5.92</td><td class="num">9.12</td><td class="num">+5.64</td><td class="num">−0.61</td><td class="num">+0.67</td><td class="num">0.61</td><td class="num">0.58</td></tr><tr><td>MO2701</td><td class="num">30.28</td><td class="num">33.51</td><td class="num">32.14</td><td class="num">−1.86</td><td class="num">−5.14</td><td class="num">+0.95</td><td class="num">0.96</td><td class="num">0.69</td></tr></tbody></table></div><div class="note">实现波动 RV 用现货日对数收益样本标准差 × √252。IV 优先用中金所结算价，缺失时回退收盘。RR25 为认购减认沽，BF25 为两翼均值减平值。海外偏度在正文按认沽减认购描述。</div>
+<p><strong>怎么选结构。</strong> MO 一月比三月贵约 2.69 个波动率点，但一月 ATM 比中证 1000 近 20 日实现波动低约 1.86 个点。上涨的是下行偏度，不能由此判断所有波动率都贵。HO 一月 IV 低至 10.63%，相对 5.07% 的 20 日实现波动仍有显著溢价。IO 也类似。因此不选无差别双买，不裸卖 MO 前月 Gamma。日历或对角价差要承担近月暴跌和偏度变化，蝶式则要押中窄终点，均逊于本期的单一认沽价差。</p>
+<h4>固定到期的 1、3、5、20 日变化</h4><div class="note">IV 水平为百分数，变化为波动率点。PCR 是认沽除认购。最后一行直接列各观察日的峰值行权价，其余历史列均为相对当日的变化，即当前减历史。</div><details><summary>HO2701　上证 50 · 波动率、两翼与持仓</summary><div class="roll numeric"><table><thead><tr><th>指标</th><th>当前</th><th>1 日</th><th>3 日</th><th>5 日</th><th>20 日</th></tr></thead><tbody><tr><td>ATM IV</td><td class="num">10.633</td><td class="num">−0.125</td><td class="num">−1.155</td><td class="num">−1.425</td><td class="num">−7.174</td></tr><tr><td class="words">25Δ Call IV</td><td class="num">11.008</td><td class="num">−0.278</td><td class="num">−0.671</td><td class="num">−0.767</td><td class="num">−7.493</td></tr><tr><td class="words">25Δ Put IV</td><td class="num">11.112</td><td class="num">−0.146</td><td class="num">−1.026</td><td class="num">−1.715</td><td class="num">−6.793</td></tr><tr><td class="words">10Δ Call IV</td><td class="num">12.137</td><td class="num">−0.244</td><td class="num">−1.218</td><td class="num">−1.045</td><td class="num">−8.606</td></tr><tr><td class="words">10Δ Put IV</td><td class="num">12.377</td><td class="num">+0.321</td><td class="num">−0.554</td><td class="num">−1.591</td><td class="num">−6.751</td></tr><tr><td>RR25</td><td class="num">−0.104</td><td class="num">−0.132</td><td class="num">+0.356</td><td class="num">+0.948</td><td class="num">−0.699</td></tr><tr><td>BF25</td><td class="num">0.427</td><td class="num">−0.086</td><td class="num">+0.307</td><td class="num">+0.185</td><td class="num">+0.031</td></tr><tr><td>成交 PCR</td><td class="num">0.577</td><td class="num">+0.002</td><td class="num">−0.024</td><td class="num">−0.066</td><td class="num">−0.003</td></tr><tr><td>持仓 PCR</td><td class="num">0.625</td><td class="num">+0.005</td><td class="num">−0.049</td><td class="num">−0.106</td><td class="num">−0.425</td></tr><tr><td>成交量（张）</td><td class="num">17,715</td><td class="num">+2,411</td><td class="num">+999</td><td class="num">+6,354</td><td class="num">+11,654</td></tr><tr><td>持仓（张）</td><td class="num">35,922</td><td class="num">+516</td><td class="num">+4,098</td><td class="num">+9,111</td><td class="num">+29,074</td></tr><tr><td class="words">绝对 Gamma 峰值</td><td class="num">2,750</td><td class="num">2,750</td><td class="num">2,800</td><td class="num">2,800</td><td class="num">2,800</td></tr></tbody></table></div></details><details><summary>IO2701　沪深 300 · 波动率、两翼与持仓</summary><div class="roll numeric"><table><thead><tr><th>指标</th><th>当前</th><th>1 日</th><th>3 日</th><th>5 日</th><th>20 日</th></tr></thead><tbody><tr><td>ATM IV</td><td class="num">14.759</td><td class="num">−0.307</td><td class="num">−0.783</td><td class="num">−1.265</td><td class="num">−7.181</td></tr><tr><td class="words">25Δ Call IV</td><td class="num">15.125</td><td class="num">−0.126</td><td class="num">−0.524</td><td class="num">−0.964</td><td class="num">−8.397</td></tr><tr><td class="words">25Δ Put IV</td><td class="num">15.732</td><td class="num">−0.099</td><td class="num">−0.616</td><td class="num">−1.099</td><td class="num">−5.948</td></tr><tr><td class="words">10Δ Call IV</td><td class="num">16.255</td><td class="num">−0.029</td><td class="num">−0.263</td><td class="num">−1.547</td><td class="num">−10.401</td></tr><tr><td class="words">10Δ Put IV</td><td class="num">17.481</td><td class="num">−0.681</td><td class="num">−1.328</td><td class="num">−1.651</td><td class="num">−5.312</td></tr><tr><td>RR25</td><td class="num">−0.607</td><td class="num">−0.027</td><td class="num">+0.092</td><td class="num">+0.135</td><td class="num">−2.449</td></tr><tr><td>BF25</td><td class="num">0.669</td><td class="num">+0.194</td><td class="num">+0.213</td><td class="num">+0.233</td><td class="num">+0.008</td></tr><tr><td>成交 PCR</td><td class="num">0.610</td><td class="num">+0.030</td><td class="num">−0.102</td><td class="num">−0.027</td><td class="num">+0.039</td></tr><tr><td>持仓 PCR</td><td class="num">0.579</td><td class="num">−0.016</td><td class="num">−0.046</td><td class="num">−0.083</td><td class="num">−0.357</td></tr><tr><td>成交量（张）</td><td class="num">54,300</td><td class="num">+12,140</td><td class="num">−4,871</td><td class="num">+9,142</td><td class="num">+31,253</td></tr><tr><td>持仓（张）</td><td class="num">101,482</td><td class="num">+1,252</td><td class="num">+9,924</td><td class="num">+27,407</td><td class="num">+82,408</td></tr><tr><td class="words">绝对 Gamma 峰值</td><td class="num">4,000</td><td class="num">4,000</td><td class="num">4,000</td><td class="num">4,000</td><td class="num">4,000</td></tr></tbody></table></div></details><details open=""><summary>MO2701　中证 1000 · 波动率、两翼与持仓</summary><div class="roll numeric"><table><thead><tr><th>指标</th><th>当前</th><th>1 日</th><th>3 日</th><th>5 日</th><th>20 日</th></tr></thead><tbody><tr><td>ATM IV</td><td class="num">30.279</td><td class="num">+0.637</td><td class="num">+1.574</td><td class="num">+0.823</td><td class="num">−12.236</td></tr><tr><td class="words">25Δ Call IV</td><td class="num">28.661</td><td class="num">+0.237</td><td class="num">+0.891</td><td class="num">−0.013</td><td class="num">−15.426</td></tr><tr><td class="words">25Δ Put IV</td><td class="num">33.805</td><td class="num">+1.132</td><td class="num">+2.962</td><td class="num">+2.230</td><td class="num">+0.420</td></tr><tr><td class="words">10Δ Call IV</td><td class="num">29.869</td><td class="num">+0.818</td><td class="num">+1.989</td><td class="num">+0.474</td><td class="num">−15.326</td></tr><tr><td class="words">10Δ Put IV</td><td class="num">37.980</td><td class="num">+1.768</td><td class="num">+3.727</td><td class="num">+2.325</td><td class="num">−4.454</td></tr><tr><td>RR25</td><td class="num">−5.144</td><td class="num">−0.895</td><td class="num">−2.070</td><td class="num">−2.243</td><td class="num">−15.846</td></tr><tr><td>BF25</td><td class="num">0.955</td><td class="num">+0.047</td><td class="num">+0.353</td><td class="num">+0.285</td><td class="num">+4.734</td></tr><tr><td>成交 PCR</td><td class="num">0.965</td><td class="num">+0.082</td><td class="num">+0.095</td><td class="num">+0.224</td><td class="num">+0.347</td></tr><tr><td>持仓 PCR</td><td class="num">0.691</td><td class="num">−0.046</td><td class="num">−0.111</td><td class="num">−0.162</td><td class="num">−0.171</td></tr><tr><td>成交量（张）</td><td class="num">299,842</td><td class="num">+63,395</td><td class="num">+42,018</td><td class="num">+81,002</td><td class="num">+236,618</td></tr><tr><td>持仓（张）</td><td class="num">204,310</td><td class="num">+13,420</td><td class="num">+35,619</td><td class="num">+54,652</td><td class="num">+161,738</td></tr><tr><td class="words">绝对 Gamma 峰值</td><td class="num">6,200</td><td class="num">6,200</td><td class="num">6,200</td><td class="num">6,200</td><td class="num">5,500</td></tr></tbody></table></div></details>
+<p><strong>数据边界。</strong> 1、3、5、20 个交易日对照日为 12 月 24、22、18 日和 11 月 27 日。固定合约有利于排除换月，但初期合约流动性与剩余期限不同。11 月 27 日 MO2701 的结算曲面 ATM 约 42.52%、RR25 约 +10.70，Wind 收盘口径约 35.54%、+1.26。20 日跳变受早期点位和计算口径影响，保留以供检查，决策主要看 1、3、5 日。无符号 Gamma 峰值指按持仓加权的绝对集中行权价，不能推出做市商的买卖方向。</p>
+<h4>ETF 期权 · 近月为 2027 年 1 月 27 日</h4><div class="roll numeric"><table><thead><tr><th>标的</th><th>一 / 二 / 三 / 六月 ATM IV %</th><th>RV20 %</th><th>近月RR25</th><th>PCR 量 / 仓</th><th>成交 / 持仓</th><th>绝对Gamma</th></tr></thead><tbody><tr><td class="num">510050</td><td class="words">10.54 / 12.00 / 13.69 / 14.47</td><td class="num">7.86</td><td class="num">−0.58</td><td class="num">0.82 / 0.93</td><td class="num">328,099 / 697,036</td><td class="num">16.61</td></tr><tr><td class="num">510300</td><td class="words">14.87 / 15.74 / 16.63 / 17.17</td><td class="num">7.90</td><td class="num">—</td><td class="num">0.81 / 0.89</td><td class="num">286,065 / 555,582</td><td class="num">13.25</td></tr><tr><td class="num">159919</td><td class="words">14.46 / 15.64 / 16.73 / 16.28</td><td class="num">8.29</td><td class="num">−0.85</td><td class="num">0.51 / 0.59</td><td class="num">31,669 / 51,820</td><td class="num">1.11</td></tr><tr><td class="num">510500</td><td class="words">26.56 / 27.29 / 27.04 / 26.84</td><td class="num">23.15</td><td class="num">−2.56</td><td class="num">0.96 / 0.95</td><td class="num">774,275 / 636,224</td><td class="num">13.77</td></tr></tbody></table></div>
+<p>ETF 行权价和到期安排与中金所不同，交易量、持仓单位为张，Gamma 为引擎按标的变动 1% 计算的已观察绝对规模，亿元。510300 近月 RR25 缺数，未用深市 300ETF 代填。单看 ETF 的较低报价，不能推断 1 月中旬事件保险更便宜。临近到期 Gamma 对价格更敏感，较远到期通常承担更高的 Vega。</p>
+<div class="src"><b>资料</b><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json" rel="noopener noreferrer" target="_blank">中金所兼容快照<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/latest.json" rel="noopener noreferrer" target="_blank">分执行价明细<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json" rel="noopener noreferrer" target="_blank">期权历史<span> ↗</span></a><a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/index_derivatives/radar_history.json" rel="noopener noreferrer" target="_blank">Wind历史<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet" rel="noopener noreferrer" target="_blank">ETF期限<span> ↗</span></a><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet" rel="noopener noreferrer" target="_blank">ETF逐合约<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json" rel="noopener noreferrer" target="_blank">12月24日<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-22.json" rel="noopener noreferrer" target="_blank">12月22日<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-18.json" rel="noopener noreferrer" target="_blank">12月18日<span> ↗</span></a><a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-11-27.json" rel="noopener noreferrer" target="_blank">11月27日<span> ↗</span></a></div>
+</div><div class="doc chapter" data-section="9"><h2><span>09</span>未来 24 小时和七天</h2>
+<p>全部使用北京时间。窗口为 12 月 26 日 10:03 至 2027 年 1 月 2 日 10:03。事件时刻按公布日程换算，未定时的消息单列。调整方向指研究计划。</p>
+<div class="roll prose"><table>
+<thead>
+<tr>
+<th>北京时间</th>
+<th>事件</th>
+<th>仓位处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td class="words">未来 24 小时，滚动</td>
+<td class="words">海湾油轮及也门港口后续、芯片法案签署与实施范围</td>
+<td class="words">仅跟踪官方警报、装载和许可文本，保留有限损失的备选结构</td>
+</tr>
+<tr>
+<td class="words">12/27 周日 09:30</td>
+<td class="words">中国 1–11 月规上工业企业利润</td>
+<td class="words">关注制造业利润改善是否扩散。若广度随之恢复，下调空 IM 的预算</td>
+</tr>
+<tr>
+<td class="words">12/28 周一 07:00</td>
+<td class="words">纽约周日傍晚，CME 能源期货常规重开</td>
+<td class="words">先看三月与二三月月差，延后至少 30 分钟，不追跳空</td>
+</tr>
+<tr>
+<td class="num">12/28 07:50</td>
+<td class="words">日本央行 12 月 17–18 日会议意见摘要</td>
+<td class="words">若日元急升，削减重复的高波动资产风险，避免被动追价</td>
+</tr>
+<tr>
+<td class="words">12/28 盘前至 10:15</td>
+<td class="words">国内公开市场操作、沪深开盘及第一段回测</td>
+<td class="notes">看 DR007 和成交广度。09:30 起观察，10:00 后才给首笔试仓</td>
+</tr>
+<tr>
+<td class="words">12/28 21:30、22:30、23:30</td>
+<td class="words">美国商品贸易初值、美股开盘、达拉斯联储制造业</td>
+<td class="words">核对 SOXX 与 IGV 是否延续分化</td>
+</tr>
+<tr>
+<td class="words">12/29 周二 00:30、02:00</td>
+<td class="words">美债 2 年 690 亿、5 年 700 亿美元拍卖</td>
+<td class="words">同看尾差、投标倍数与实际利率，长久期组合不预加仓</td>
+</tr>
+<tr>
+<td class="num">12/29 22:00</td>
+<td class="words">美国 FHFA、Case-Shiller 房价</td>
+<td class="words">只在利率同步重定价时调整黄金和科技仓位</td>
+</tr>
+<tr>
+<td class="words">12/30 周三 02:00</td>
+<td class="words">美债 7 年 440 亿美元拍卖</td>
+<td class="words">判断中段供给影响，先降低无保护的利率 Delta</td>
+</tr>
+<tr>
+<td class="words">12/30 22:45、23:30</td>
+<td class="words">芝加哥 PMI、EIA 周度石油库存常规发布时间</td>
+<td class="words">原油看原油和成品油是否继续同增，若月差转弱，减仓或退出</td>
+</tr>
+<tr>
+<td class="words">12/31 周四 03:00</td>
+<td class="words">美联储 12 月议息纪要</td>
+<td class="words">已有高再加息定价。若实际利率上冲且美元走强，暂停黄金多头</td>
+</tr>
+<tr>
+<td class="words">12/31 09:30、午间、日收前</td>
+<td class="words">中国 12 月 PMI、港股半日市、A 股年末交易</td>
+<td class="notes">PMI 看大小企业差。中国主题 14:45 前平掉。上期所及能源中心当晚无夜盘</td>
+</tr>
+<tr>
+<td class="num">12/31 21:30</td>
+<td>美国初请失业金</td>
+<td class="words">不为单周数据追买短期限 Vega</td>
+</tr>
+<tr>
+<td>1/1 周五</td>
+<td>内地、美国元旦休市</td>
+<td class="words">假期只保留已经限定亏损且能承受全额损失的价差</td>
+</tr>
+</tbody></table></div>
+<p>窗口内未核到美国非农、CPI、PPI、PCE、ISM 或零售销售的正式公布，也未核到新的美联储议息决定、确定改变判断的官员讲话、主要 AI 龙头定期财报、OPEC+ 定时增减产决定，或中国 CPI、PPI、社融信贷和新一轮重大政策会议的明确发布时间。临时政策以发布为准。下一组到期在窗口外，股指 2701 合约按日历为 2027 年 1 月 15 日，主要 ETF 期权为 1 月 27 日，以交易所最终日历为准。</p>
+<div class="src"><b>资料</b><a href="https://www.stats.gov.cn/sj/fbrc/bnxxfb/" rel="noopener noreferrer" target="_blank">统计局日程<span> ↗</span></a><a href="https://www.stats.gov.cn/sj/" rel="noopener noreferrer" target="_blank">统计局预告<span> ↗</span></a><a href="https://www.boj.or.jp/en/about/calendar" rel="noopener noreferrer" target="_blank">日本央行排期<span> ↗</span></a><a href="https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil/specs/options" rel="noopener noreferrer" target="_blank">CME时段<span> ↗</span></a><a href="https://www.wrightson.com/category/federal-reserve" rel="noopener noreferrer" target="_blank">2年与5年<span> ↗</span></a><a href="https://helious.io/auctions" rel="noopener noreferrer" target="_blank">7年拍卖<span> ↗</span></a><a href="https://financeintime.com/news/2026/12/25/the-last-week-of-2026-brings-183-billion-of-note-sales-and-the-fed-s-minutes" rel="noopener noreferrer" target="_blank">发行总额<span> ↗</span></a><a href="https://www.federalreserve.gov/newsevents/2026-december.htm" rel="noopener noreferrer" target="_blank">美联储<span> ↗</span></a><a href="https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-23-26.pdf#page=8" rel="noopener noreferrer" target="_blank">美国数据<span> ↗</span></a><a href="https://www.eia.gov/petroleum/supply/weekly/schedule.php" rel="noopener noreferrer" target="_blank">EIA周报<span> ↗</span></a><a href="https://www.marketbeat.com/earnings/next-week/" rel="noopener noreferrer" target="_blank">业绩日程<span> ↗</span></a><a href="https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/MO_DT_247_26_c.pdf#page=2" rel="noopener noreferrer" target="_blank">港交所<span> ↗</span></a><a href="https://www.sse.com.cn/disclosure/dealinstruc/closed/" rel="noopener noreferrer" target="_blank">上交所<span> ↗</span></a><a href="https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834540.html" rel="noopener noreferrer" target="_blank">能源中心<span> ↗</span></a><a href="https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&amp;lid=SGENCGGCGMITLForeignExchange" rel="noopener noreferrer" target="_blank">美股假期<span> ↗</span></a></div>
+<h3>合并预算与可核验记录</h3>
+<p>单一试仓风险范围为净值 0.25%–0.75%，确认后单一交易 0.75%–1.50%，同一高确信主题合计不超过 2.5%–3.0%。本次更看重周末跳空，示例按中国 0.50%、原油 0.25%、SOXX 0.25% 预留整笔试仓风险，半份指各自预算的一半。触发后确认仓总额分别最多 0.75%、0.75%、0.75%，上调前需要重新核价。两笔股票交易都偏空高波动资产。若油价上行压制估值，三笔按共同压力合计最多 2.25%。黄金组合若也做，先腾出额度，同一情景总风险不超过 2.5%。</p>
+<p>期权按可损失的全部净支出计，股指双腿和微型黄金按跳空情景计且仍可能穿透。按下单时汇率换成同一币种，扣掉已有同向敞口。若一组超预算、组合价不可见或无法维持覆盖关系，直接跳过。没有使用你的具体账户净值，也不假定任何旧仓仍在。</p>
+<div class="record"><h4>版本记录　/　为什么这次仍是九月的晚报</h4><p>报告使用 <a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/prompts/radar_evening.md" rel="noopener noreferrer" target="_blank">9 月 5 日发布时的晚版 Prompt<span> ↗</span></a>，对应归档提交 bdc543f。与 <a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/26ed7bbea986f0d76e840fe0c9029bc23aa1ae48/prompts/radar_evening.md" rel="noopener noreferrer" target="_blank">8 月 28 日版本<span> ↗</span></a> 逐字相同。<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/reports/2026/09/2026-09-05_evening.md" rel="noopener noreferrer" target="_blank">9 月 5 日晚报<span> ↗</span></a> 把多 IH、空 IM 排在第一，96 分，近月配比为 12 比 7。今天重算用三月 10 比 7。<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/commit/65e7be8c6fcd1fe4dd5192e6c5e534c21157a793" rel="noopener noreferrer" target="_blank">9 月 6 日同步的新版本<span> ↗</span></a> 没有用于本次判断。</p><p>当晚归档未绑定调度器运行时提示词的全文或校验值，能验证的是当时 GitHub 文件。按用户本次要求即时试跑，保留十个研究部分，跳过自动发布。未修改任何 GitHub 文件、定时任务或正式归档。</p><p>取数固定在北京时间 2026 年 12 月 26 日 10:03 前公开的资料。中国数据固定于权益 829da49、商品 a88f058、期权 7da8736，比较基准为 GPT 仓 421e0c6。美股休市、跨市场收盘不同步。链接中的动态页面以后可能变化，文内已保留本次读数。估值情景用欧式期权近似，未收到可跨市同步成交的完整期权盘口。模型分为主观判断，未经回测校准。</p></div>
+</div><div class="doc chapter" data-section="10"><h2><span>10</span>今日行动清单</h2>
+<p><strong>A　立即建立</strong>　周六无新增仓位。留出风险预算，先看周日工业利润和周一重开。</p><p><strong>B　只设条件</strong>　先看原油三月能否守住 81，再看 IH 对 IM 的回撤反转，晚间等 SOXX 在 143.13–143.83 反弹失败。</p><p><strong>C　继续观察</strong>　六月金能否站上 3,738 且美债长端不降，三场拍卖是否共同指向供给压力。</p><p><strong>D　避免或退出</strong>　撤掉旧郑棉计划。不追低开 IM，不同时叠加两腿期货和 MO，不把美股假期低波动当便宜保险。</p>
+</div></article><article class="card b" data-book="b"><div class="sectionHead"><strong class="edition">Max 新会话</strong><button data-jump="b/all" class="cross">本版全文</button></div><div class="doc chapter" data-section="1"><h1>全球跨资产高风险机会雷达｜晚间版 · 周末</h1>
+<p><strong>2026 年 12 月 26 日星期六，北京时间 10:03。今天没有值得立即开仓的机会。</strong> 下周有两笔值得冒险的条件交易。先看油轮风险有没有传到 WTI 近月，再看稳市信号能否修复中证 1000 的市场宽度。前者考虑微型原油看涨价差，后者只在反弹失守后买入 MO 看跌价差。合计首笔最多损失净值 0.65%。未确认有在手仓位，按空仓评估新增风险。</p>
+<p><strong>先核前序。</strong> 相对<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/latest/global.md" rel="noopener noreferrer" target="_blank">今早 07:21 版</a>，中国股指和美国市场均无新成交。保留反弹失败时偏空小盘的判断，撤下裸空 IM 的方案。把稳市政策和周末能源运输威胁一起纳入跳空压力测试。相对<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/reports/2026/12/25/20261225T170945%2B0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md" rel="noopener noreferrer" target="_blank">昨日 16:38 版</a>，郑棉 CF705 在 25 日夜间（归属 28 日交易日）开 14510、最高 14540、低 14435、末值 14520 元/吨，开盘即低于撤销线 14555，也没到 14810，旧单到此结束。<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">夜盘汇总</a> <a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json" rel="noopener noreferrer" target="_blank">明细</a> <a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/reports/2026/09/2026-09-05_evening.md" rel="noopener noreferrer" target="_blank">9 月 5 日晚报</a>的大盘相对强势可重验，9 月合约、非农情景与当时金价锚均已过期。</p>
+<h2>一、今日一句话结论</h2>
+<p><strong>混合状态。美股走强、波动率回落，海运风险却上升，A 股小盘普跌而 IM 贴水收窄。先等油价确认，MO 沽差只等反弹失败。</strong></p>
+</div><div class="doc chapter" data-section="2"><h2>二、隔夜／国内市场仪表盘</h2>
+<p>表内为已发生的价格和模型读数，信号栏为判断。日期按交易地，日、周变化依次对上一完整交易日和一周前同日，特殊基准另注。美股 24 日美东 13 时早收，25 日圣诞休市，能源和贵金属采用 24 日结算。无 26 日欧美实时价格。<a href="https://stockanalysis.com/etf/qqq/history/" rel="noopener noreferrer" target="_blank">美股日线</a> <a href="https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/christmas-holiday-settlement-times-2026.pdf#page=1" rel="noopener noreferrer" target="_blank">CME 假日安排</a> WindPy 历史核价表 <a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/cross_asset/trade_date=2026-12-24/part-16d819594a2d9f896c7a.parquet" rel="noopener noreferrer" target="_blank">权益仓跨资产原件</a></p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>市场</th>
+<th style="text-align:right">最新</th>
+<th style="text-align:right">单日</th>
+<th style="text-align:right">一周</th>
+<th>当前信号</th>
+<th>数据日与属性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="words">美国 2 年 / 5 年</td>
+<td class="num">4.85% / 4.86%</td>
+<td class="words">−1 / −1 bp</td>
+<td class="words">+4 / +4 bp</td>
+<td class="words">短中段仅差 1 bp</td>
+<td class="words">12/24，财政部名义曲线</td>
+</tr>
+<tr>
+<td class="words">美国 10 年 / 30 年</td>
+<td class="num">5.04% / 5.43%</td>
+<td class="words">+1 / +1 bp</td>
+<td class="words">+5 / +5 bp</td>
+<td>长端走弱</td>
+<td>同上</td>
+</tr>
+<tr>
+<td class="words">10 减 2 / 30 减 2 / 30 减 5 年</td>
+<td class="words">19 / 58 / 57 bp</td>
+<td>各 +2 bp</td>
+<td>各 +1 bp</td>
+<td>日内陡化，周变化小</td>
+<td class="words">12/24，曲线相减</td>
+</tr>
+<tr>
+<td class="words">5 / 10 / 30 年实际利率</td>
+<td class="words">2.70% / 2.87% / 3.27%</td>
+<td>各 +1 bp</td>
+<td class="words">−1 / +1 / +3 bp</td>
+<td>高贴现率仍压久期</td>
+<td class="words">12/24，TIPS 实际曲线</td>
+</tr>
+<tr>
+<td class="words">5 / 10 / 30 年 BEI 代理</td>
+<td class="words">2.16% / 2.17% / 2.16%</td>
+<td class="words">−2 / 0 / 0 bp</td>
+<td class="words">+5 / +4 / +2 bp</td>
+<td class="words">一周短端通胀补偿升得更多</td>
+<td class="words">12/24，名义减实际</td>
+</tr>
+<tr>
+<td>美元指数 DXY</td>
+<td class="num">106.1144</td>
+<td class="num">−0.20%</td>
+<td class="num">+0.05%</td>
+<td>长端升、美元日跌</td>
+<td class="words">12/24，Wind 收盘</td>
+</tr>
+<tr>
+<td class="words">EUR/USD、USD/JPY</td>
+<td class="words">1.0710、161.82</td>
+<td class="words">+0.22%、−0.06%</td>
+<td class="words">−0.13%、+0.42%</td>
+<td>日元加息后一周仍弱</td>
+<td class="words">12/25，东京 17 时即北京 16 时中点</td>
+</tr>
+<tr>
+<td>USD/CNH</td>
+<td class="num">6.6809</td>
+<td class="num">−0.42%</td>
+<td class="num">−0.48%</td>
+<td class="words">离岸人民币强于 A 股</td>
+<td class="words">12/24，Wind 日线</td>
+</tr>
+<tr>
+<td class="words">纳斯达克综合 / QQQ</td>
+<td class="num">25187.15 / 680.84</td>
+<td class="num">+0.63% / +0.53%</td>
+<td class="num">+3.14% / +2.02%</td>
+<td>指数修复</td>
+<td class="words">12/24，指数及 ETF 常规收盘</td>
+</tr>
+<tr>
+<td class="words">SOXX / SMH</td>
+<td class="num">141.76 / 448.65</td>
+<td class="num">−0.96% / −0.67%</td>
+<td class="num">−4.72% / −4.19%</td>
+<td>两种芯片组合均掉队</td>
+<td class="words">12/24，ETF 收盘</td>
+</tr>
+<tr>
+<td class="words">软件 IGV / 长债 TLT</td>
+<td class="num">104.87 / 79.67</td>
+<td class="num">+1.25% / −0.28%</td>
+<td class="num">+3.63% / −1.13%</td>
+<td class="words">软件强势不能靠债券反弹解释</td>
+<td class="words">12/24，ETF 收盘</td>
+</tr>
+<tr>
+<td class="words">WTI / Brent 2027 年 2 月</td>
+<td class="words">80.93 / 90.80 美元/桶</td>
+<td class="words">−0.36 / +0.15 美元</td>
+<td class="words">+0.02 / +1.14 美元</td>
+<td class="words">跨区价差 9.87 美元</td>
+<td class="words">12/24，固定月结算</td>
+</tr>
+<tr>
+<td class="words">现货金 XAU/USD</td>
+<td class="words">3639.72 美元/盎司</td>
+<td class="num">+0.45%</td>
+<td class="num">−1.50%</td>
+<td>美元回落有帮助</td>
+<td class="words">12/24，场外日线参考</td>
+</tr>
+<tr>
+<td class="words">COMEX 金 2027 年 2 月</td>
+<td class="words">3646.70 美元/盎司</td>
+<td>+28.10 美元</td>
+<td>−87.90 美元</td>
+<td>周跌 2.35%</td>
+<td class="words">12/24，Wind 与 CME 活跃月结算</td>
+</tr>
+<tr>
+<td class="words">VIX / MOVE</td>
+<td class="num">14.82 / 82.73</td>
+<td class="words">−0.86 / −2.32 点</td>
+<td class="words">−5.56 / −5.11 点</td>
+<td>避险成本同时降</td>
+<td class="words">12/24，指数收盘</td>
+</tr>
+<tr>
+<td class="words">油 ETF 波动率 OVX / 金 ETF 波动率 GVZ</td>
+<td class="num">36.79 / 25.59</td>
+<td class="words">−1.25 / −1.37 点</td>
+<td class="words">−3.51 / −2.06 点</td>
+<td class="words">周末前两类保险均降价</td>
+<td class="words">12/24，Wind 指数收盘</td>
+</tr>
+<tr>
+<td class="words">美国高收益债 OAS</td>
+<td>355 bp</td>
+<td>−3 bp</td>
+<td>−34 bp</td>
+<td class="words">信用风险溢价仍在收缩</td>
+<td class="words">12/23，ICE/FRED，对 22、16 日</td>
+</tr>
+<tr>
+<td>日经 225</td>
+<td class="num">60245.04</td>
+<td class="num">−0.61%</td>
+<td class="num">−0.39%</td>
+<td>亚洲未同步</td>
+<td class="words"><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/cross_asset/trade_date=2026-12-25/part-5e5a355ca849eb418f64.parquet" rel="noopener noreferrer" target="_blank">12/25 东京收盘</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>报价核对。</strong> <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" rel="noopener noreferrer" target="_blank">美国财政部名义</a>与<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=11&amp;type=daily_treasury_real_yield_curve" rel="noopener noreferrer" target="_blank">实际曲线</a>取 17、23、24 日行。<a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261225.pdf#page=1" rel="noopener noreferrer" target="_blank">欧洲与日元汇率</a>用日银买卖价均值，对<a href="https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261224.pdf#page=1" rel="noopener noreferrer" target="_blank">24 日</a>及<a href="https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261218.pdf#page=1" rel="noopener noreferrer" target="_blank">18 日</a>，25 日美元兑日元双边 161.75–161.89，点差远大于 24 日的 0.02。美元指数另见<a href="https://www.xinhuanet.com/fortune/20261225/8927c2c3e6054eb287b21b9e28ee59e2/c.html" rel="noopener noreferrer" target="_blank">新华社纽约尾市 106.091</a>，<a href="https://www.investing.com/currencies/usd-cnh-historical-data" rel="noopener noreferrer" target="_blank">离岸人民币另一供应商</a>为 6.6814，不混算变化。ETF 使用未经分红复权的<a href="https://stockanalysis.com/etf/qqq/history/" rel="noopener noreferrer" target="_blank">QQQ</a>、<a href="https://stockanalysis.com/etf/soxx/history/" rel="noopener noreferrer" target="_blank">SOXX</a>、<a href="https://stockanalysis.com/etf/igv/history/" rel="noopener noreferrer" target="_blank">IGV</a>、<a href="https://stockanalysis.com/etf/tlt/history/" rel="noopener noreferrer" target="_blank">TLT</a>收盘价，SMH 用 Wind。风险值核对<a href="https://www.cboe.com/tradable-products/vix/?trk=article-ssr-frontend-pulse_little-text-block" rel="noopener noreferrer" target="_blank">Cboe</a>、<a href="https://www.eoddata.com/stockquote/INDEX/MOVE.htm?e=INDEX&amp;s=MOVE" rel="noopener noreferrer" target="_blank">MOVE</a>、<a href="https://fred.stlouisfed.org/data/BAMLH0A0HYM2" rel="noopener noreferrer" target="_blank">FRED 信用</a>、<a href="https://fred.stlouisfed.org/graph/?g=lfjA" rel="noopener noreferrer" target="_blank">原油波动率</a>和<a href="https://fred.stlouisfed.org/graph/?f_link_type=f_linkinlinenote&amp;g=mYIG" rel="noopener noreferrer" target="_blank">黄金波动率</a>，FRED 若停在 23 日，24 日以 Wind 为准。</p>
+<p><a href="https://static.cdsb.com/micropub/Articles/202612/357b14b6fa947d5b4182f025868ad3ca.html" rel="noopener noreferrer" target="_blank">两油与黄金 24 日结算</a>分别核对<a href="https://finance-nimbus-production.finance.yahoo.com/quote/CLG27.NYM/history/" rel="noopener noreferrer" target="_blank">WTI 2 月</a>、<a href="https://7fx.net/news/brent-wti-settlement-december-17-2026/" rel="noopener noreferrer" target="_blank">Brent 2 月</a>和<a href="https://www.investing.com/currencies/xau-usd-historical-data" rel="noopener noreferrer" target="_blank">现货金</a>。17 日 WTI 1 月 81.51 已经换月，同月比较用 2 月 80.91。黄金 17 日<a href="https://www.cnfin.com/dz-lb/detail/20261218/4510727_1.html" rel="noopener noreferrer" target="_blank">新华财经</a>报活跃月收 3714.20，Wind 的 GC.CMX 收盘相同，<a href="https://finance.yahoo.com/quote/GC%3DF/history/?frequency=1d" rel="noopener noreferrer" target="_blank">结算为 3734.60</a>。24 日 Wind 收盘 3651.50 对结算 3646.70。收盘对收盘为 +0.28% / −1.69%，两套序列分开比较。Wind 指定代码 CLG27、CLH27 连续六天返回 50.30、50.47，与其他来源冲突，已剔除。</p>
+<h3>价格中已经包含什么</h3>
+<p><strong>利率。</strong> <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2" rel="noopener noreferrer" target="_blank">联储 12 月 9 日加息至 4.00%–4.25%</a>，<a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" rel="noopener noreferrer" target="_blank">2027 年底中位数 4.6%</a>。<a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index" rel="noopener noreferrer" target="_blank">11 月 PCE 同比 3.8%</a>，<a href="https://virginiabusiness.com/sticky-us-inflation-keeps-fed-on-track-for-2027-rate-hikes/?taid=6b2d79c92716c60001defd7c" rel="noopener noreferrer" target="_blank">路透 23 日引 FedWatch</a>显示当时 1 月再加 25 bp 约 85%，3 月再加的概率过半。2 年比政策中点高 72.5 bp，含不同时间的预期和风险补偿。<a href="https://en.macromicro.me/charts/131971/mei-guo-10-nian-qi-gong-zhai-qi-xian-yi-jia-gu-ji-ACM" rel="noopener noreferrer" target="_blank">纽约联储 ACM 转引</a>截至 18 日估计 10 年期限溢价 64 bp，另一个<a href="https://streetstats.finance/rates/term-premiums" rel="noopener noreferrer" target="_blank">综合模型</a>23 日为 96 bp，模型不同，不能据此认定上升 32 bp。</p>
+<p><a href="https://www.newsquawk.com/headlines/us-sells-usd-13bln-of-20-year-bonds-tails-01bps" rel="noopener noreferrer" target="_blank">22 日 130 亿美元 20 年债拍卖</a>中标 5.440%，比发行前收益率高 0.1 bp，投标倍数 2.80，交易商承接 6.3%。<a href="https://financeintime.com/news/2026/12/25/the-last-week-of-2026-brings-183-billion-of-note-sales-and-the-fed-s-minutes" rel="noopener noreferrer" target="_blank">下周 2、5、7 年合计 1830 亿美元</a>是总发行，均于美国 31 日结算。若 5 年拍弱却 30 年不动，30 减 5 年会收窄。眼下不能直接押财政压力令曲线变陡。若连续两场尾差超过 1 bp 且长端实际收益率独升，再审视长债保护，未核可交割券与 DV01 前不配线性手数。</p>
+<p><strong>汇率。</strong> <a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1" rel="noopener noreferrer" target="_blank">日银隔夜目标约 1.5%</a>，相对美国中点仍差 262.5 bp。按简单年息估算，空美元多日元一周成本约 161.82×2.625%×7÷365＝0.081 日元/美元，未含掉期基差。<a href="https://www.cftc.gov/dea/futures/deacmesf.htm" rel="noopener noreferrer" target="_blank">CFTC 日元期货</a>截至 21 日非商业多 162988、空 145476，净多 17512 手，较 16 日增加 12688 手。日元有已进场的多头，遇偏温和的日银摘要可能回吐。缺可核的外汇 25Δ 风险逆转和场外杠杆，不能把套息利差当拥挤度。</p>
+<p><strong>流动性。</strong> <a href="https://www.optionsanalysissuite.com/market/vix-term-structure" rel="noopener noreferrer" target="_blank">24 日 VIX 期限结构</a>为 9 日 11.71、30 日 14.82、3 个月 18.71、6 个月 21.14。<a href="https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily" rel="noopener noreferrer" target="_blank">Cboe 1、2、3 月标准期货结算</a>18.5566、19.5977、20.1106。最近月比现货贵 3.74 点，买 VIX 期货已付出部分风险回归成本。假日压缩短端，跨年后隐波不必像现货一样便宜。<a href="https://www.marketscreener.com/news/wall-street-ends-higher-on-christmas-eve-on-trade-optimism-megacap-gains-ce7959dbdb8df321" rel="noopener noreferrer" target="_blank">纽约交易所涨跌比 3.97，创新高与新低 74 比 77，纳斯达克 3144 涨、1446 跌</a>，宽度修复仍需新高确认。按<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/cross_asset/trade_date=2026-12-24/part-16d819594a2d9f896c7a.parquet" rel="noopener noreferrer" target="_blank">20 日收益</a>近似趋势，纳指 100 +7.51%、美元 +2.24%、WTI 主力 −4.18%、黄金主力 +1.76%。这只给 CTA 的可能方向。<a href="https://spxgammaedge.substack.com/p/dealer-gamma-hits-a-two-month-high" rel="noopener noreferrer" target="_blank">盘前第三方模型</a>估 SPX 正 Gamma 偏高，缺收盘做市净敞口和 CTA 实仓，不据此裸卖假期波动。</p>
+<h3>中国收盘与主力基差</h3>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">权益现货</a>、<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/futures_daily/trade_date=2026-12-25/part-0098ee617079360f132b.parquet" rel="noopener noreferrer" target="_blank">期货逐合约</a>、<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/latest.json" rel="noopener noreferrer" target="_blank">期权仓官方日行情</a>均为 12 月 25 日日盘。四组 3 月合约成交与持仓均居首，1 月成交居次。IF 与 IM 持仓次席是 6 月。下表基差＝期货收盘减现货，变化按点。现货用期权仓两位小数，1、5 日对 24、18 日，IV 取<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json" rel="noopener noreferrer" target="_blank">结算历史</a>同一 1 月到期，变化为波动率百分点。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>现货／主力／波动率</th>
+<th style="text-align:right">最新</th>
+<th style="text-align:right">单日</th>
+<th style="text-align:right">一周</th>
+<th>当前信号</th>
+<th>时间属性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="words">上证 50 / IH2703</td>
+<td class="num">2751.70 / 2706.4</td>
+<td class="num">−0.27% / 0.00%</td>
+<td class="num">−1.11% / −0.73%</td>
+<td>期指抗跌</td>
+<td class="words">25 日 15:00 收盘</td>
+</tr>
+<tr>
+<td class="words">IH 基差 / HO 1 月 ATM</td>
+<td class="num">−45.30 / 10.63%</td>
+<td class="num">+7.52 / −0.13</td>
+<td class="num">+10.87 / −1.43</td>
+<td>防御，保护价格回落</td>
+<td class="words">收盘基差 / 结算模型</td>
+</tr>
+<tr>
+<td class="words">沪深 300 / IF2703</td>
+<td class="num">3902.84 / 3837.0</td>
+<td class="num">−0.68% / −0.48%</td>
+<td class="num">−2.20% / −1.95%</td>
+<td>居中</td>
+<td class="words">25 日 15:00 收盘</td>
+</tr>
+<tr>
+<td class="words">IF 基差 / IO 1 月 ATM</td>
+<td class="num">−65.84 / 14.76%</td>
+<td class="num">+8.06 / −0.31</td>
+<td class="num">+11.66 / −1.26</td>
+<td>未买起普遍避险</td>
+<td class="words">收盘基差 / 结算模型</td>
+</tr>
+<tr>
+<td class="words">中证 500 / IC2703</td>
+<td class="num">6317.77 / 6181.6</td>
+<td class="num">−1.46% / −1.25%</td>
+<td class="num">−2.47% / −2.20%</td>
+<td class="words">IC 贴水 −136.17，日收窄 15.68，周收窄 21.10</td>
+<td class="words">25 日 15:00 收盘</td>
+</tr>
+<tr>
+<td class="words">中证 1000 / IM2703</td>
+<td class="num">5930.48 / 5807.2</td>
+<td class="num">−2.21% / −1.84%</td>
+<td class="num">−3.26% / −2.90%</td>
+<td>现货卖压更重</td>
+<td class="words">25 日 15:00 收盘</td>
+</tr>
+<tr>
+<td class="words">IM 基差 / MO 1 月 ATM</td>
+<td class="num">−123.28 / 30.28%</td>
+<td class="num">+24.89 / +0.64</td>
+<td class="num">+26.48 / +0.82</td>
+<td class="words">贴水收窄与左翼变贵并存</td>
+<td class="words">收盘基差 / 结算模型</td>
+</tr>
+</tbody>
+</table></div>
+</div><div class="doc chapter" data-section="3"><h2>三、相比昨天真正发生了什么变化</h2>
+<ol>
+<li><strong>油价有两条运输风险，先分清事发时间和报道时间。</strong> <a href="https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea#page=1" rel="noopener noreferrer" target="_blank">英国海事贸易行动办公室 270-26 号警告</a>记录 25 日北京 20:30 沙特朱拜勒东北 66 海里一艘油轮据报中弹，火已扑灭，人员安全。另据<a href="https://new.streetinsider.com/Reuters/Vessel%2Bwas%2Bstruck%2Bat%2BYemens%2BRas%2BIsa%2Bport%2C%2BYemeni%2Bgovernment%2Bmilitary%2Bsources%2Bsay/27514759.html" rel="noopener noreferrer" target="_blank">路透 25 日报道</a>，也门拉斯伊萨港有燃料卸货船遇袭。<a href="https://m.nbd.com.cn/articles/2026-12-26/4688026.html" rel="noopener noreferrer" target="_blank">26 日 09:09 央视消息转引</a>提到胡塞方面威胁沙特红海港口。后者的报道晚于今早基准，事件本身发生在 25 日。两地、两条消息，未核到出口码头停摆、可量化减供或海峡关闭。上海原油夜盘在这次晨报消息之前已结束。</li>
+<li><strong>原油近端偏紧，库存没有给追涨背书。</strong> <a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/latest.json" rel="noopener noreferrer" target="_blank">上海原油日收</a>到<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json" rel="noopener noreferrer" target="_blank">26 日 02:30 夜盘末根</a>，SC2702 从 568 到 573.1、SC2703 从 564.3 到 568.2，2 减 3 月由 3.7 扩至 4.9 元/桶。<a href="https://whittakertec.com/futures/crude-oil/" rel="noopener noreferrer" target="_blank">WTI 2、3、6 月</a>参考 80.93、80.03、76.78。<a href="https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/settlements?ds_medium=cpc&amp;videoId=6375328619112" rel="noopener noreferrer" target="_blank">CME 2 减 3 月</a>从 0.84 到 0.90 美元，跨大西洋差异比美国本地短缺突出。<a href="https://whittakertec.com/futures/3-2-1-crack-spread/" rel="noopener noreferrer" target="_blank">同月 3∶2∶1 裂解</a>按（2×2.4223＋3.1708）×42÷3−80.93＝31.29 美元/桶。两张汇总表标 25 日，按假期沿用值处理。核对 CME 的<a href="https://www.cmegroup.com/markets/energy/refined-products/rbob-gasoline/settlements?videoId=6390435045112" rel="noopener noreferrer" target="_blank">汽油</a>、<a href="https://www.cmegroup.com/markets/energy/refined-products/heating-oil/settlements?redirect=%2Ftrading%2Fenergy%2Frefined-products%2Fnew-york-harbor-ulsd.html&amp;videoId=6394175671112" rel="noopener noreferrer" target="_blank">馏分油</a>结算，前日按 2.4803、3.2949、81.29 算得 34.29，裂解单日压缩 3 美元。<a href="https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm" rel="noopener noreferrer" target="_blank">EIA 原表</a>截至 18 日一周商业原油、汽油、馏分油分别增加 82.8、87.7、166.1 万桶，合计 +336.6 万桶。含战略储备原油减少 283.3 万桶，来自战略库存减 366.1 万桶。<a href="https://www.eia.gov/dnav/pet/pet_sum_sndw_dcus_nus_w.htm" rel="noopener noreferrer" target="_blank">全美周度供需表</a>开工率 96.9%→98.2%，加工 1748.3 万桶/日，采用同一张全国表。<a href="https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-extends-decline-surplus-concern-outweighs-hormuz-shipping-risk/" rel="noopener noreferrer" target="_blank">沙特能源部长 15 日表态</a>将新配额与安全问题挂钩，产能、配额、实际出口须分开看。</li>
+<li><strong>对中美贸易和芯片管制要分开定价。</strong> <a href="https://www.mofcom.gov.cn/syxwfb/art/2026/art_53ed777ad568450b8ea17c31a795f9f1.html" rel="noopener noreferrer" target="_blank">24 日商务部</a>确认部分经贸安排延到 2027 年 7 月 10 日。<a href="https://www.investing.com/news/stock-market-news/what-has-trump-said-on-bill-passed-by-congress-to-restrict-chinas-access-to-ai-chips-5104063" rel="noopener noreferrer" target="_blank">总统拟签署芯片限制法案</a>，<a href="https://www.mofcom.gov.cn/syxwfb/art/2026/art_9c02d085f8f9496fbd75a9a66b6f3790.html" rel="noopener noreferrer" target="_blank">商务部 25 日 19:51 表示将反制</a>。截点前只确认签署意向，未确认最终生效条款、日期与企业损失。SOXX 一周落后 QQQ 6.73 个百分点，但英伟达上涨 2.95%。这更像行业内部重估，未见全链条订单同时塌缩。</li>
+<li><strong>大盘防御有据，追空的损益变坏。</strong> <a href="https://github.com/farfromexact/China-Equity-Engine/blob/f2ff0571214b7332a44fb6b0309ef26bedf58f2d/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">23 日</a>、<a href="https://github.com/farfromexact/China-Equity-Engine/blob/e652cfb4a42960bf6765eb866e72002cbb5dc14d/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">24 日</a>、<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/chat/radar_screen.json" rel="noopener noreferrer" target="_blank">25 日</a>全 A 上涨分别 717、2943、735 家。周五 IM2703 增仓 18956 手，现货比期货多跌约 25 点。<a href="https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml" rel="noopener noreferrer" target="_blank">证监会 25 日</a>披露与央行等讨论完善稳市机制、优化汇金功能和增量政策，<a href="https://zcpgzx.mof.gov.cn/szyw/202612/t20261225_4007371.htm" rel="noopener noreferrer" target="_blank">全国财政工作会议</a>提出扩大内需和稳就业，<a href="https://m.cnfin.com/yw-lb/zixun/20261226/4514192_1.html" rel="noopener noreferrer" target="_blank">26 日 08:32 新华财经</a>汇总了上述政策。立场与<a href="https://www.csrc.gov.cn/csrc/c100028/c7677394/content.shtml" rel="noopener noreferrer" target="_blank">中央经济工作会议解读</a>连贯，不能把新闻汇总当成第二次刺激，更不能凭它确认某账户买入。等反弹后检验家数，可同时压低买沽成本。</li>
+<li><strong>昨天看到的利率陡化缺乏长端通胀接力。</strong> 30 年减 5 年名义日增 2 bp，实际利差不动，变化来自 5 年 BEI 下滑。按周看，30 年减 5 年实际利差扩大 4 bp，而 BEI 差收窄 3 bp。市场尚未给出油运事件已传导到长期通胀的证据。头寸安排应先验证原油月差，再看下周拍卖和实际收益率。</li>
+</ol>
+</div><div class="doc chapter" data-section="4"><h2>四、机会排行榜</h2>
+<p>下表为条件满足时的主观排序。分数衡量相对吸引力，不代表成功概率。<strong>今日无新增交易，保留现金和已有观察仓</strong>。中国股指有一个合格的条件方案，尚未到达试仓价。各地当前休市，条件仅供重开后人工核对。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>排名与方向</th>
+<th style="text-align:right">逻辑 /25</th>
+<th style="text-align:right">赔率与凸性 /25</th>
+<th style="text-align:right">催化 /20</th>
+<th style="text-align:right">价格与波动 /15</th>
+<th style="text-align:right">拥挤与技术 /15</th>
+<th style="text-align:right">总分</th>
+<th>工具、预计持有期及阶段</th>
+<th>最大损失有限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="words">1 海湾运输中断风险上升</td>
+<td class="num">20</td>
+<td class="num">21</td>
+<td class="num">19</td>
+<td class="num">10</td>
+<td class="num">10</td>
+<td class="num"><strong>80</strong></td>
+<td class="notes">2 月微型 WTI 83/89 看涨价差，1–5 个交易日，观察→条件试仓</td>
+<td class="words">是，含预算摩擦每组 160 美元</td>
+</tr>
+<tr>
+<td class="words">2 中证 1000 反弹后再弱</td>
+<td class="num">21</td>
+<td class="num">19</td>
+<td class="num">16</td>
+<td class="num">11</td>
+<td class="num">10</td>
+<td class="num"><strong>77</strong></td>
+<td class="notes">1 月 MO 5900/5600 看跌价差，1–4 个交易日，观察→条件试仓</td>
+<td class="words">是，每组 8200 元</td>
+</tr>
+<tr>
+<td class="words">3 芯片弱势扩散至美股大盘科技</td>
+<td class="num">17</td>
+<td class="num">18</td>
+<td class="num">16</td>
+<td class="num">10</td>
+<td class="num">8</td>
+<td class="num"><strong>69</strong></td>
+<td class="words">1 月 QQQ 670/645 看跌价差，2–6 个交易日，观察</td>
+<td class="words">配对完整时是，每组 580 美元，须管理指派</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>取舍。</strong> 油的催化最直接，但 WTI 受美国库存缓冲，只有美国月差也扩大才买。MO 有真实的宽度恶化，稳市风险和昂贵左翼压低分数。QQQ 整体仍强，信用收窄，只有跨板块传染才值得买保险。黄金缺独立强势，日元缺净空挤压，长债等拍卖，均未入榜。铜 1 减 2 月从日收 2860 到夜末 3170 元/吨，<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json" rel="noopener noreferrer" target="_blank">两腿已同时重定价</a>，不把交割紧张等同全面再通胀。</p>
+</div><div class="doc chapter" data-section="5"><h2>五、前三名交易卡</h2>
+<p><strong>共同约束。</strong> 入场均指两腿同到期、同数量且同时可成交，按买腿卖一减卖腿买一再计双边费用、滑点和换汇准备。首笔只可在合约实际挂牌、两腿均有连续双边报价时进行。以下净支出上限含这些预留，止盈按扣费后可平回收额，失效和撤单优先。若无法核清深度、保证金、风险汇率或两腿能否同步成交，放弃。所有价位为研究阈值。情景计算采用 Black-76，按自然日/365、美元年息 4.125%、人民币 1.5%，折现后看涨价为 exp(−rT)×[FΦ(d₁)−KΦ(d₂)]，d₁＝[ln(F/K)＋σ²T/2]/(σ√T)，d₂＝d₁−σ√T。沽价由平价求得。各腿分别用其假设 IV 再作差。ETF 和美式金期权只作欧式近似，忽略提前行权。没有实时组合报价，也没有历史胜率。</p>
+<h3>1. 油价只买已传到美国近端的运输风险</h3>
+<p><strong>为什么值得等。</strong> 24 日油波下降，假期又出现两处运输威胁。若近月实物溢价上行而买权仍温和，风险可能尚未充分进入期权。反面情形是风险只体现在 Brent 和运费，WTI 一直受累库压制。核<a href="https://www.cmegroup.com/articles/faqs/micro-wti-crude-oil-options-faq.html" rel="noopener noreferrer" target="_blank">微型原油合约</a>、<a href="https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil/specs/options" rel="noopener noreferrer" target="_blank">交易时间</a>和<a href="https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil/calendar/options" rel="noopener noreferrer" target="_blank">到期表</a>，2 月月权于美国 2027 年 1 月 14 日到期，欧式现金结算，100 桶/张。每组买 83 看涨并卖 89 看涨各一张。</p>
+<ul>
+<li><strong>首笔。</strong> 28 日 07:00 常规重开后先看半小时。07:30–11:30 内，2 月 WTI 连续两根 15 分钟收在 81.40–82.00，且 2 减 3 月两次均至少 1.10 美元。81.40 略高过 23 日结算 81.29，仍在 24 日高点 81.43 附近，月差较假日前增加 0.20。若新消息明确港口和装船正常或停火，取消。若首波已到 22 日结算 84.34，或 2 月先跌破 24 日低点 80.24，或到时未满足，一律取消。</li>
+<li><strong>付价与分批。</strong> <a href="https://optionskew.com/options/USO" rel="noopener noreferrer" target="_blank">USO 1 月 15 日</a>对应 24 日截面 ATM 31.01%，25Δ 沽/购 32.39%/31.81%，购减沽 −0.58 点，OVX 36.79。两者都是代理。按 80.93、从 24 日结算到期 21 天、平坦 IV 31.01%/36.79%/42%，价差估 1.23/1.43/1.57 美元每桶。按触发区 81.50、17 天和 36.79%，估 1.46，买卖腿 Delta 约 +0.42、+0.14，组合 +0.28。实付上限 <strong>1.60</strong>，含至少 0.10 预算摩擦。先用净值 0.35% 风险。若再有可核减运且月差 ≥1.35 持续 30 分钟，仍能在原价带和上限内，才补至 0.75%，否则不加。</li>
+<li><strong>兑现和认错。</strong> 可回收 2.20 平半，3.80 全平，分别接近假设余 14 天、IV 36%/38%、WTI 84.34/89 的模型值 2.19/3.87。若 15 分钟收破 80.24、月差 ≤0.70 持续半小时、运输风险解除、组合回收 ≤0.80，任一即退。EIA 前未见实物流失至少减半，最迟 2027 年 1 月 4 日 23:30 退出。仅一组则首目标清仓。</li>
+<li><strong>风险。</strong> 上限价下，到期保本 84.60，净收益上限 440 美元，最大损失 160 美元。到期即使回到 84.34，仍亏 26 美元，须按提前退出估值管理。初始正 Delta、正 Gamma、正 Vega、负 Theta，接近上腿时 Gamma 和 Vega 可翻负。最坏是跳涨后装船未减、隔夜宣布降级，方向和波动率同时回落。下一周航运通报和 EIA 库存是催化，装船和库存都不支持时不展期。</li>
+</ul>
+<h3>2. 买 MO 看跌价差，等政策反弹没能带动多数股票</h3>
+<p><strong>为什么换工具。</strong> <a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/market_breadth/trade_date=2026-12-25/part-dfd280a3da56dd1c4cc1.parquet" rel="noopener noreferrer" target="_blank">周五中证 1000</a>仅 198 家上涨，空头有基础，但 IM2701 贴水还可继续收敛。以周五 5904.8 空到 5883.4，按 200 元/点、假设往返 3 点，净赚 3680 元。反弹至 6019 则亏 23440 元。若只跌回前低，收盘追价不合算。相比之下，若反弹后较高的 5600 沽 IV 还在，卖出下腿能降低买保护的成本。<a href="https://futures.hnchasing.com/cx-website/sys/common/static/temp/C00872331F805EBE1C3922D4E7EF3377.pdf#page=4" rel="noopener noreferrer" target="_blank">中金所期权参数</a> <a href="https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/yjs/kj/jyxl_3495/202302/P020230301605501986986.pdf#page=11" rel="noopener noreferrer" target="_blank">期指乘数</a></p>
+<ul>
+<li><strong>结构。</strong> 2027 年 1 月 15 日到期，买 5900 沽、卖 5600 沽各一张，欧式现金结算，每点 100 元。<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/latest.json" rel="noopener noreferrer" target="_blank">25 日官方结算</a>分别为 165.4、70.2，差 95.2 点，存档盘口跨价 166.8−70.0＝96.8，均高于预算，不能视作周一报价。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet" rel="noopener noreferrer" target="_blank">Wind 期权明细</a>两腿 Delta −0.4748/−0.2392，净 −0.2356，Gamma 约 +0.0003，Vega 差 +1.2467、Theta 差 −0.7920，按供应商点值口径。5900 沽 IV 30.19%，5600 沽 33.67%。</li>
+<li><strong>首笔。</strong> 28 日 09:30 开始计，IM2701 先交易到 5990 以上，10:15 至 11:25 之间首根 5 分钟线收回 5960–5985，同时中证 1000 现货在 6000 下，成分股较前收上涨占比 ≤35%，沪深 300 上涨占比至少高 10 个百分点。下一根 5 分钟内只验一次。缺同期成分数据、入场前先触及 5883.4 或 6065、5600 沽 IV 减 5900 沽 IV 小于 2 点、超时任一发生即撤。5990–6000 是周五前 30–45 分钟失守区，35% 较周五明显修复但仍不足以构成多数，均为主观阈值。</li>
+<li><strong>预算。</strong> 假定此时 MO 合成远期 5980，余 18 天，两腿 IV 30.3%/33.8%，估净价 76.88，Delta 约 −0.41 和 −0.18。只在合计 <strong>≤82 点</strong> 时用净值 0.30% 风险，至少留 3 点摩擦。首笔后不加仓，若已跌破前低就接受踏空。到期保本 5818，最大损失 8200 元，最大净收益 21800 元，均按上限。未保护的单腿不留仓。</li>
+<li><strong>退出。</strong> 净回收 120 点先平一半，157 点清仓，一组在首目标全退。以余 12 天、IV 30%/33.5% 模拟，远期 5800/5700 对应 122.57/157.58，若仅回到 5900 约 90.22，IV 降 5 点时仅 82.36，方向猜中也可能几乎白做。IM2701 一根 5 分钟收回 6019、千指上涨家数过半、组合回收 ≤45 点或稳市措施显著扩大，任一即退出。两日未再测周五低点也退，最迟 31 日 14:45 平仓。工业利润、政策落实和 PMI 为催化。主要风险是隔夜政策跳涨和隐波下移，接近 5600 后正 Gamma 保护递减。</li>
+</ul>
+<h3>3. QQQ 买沽需要软件也转弱</h3>
+<p><strong>分歧。</strong> 芯片和软件已走反向，若芯片限制外溢到云商回款，QQQ 近月可能补跌。若软件继续上涨，单空指数会付错保险费。暂不授予首笔，只有周一重看宽度、价格和期权后才可升级。</p>
+<ul>
+<li><strong>结构与估计。</strong> 2027 年 1 月 15 日买 670 沽、卖 645 沽各一张。<a href="https://chartexchange.com/symbol/nasdaq-qqq/optionchain/?date=20270115" rel="noopener noreferrer" target="_blank">链上两档</a>最后成交日停在 23 日，8.46−3.58＝4.88 美元，不能当 24 日可成交价。<a href="https://optionskew.com/zh/options/QQQ" rel="noopener noreferrer" target="_blank">24 日到期截面</a>显示 22 天远期 681.67、ATM IV 16.68%，25Δ 沽/购 19.48%/14.95%，左尾偏贵。按两腿 IV 18%/21%，估 4.49 美元。若重开后远期 677.26、余 18 天，估 5.14，Delta 约 −0.39/−0.14，净 −0.24，初始正 Gamma、正 Vega、负 Theta。两腿均再贵 2 点则估 5.58。</li>
+<li><strong>升级条件。</strong> 28 日 23:00–次日 00:30 连续两根 15 分钟 QQQ 收在 675–677.26、SOXX 低于 140.67、IGV 低于 103.58，且纳斯达克下跌家数超过上涨。任何一项未满足、开盘先跳至 667.39 以下、VIX 已过 20 或芯片限制明确缓和即放弃。三个价格分别检验 QQQ 能否守住前收、芯片是否破周四低位和软件是否吐回周四涨幅。</li>
+<li><strong>风险与退出。</strong> 升级后只做一次净值 0.25%，不加。每股限 5.80 美元，至少留 0.20 给摩擦。标准 100 股配对经济最大损失 580 美元，保本 664.20，净收益上限 1920 美元。<a href="https://www.nasdaq.com/articles/market-services/from-index-investing-to-index-options-a-beginners-guide" rel="noopener noreferrer" target="_blank">美式指派规则</a>意味着短腿可能提前带来每组 64500 美元接股义务，未备资金或无法同步处置即不做。可回收 8 美元平半、13.50 美元清仓，一组首目标即退。按余 15 天、IV 18%/21%，远期 667/650 时约值 7.86/14.04 美元。QQQ 15 分钟收回 680.84、软件和芯片共同收复周四收盘或回收 ≤3 美元即退。催化是芯片政策、国债拍卖、联储纪要。纪要前先减半，最迟 1 月 5 日 23:30 清仓。最坏是跳空利好令两个板块一同反弹、保险费快速归零。</li>
+</ul>
+<p><strong>组合预算。</strong> 单笔试仓承担净值 0.25%–0.75%，确认仓 0.75%–1.50%，同主题总上限取 2.5%，不放宽到 3%。实际初始预算为油 0.35%、中国 0.30%，若 QQQ 另获准试仓共 0.90%，油补足后最高 1.30%。三者都可能受能源通胀、出口管制和风险偏好冲击，按全额合并，不用历史相关性抵扣。若账户已有同向仓位先扣掉其压力损失。组数按可用预算除以含成本最大损失向下取整，美元头寸按不利汇率换算，最小一组超限就不做。</p>
+</div><div class="doc chapter" data-section="6"><h2>六、黄金专项跟踪</h2>
+<p><strong>财政、通胀与货币政策信用风险的期权属性减弱，尚未失效。</strong> <a href="https://www.investing.com/currencies/xau-usd-historical-data" rel="noopener noreferrer" target="_blank">现货</a>日涨 0.45%，同时美元跌 0.20%、10 年实际利率升 1 bp。单日能扛利率，仍受美元帮助。过去一周美元几乎持平，10 年实际利率只升 1 bp，金却跌 1.50%，<a href="https://stockanalysis.com/etf/tlt/history/" rel="noopener noreferrer" target="_blank">长债 ETF</a>跌 1.13%。金、债同弱，当前先看真实持有成本和美元，其次才看信用需求。联储刚加息，传统降息预期也缺乏验证。</p>
+<p>30 年名义周升 5 bp，其中实际 +3、通胀补偿 +2。信用利差收窄支持增长尚稳，20 年拍卖也未失灵。实际融资成本升高对长久期不利，但暂不能归为财政失信引发的无序抛售。若拍卖连续偏弱、实际长端上升而金与美元同步走强，才把政策信用升为主因。</p>
+<p><strong>谁在买。</strong> <a href="https://www.gold.org/goldhub/gold-focus/2026/12/central-bank-gold-buying-marches-october" rel="noopener noreferrer" target="_blank">全球央行 10 月净买约 40 吨</a>。<a href="https://www.safe.gov.cn/en/file/file/20261207/98745280e8cf40f4a831a96e7230f13b.pdf?n=pdf#page=1" rel="noopener noreferrer" target="_blank">中国官方储备</a>10 月底 7830 到 11 月底 7894 万盎司，增 64 万盎司，按每盎司 31.1035 克折 19.91 吨。两者月份不同。<a href="https://www.gold.org/download/file/21490/WMM_21_Dec_2026_Twice_the_fun.pdf#page=16" rel="noopener noreferrer" target="_blank">全球黄金 ETF</a>截至 18 日一周增 4.2 吨、净流入约 5.36 亿美元，<a href="https://www.cngold.org/c/2026-12-25/c10967997.html" rel="noopener noreferrer" target="_blank">SPDR</a>23、24 日均为 1036.93 吨。<a href="https://www.cftc.gov/dea/futures/other_sf.htm" rel="noopener noreferrer" target="_blank">CFTC 分项期货</a>21 日标准黄金管理资金多 129294、空 23643，净多 105651 手，较 16 日减 1259，占未平仓 370718 手约 28.5%，折合名义金 328.6 吨。<a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm?page=1" rel="noopener noreferrer" target="_blank">报告于美东 23 日公布</a>，不含周五新闻。央行买盘慢，最新 ETF 未加速，投机仓已有相当多头。</p>
+<p><strong>曲线和波动。</strong> <a href="https://www.cmegroup.com/markets/metals/precious/gold/settlements?videoId=6382903062112" rel="noopener noreferrer" target="_blank">CME 24 日结算</a>2、4、6 月分别 3646.7、3676.5、3708.6 美元/盎司。远月升水，不能用现货挑 6 月执行价。<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">沪金日盘</a>AU2702 收 781.72，<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/night_session/latest.json" rel="noopener noreferrer" target="_blank">26 日 02:30 夜盘</a>报 787.50，04/06 月 789.38/791.12 元/克。<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/options/latest_shards/2026-12-25/SHFE/AU.json.gz" rel="noopener noreferrer" target="_blank">日盘 AU2702 期权</a>784 购/沽 IV 22.43%/22.32%，824 购 Δ +0.221、IV 22.87%，752 沽 Δ −0.272、IV 23.31%，近似购减沽 −0.44 点，非精确等 Delta。夜盘涨约 0.74% 之后不能沿用日盘希腊值。<a href="https://optionskew.com/es/options/GLD" rel="noopener noreferrer" target="_blank">GLD 5 月 21 日截面</a>按 24 日余 148 天，ATM 24.38%，25Δ 购/沽 24.63%/24.95%，价差 −0.32 点。GVZ 25.59 反映更短期限。未核到同期 COMEX 双边期权链。</p>
+<h3>重算三种表达，均未到入场时点</h3>
+<ol>
+<li><strong>中期主方案。</strong> <a href="https://www.cmegroup.com/markets/metals/precious/gold/calendar/options?videoId=6390645142112" rel="noopener noreferrer" target="_blank">6 月标准金期权</a>美国 5 月 25 日到期，离 12 月 24 日有 152 天。<a href="https://www.cmegroup.com/markets/metals/precious/gold/specs/options?videoId=6374185538112" rel="noopener noreferrer" target="_blank">每张 100 盎司</a>。暂用 GLD 24.38% 平波动率，F＝3708.6，T＝152/365。按未折现远期 Delta 求 K＝F×exp[σ²T/2−Φ⁻¹(Δ)σ√T]。0.35、0.15 对应 3989、4420，先查 <strong>4000/4400 看涨价差</strong>。按第五节模型折现 Delta 约 +0.338/+0.154，估 121.20−43.93＝77.27 美元/盎司。IV 20%/29% 得 62.10/89.30，单独把上腿加 2 点得 65.46。只在现货日收重过 3695.18，10 年实际利率 ≥2.87%、DXY ≥106.11 且 SPDR 持金恢复增加时重新计算。届时合约须挂牌、两腿仍接近目标 Delta，含成本 ≤80 才考虑净值 0.25% 试仓。按上限亏损 8000 美元，保本 4080，净利上限 32000。该上限只适用于配对完整且及时处理行权的情形。若现货收破 3606.56 或价差回收减半即退，回收 140/220 分批退，最迟美东 4 月底前平，短腿提前指派与转成期货的风险必须能处理。</li>
+<li><strong>突破确认。</strong> 观察 6 月标准金 24 日高栏 3737.7 带 B 标记，取整 3740 做验证线。若已通过上段信用检验，6 月<a href="https://www.cmegroup.com/markets/metals/precious/e-micro-gold/specs" rel="noopener noreferrer" target="_blank">微型金</a>连续两根 30 分钟线收在 3740 上，再回测守住才评估单手日内确认，3800 以上放弃。每手 10 盎司，名义上限 3.8 万美元。跌破 3683.8 立即止损，3850 或当日结算前退出。最差入价到止损约 1162 美元，跳空 5%/10% 为 1900/3800 美元，实际亏损可能更多。假设保证金 10%/20% 需 3800/7600 美元，另备追保，实际以经纪商为准。若 10% 压力已超净值 0.75% 或无法持续盯盘就不用期货，当前不启用。</li>
+<li><strong>长债保护。</strong> 需金价条件先成立、两场美债尾差均超 1 bp 且 30 年收益率突破 5.46%。届时以 TLT 79.67 为起点重查 3–6 个月 78/73 看跌价差，优先 −0.35/−0.15 Delta，最多付宽度三成即 1.50 美元/股，风险 0.25%，不与微型金同加。若收益率回到 5.35% 以下、黄金条件失效或组合回收减半即退，回收 3 美元或余期 30 天退。缺真实偏度、分红与报价，暂不配。若长端上涨纯由实际利率推动，黄金会受伤，若衰退使长债反弹，沽差可能归零。与油、美元、通胀相关敞口合并计损，不给对冲折扣。</li>
+</ol>
+</div><div class="doc chapter" data-section="7"><h2>七、AI 股票专项跟踪</h2>
+<p><strong>主因是资本开支回款分化和行业估值重排。</strong> 指数在反弹，半导体 ETF 却在下跌。显著的负自由现金流出现在先建机房的环节。现有公告仍显示芯片销售、网络和设备需求在扩张，信用与 VIX 也未提示普遍强制去杠杆。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>截点前财报与指引，金额为十亿美元，另注除外</th>
+<th>哪个变量会推翻判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>芯片与定价权</td>
+<td class="notes"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx" rel="noopener noreferrer" target="_blank">英伟达 11 月 17 日 FY27 三季报</a>营收 115.844，去年 57.006。营业利润 77.520 对 36.010，利润率 66.9% 对 63.2%。经营现金流 48.253 减设备与无形资产 4.422 得简化 FCF 43.831，去年 23.750−1.637＝22.113</td>
+<td class="notes">下季收入指引 130±3%，已排除中国数据中心计算收入。毛利率从约 74.8% 指向 71%–72%。中值推毛利 92.95，高于本季 86.676。在 71.5% 下收入跌至约 121.23 才会使毛利环比不增</td>
+</tr>
+<tr>
+<td>芯片与网络</td>
+<td class="notes"><a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026" rel="noopener noreferrer" target="_blank">博通 FY26 四季度</a>AI 半导体收入 22.3，同比 +245%，下一季指引 26，集团 FCF 13.3</td>
+<td class="words">网络和定制芯片不能按总收入分别加总。看下一季能否兑现和应收周转</td>
+</tr>
+<tr>
+<td>设备与存储</td>
+<td class="notes"><a href="https://www.investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026" rel="noopener noreferrer" target="_blank">ASML 三季度</a>销售 117 亿欧元，其中装机服务及升级 33 亿欧元。<a href="https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx" rel="noopener noreferrer" target="_blank">美光 12 月 17 日</a>拟为纽约 HBM 先进封装投入 250 亿美元</td>
+<td class="words">升级业务有在用设备支撑，远期扩产要看实际投产进度、良率与订单取消</td>
+</tr>
+<tr>
+<td>电力与冷却</td>
+<td class="words"><a href="https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Third-Quarter-2026-with-Net-Sales-Growth-of-61-Organic-Orders-Growth-over-100-and-Diluted-EPS-Growth-of-91-Adjusted-Diluted-EPS-Growth-of-78-Raises-Full-Year-2026-Guidance-Across-All-Key-Metrics/" rel="noopener noreferrer" target="_blank">Vertiv 三季度</a>有机销售同比约增 55%</td>
+<td class="words">负荷接入、供电和客户融资若推迟，远期订单对估值的支撑先下滑</td>
+</tr>
+<tr>
+<td>云与商业化</td>
+<td class="notes"><a href="https://abc.xyz/investor/events/event-details/2026/2026-Q3-Earnings-Call-2026-Ujou16CTw9/default.aspx" rel="noopener noreferrer" target="_blank">Alphabet 三季度</a>云收入 30.7，同比 +103%。资本支出 51.4，技术设施投入中约 65% 是服务器和网络，FCF −9.1，受 TPU 备货和欧盟罚款影响</td>
+<td class="words">看剔除一次性影响后，云利润和回款能否覆盖新折旧</td>
+</tr>
+<tr>
+<td>基建与软件</td>
+<td class="notes"><a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx?trk=public_post_comment-text" rel="noopener noreferrer" target="_blank">甲骨文 12 月 14 日 FY27 二季度</a>收入 22.1、云 14.3，分别 +38%/+80%。IaaS +146%，SaaS +10%。经营现金流 6.4、FCF −24.4，反推资本支出约 30.8</td>
+<td class="notes">提前交付令支出前移。全年支出指引 90–95，净现金支出约 70，后半年 FCF 预计约 −5，观察客户预付和供应商融资兑现</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>估值与隐含风险。</strong> <a href="https://stockanalysis.com/stocks/nvda/history/?t=daily" rel="noopener noreferrer" target="_blank">英伟达 17 至 24 日收盘</a>从 137.77 到 141.83。冻结最新季稀释 EPS 2.70，单季简单年化市盈率 12.76→13.13 倍，<a href="https://stockanalysis.com/stocks/nvda/statistics/" rel="noopener noreferrer" target="_blank">滚动市盈率</a>为 15.24 倍。用当季稀释加权 241.86 亿股近似，按美元与十亿股口径，简单年化现金收益率为 4×43.831÷(24.186×141.83)＝5.11%，只略高于 10 年美债。现金流强仍需增长兑现。<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm" rel="noopener noreferrer" target="_blank">向 SEC 提交的财务说明</a>披露俄亥俄项目分期生效的担保上限 1050 亿美元。担保是潜在信用敞口，不能当已实现亏损，也说明芯片商并未完全隔绝客户融资风险。</p>
+<p><strong>为什么不直接追多软件、追空芯片。</strong> IGV/SOXX 一周比价回报＝(104.87/141.76)÷(101.20/148.78)−1＝+8.76%。<a href="https://optionskew.com/options/IGV" rel="noopener noreferrer" target="_blank">IGV</a>和<a href="https://optionskew.com/options/SOXX" rel="noopener noreferrer" target="_blank">SOXX</a>30 天 IV 从 30.86%/52.45% 到 25.94%/44.28%，25Δ 购减沽为 −1.57/−6.07 点。芯片跌而 ATM IV 仍降，左尾保护相对昂贵。软件并非纯现金流资产，空芯片还会空掉盈利龙头。若甲骨文下修回款而英伟达毛利仍守上表门槛，再测多后者、空前者的 Beta 配比。若预付款改善或担保上升，撤掉该观察。近期没有核实到可隔离的财报前后波动率跳变，不做卖近买远。若软件也掉头，只按第三张卡重新评估大盘科技沽差。</p>
+</div><div class="doc chapter" data-section="8"><h2>八、中国 50／300／1000 专项跟踪</h2>
+<p><strong>更适合把 IM 当作下行信号，用 MO 限损，77 分排全球第二。</strong> 大盘相对小盘的优势已延续一周，20 日结果仍显示小盘相对更强。IH 的抗跌集中在金融，IF 下跌但保护价格也在下行，两者都不足以单独做多。IM 方向最清楚，却有政策跳空、缩贴水、早盘空头回补三重风险。只保留第二张卡的反弹失败方案。</p>
+<h3>先统一交易日和价格口径</h3>
+<p>以下取北京 12 月 25 日日盘。以<a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/index_derivatives/radar_history.json" rel="noopener noreferrer" target="_blank">商品仓 Wind 股指序列</a>定交易日，再将<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_history.json" rel="noopener noreferrer" target="_blank">期权兼容仓历史</a>和原始快照按日期连接。1、3、5、20 个交易日分别回到<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-24.json" rel="noopener noreferrer" target="_blank">12 月 24 日</a>、<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-22.json" rel="noopener noreferrer" target="_blank">22 日</a>、<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-12-18.json" rel="noopener noreferrer" target="_blank">18 日</a>、<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/snapshots/2026-11-27.json" rel="noopener noreferrer" target="_blank">11 月 27 日</a>，与<a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/latest.json" rel="noopener noreferrer" target="_blank">25 日</a>比较。同月合约不切主连。历史表近 21 个交易日内缺 11 月 30 日、12 月 10、17、23 日，直接退 20 条会落到 11 月 20 日。日线以收盘对收盘，不套用相对昨结的涨跌幅。多周期变化均为现在减当时，收益率用比值减一。四数并列依次为 <strong>1 / 3 / 5 / 20 日</strong>。计算脚本 分表 交叉检查</p>
+<h3>期指量价、期限与风格</h3>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/futures_daily/trade_date=2026-12-25/part-0098ee617079360f132b.parquet" rel="noopener noreferrer" target="_blank">权益日线</a>和期权仓 16 个合约的收、结、量、持仓、日增仓逐项一致。成交和持仓均为手，成交变化比较两个单日，持仓变化是两端净差。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>合约</th>
+<th style="text-align:right">收盘</th>
+<th>收益率 %</th>
+<th style="text-align:right">成交</th>
+<th>成交变化</th>
+<th style="text-align:right">持仓</th>
+<th>持仓变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IH2703</td>
+<td class="num">2706.4</td>
+<td class="words">+0.00/−0.32/−0.73/−2.47</td>
+<td class="num">24858</td>
+<td class="words">+6457/+1935/+1067/+4268</td>
+<td class="num">56961</td>
+<td class="words">+2862/+1641/+1237/+23175</td>
+</tr>
+<tr>
+<td>IH2701</td>
+<td class="num">2742.0</td>
+<td class="words">−0.02/−0.38/−0.89/−2.63</td>
+<td class="num">11037</td>
+<td class="words">+642/−627/−3703/+6972</td>
+<td class="num">22207</td>
+<td class="words">−19/−456/+1446/+18337</td>
+</tr>
+<tr>
+<td>IF2703</td>
+<td class="num">3837.0</td>
+<td class="words">−0.48/−1.12/−1.95/−4.27</td>
+<td class="num">44816</td>
+<td class="words">+7573/−7711/−7988/−9957</td>
+<td class="num">150770</td>
+<td class="words">+4433/−162/+4791/+49917</td>
+</tr>
+<tr>
+<td>IF2701</td>
+<td class="num">3885.0</td>
+<td class="words">−0.56/−1.29/−2.04/−4.15</td>
+<td class="num">24334</td>
+<td class="words">+1300/−2918/−8333/+13444</td>
+<td class="num">64469</td>
+<td class="words">+2282/+383/+1450/+52661</td>
+</tr>
+<tr>
+<td>IC2703</td>
+<td class="num">6181.6</td>
+<td class="words">−1.25/−2.50/−2.20/+0.45</td>
+<td class="num">76902</td>
+<td class="words">+8102/−6096/−12007/+18635</td>
+<td class="num">150389</td>
+<td class="words">+5099/+378/−4997/+62834</td>
+</tr>
+<tr>
+<td>IC2701</td>
+<td class="num">6287.8</td>
+<td class="words">−1.27/−2.45/−2.19/+0.36</td>
+<td class="num">30349</td>
+<td class="words">+6565/−6280/−12013/+20636</td>
+<td class="num">62974</td>
+<td class="words">+2343/+115/−2066/+54026</td>
+</tr>
+<tr>
+<td>IM2703</td>
+<td class="num">5807.2</td>
+<td class="words">−1.84/−3.05/−2.90/+0.30</td>
+<td class="num">193140</td>
+<td class="words">+17977/−3196/−8621/+103213</td>
+<td class="num">264488</td>
+<td class="words">+18956/+11157/+4084/+129777</td>
+</tr>
+<tr>
+<td>IM2701</td>
+<td class="num">5904.8</td>
+<td class="words">−1.90/−3.19/−3.06/+0.02</td>
+<td class="num">61221</td>
+<td class="words">+2325/−6932/−21689/+41420</td>
+<td class="num">115544</td>
+<td class="words">+5235/+1150/−5900/+98886</td>
+</tr>
+</tbody>
+</table></div>
+<p>按持仓看，IF2706 收 3758.8、日跌 0.46%、成交 6833、持仓 69173、增 1166，基差 −144.04 点、简单年化 −7.70%。IM2706 相应为 5643.0、−1.76%、33851、122576、+4713、−287.48 点和 −10.11%。IH、IF、IC、IM 的 2 月收盘依次为 2722.0、3860.0、6230.2、5854.8，6 月为 2660.0、3758.8、6015.6、5643.0。四条曲线都向下。</p>
+<p>下表用收盘基差，点数为期货减现货。年化＝(期货/现货−1)×365/剩余自然日，1、3、6 月余 21、84、175 天。未调股息、融券成本、保证金占用和跟踪误差。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>品种</th>
+<th>1 / 3 月基差</th>
+<th>年化 %</th>
+<th>1 月基差变化</th>
+<th>3 月基差变化</th>
+<th style="text-align:right">1 减 3 月</th>
+<th>变化</th>
+<th style="text-align:right">3 减 6 月</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IH</td>
+<td class="num">−9.70 / −45.30</td>
+<td class="num">−6.13 / −7.15</td>
+<td class="words">+6.92/+3.08/+6.27/+8.98</td>
+<td class="words">+7.52/+4.88/+10.87/+14.38</td>
+<td class="num">35.6</td>
+<td class="num">−0.6/−1.8/−4.6/−5.4</td>
+<td class="num">46.4</td>
+<td class="num">+3.8/−1.4/−3.0/+7.0</td>
+</tr>
+<tr>
+<td>IF</td>
+<td class="num">−17.84 / −65.84</td>
+<td class="num">−7.94 / −7.33</td>
+<td class="words">+4.66/+3.11/+7.06/−7.98</td>
+<td class="words">+8.06/+10.31/+11.66/−10.78</td>
+<td class="num">48.0</td>
+<td class="num">−3.4/−7.2/−4.6/+2.8</td>
+<td class="num">78.2</td>
+<td class="num">−1.4/−2.2/−7.4/+4.6</td>
+</tr>
+<tr>
+<td>IC</td>
+<td class="num">−29.97 / −136.17</td>
+<td class="num">−8.25 / −9.37</td>
+<td class="words">+13.08/+9.81/+19.50/+18.46</td>
+<td class="words">+15.68/+8.81/+21.10/+23.26</td>
+<td class="num">106.2</td>
+<td class="num">−2.6/+1.0/−1.6/−4.8</td>
+<td class="num">166.0</td>
+<td class="num">−7.6/−6.8/−7.0/−12.6</td>
+</tr>
+<tr>
+<td>IM</td>
+<td class="num">−25.68 / −123.28</td>
+<td class="num">−7.53 / −9.03</td>
+<td class="words">+19.69/+7.79/+13.48/+53.43</td>
+<td class="words">+24.89/+19.39/+26.48/+70.03</td>
+<td class="num">97.6</td>
+<td class="words">−5.2/−11.6/−13.0/−16.6</td>
+<td class="num">164.2</td>
+<td class="words">−8.0/−12.4/−12.8/−16.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>IM 两段跨期价差一周都压缩约 13 点。即便对空头而言，1 月的贴水负担已小于 3 月，仍隐含 25.68 点收敛成本。若现货不变、贴水收完，一手空头损失 5136 元。若反向买期货卖篮子，借券与分红都要付，缺可锁券源与分红预估，不把年化负基差当无风险收益。IM 3 月贴水收窄 24.89 点中，现货跌 133.89，期货跌 109。期指跌得较少足以产生这个结果。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>3 月合约收盘收益率差，百分点</th>
+<th style="text-align:right">1 日</th>
+<th style="text-align:right">3 日</th>
+<th style="text-align:right">5 日</th>
+<th style="text-align:right">20 日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF 减 IH</td>
+<td class="num">−0.48</td>
+<td class="num">−0.80</td>
+<td class="num">−1.21</td>
+<td class="num">−1.79</td>
+</tr>
+<tr>
+<td>IM 减 IF</td>
+<td class="num">−1.36</td>
+<td class="num">−1.93</td>
+<td class="num">−0.95</td>
+<td class="num">+4.57</td>
+</tr>
+<tr>
+<td>IM 减 IH</td>
+<td class="num">−1.84</td>
+<td class="num">−2.73</td>
+<td class="num">−2.16</td>
+<td class="num">+2.78</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>相对价值。</strong> 多 IH 空 IM 最能表达近期分化，多 IF 空 IM 手数更小，风险都不独立于 MO。<a href="https://www.investor.org.cn/xxzx/tjzl/tjnrgmjytx/yjs/kj/jyxl_3495/202302/P020230301605501986986.pdf#page=11" rel="noopener noreferrer" target="_blank">指数期货乘数</a>按 IH/IF 每点 300 元、IC/IM 每点 200 元。3 月多 1 IF 对空 1 IM 的名义为 115.11 对 116.14 万元。多 10 IH 对空 7 IM 约 811.92 对 813.01 万元。IF/IH 中若偏向 50，多 17 IH 对空 12 IF 约 1380.26 对 1381.32 万元，合约数大。即使第一组用假设 15% 双边保证金且无优惠，约占 34.69 万，若多腿跌 5%、空腿涨 5%，约亏 11.56 万，跳空和临时提保可令损失更大。现货对数收益相关1000 对 50 从 20 日 +0.23 变 5 日 −0.75，对 300 从 +0.89 变 +0.96。按 20 日数据，1000 对 300 的简单回归 Beta 约 0.889×32.14/9.12＝3.13，等名义配对还留下大量市场风险。只监测比价，不开相对价值仓。</p>
+<h3>周五有多少股票参与了反弹</h3>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/market_breadth/trade_date=2026-12-25/part-dfd280a3da56dd1c4cc1.parquet" rel="noopener noreferrer" target="_blank">市场宽度</a>和<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/stock_daily/trade_date=2026-12-25/part-b0a7e518f9da836975ce.parquet" rel="noopener noreferrer" target="_blank">25 日逐股</a>、<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/stock_daily/trade_date=2026-12-24/part-f296029ef7f5a8928fbc.parquet" rel="noopener noreferrer" target="_blank">24 日逐股</a>按 25 日成分对齐。最后一栏用两日收益率连乘，统计周四上涨者中周五已跌破周三收盘的数量。复算</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th style="text-align:right">涨 / 跌 / 平</th>
+<th style="text-align:right">成交额，亿元</th>
+<th style="text-align:right">上涨股成交占比</th>
+<th style="text-align:right">中位涨跌</th>
+<th style="text-align:right">20 日收盘新低 / 可算</th>
+<th style="text-align:right">隔日跌穿 / 周四上涨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">50</td>
+<td class="num">21 / 28 / 1</td>
+<td class="num">882.71</td>
+<td class="num">42.00%</td>
+<td class="num">−0.30%</td>
+<td class="num">17 / 50</td>
+<td class="num">9 / 19</td>
+</tr>
+<tr>
+<td class="num">300</td>
+<td class="num">109 / 183 / 8</td>
+<td class="num">3054.81</td>
+<td class="num">31.33%</td>
+<td class="num">−0.44%</td>
+<td class="num">92 / 300</td>
+<td class="num">67 / 143</td>
+</tr>
+<tr>
+<td class="num">500</td>
+<td class="num">153 / 334 / 13</td>
+<td class="num">2025.97</td>
+<td class="num">27.92%</td>
+<td class="num">−0.94%</td>
+<td class="num">156 / 499</td>
+<td class="num">130 / 241</td>
+</tr>
+<tr>
+<td class="num">1000</td>
+<td class="num">198 / 785 / 17</td>
+<td class="num">2619.78</td>
+<td class="num">26.36%</td>
+<td class="num">−2.05%</td>
+<td class="num">395 / 999</td>
+<td class="num">381 / 588</td>
+</tr>
+<tr>
+<td>全 A</td>
+<td class="num">735 / 4788 / 54</td>
+<td class="num">12349.95</td>
+<td class="num">24.50%</td>
+<td class="num">−3.21%</td>
+<td class="num">2759 / 5551</td>
+<td>不跨不同股票池外推</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/sector_rotation/trade_date=2026-12-25/part-7ed6f3ef07e242d88909.parquet" rel="noopener noreferrer" target="_blank">申万一级行业</a>31 个中 26 个跌。电子跌 3.89%，一周跌 9.54%，成交占全市场 21.10%。银行和非银分别涨 0.75% 和 0.82%。剔除这两类后，50/300/1000 中上涨分别为 10/38、70/254、184/972，上涨成交占比变为 24.84%、21.61%、25.83%。金融解释了相当一部分大盘成交优势。成交占比不能直接换成对指数的点数贡献。千指周四反弹股中约 65% 一天内吐光涨幅，尾部更差，市值最小千股仅 33 涨、961 跌，仍有 6 家无有效收益。周一若仅大盘金融拉升，小盘难以受益。若小盘上涨家数过半，放弃偏空。</p>
+<p><strong>资金的时间差。</strong> <a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/etf_flow/trade_date=2026-12-24/part-51948924956957e9fdd5.parquet" rel="noopener noreferrer" target="_blank">24 日 ETF</a>35 只净值已确认，按份额变化估算，50、300、500、1000 组净申赎约 −0.71、+31.45、−8.76、+11.59 亿元。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/etf_flow/trade_date=2026-12-25/part-e11449a5a1e5eea1a860.parquet" rel="noopener noreferrer" target="_blank">25 日</a>35 只确认数为零，流量未知。期权仓 25 日腾讯口径 510050、510300、510500、512100 的总份额逐一等于权益仓 24 日数。以 510300 为例，股份增量 7.335 亿乘周五市价 3.978 得约 +29.18 亿，不能再算一笔周五流入。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/margin_financing/trade_date=2026-12-24/part-cd1031951364772e5f2c.parquet" rel="noopener noreferrer" target="_blank">24 日两融</a>3898 家融资余额 20451.83 亿元、融券 224.75 亿元，可比融资净流出 13.97 亿元。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/margin_financing/trade_date=2026-12-25/part-4ffa9f0c5898de86e011.parquet" rel="noopener noreferrer" target="_blank">25 日</a>无有效余额。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/cffex_member_positions/trade_date=2026-12-25/part-c374cf10bc90ae0325c0.parquet" rel="noopener noreferrer" target="_blank">中金所排名</a>IM2703 多单榜前 20 增 15763 手，空单榜前 20 增 15300 手。名单可能交叠，不能以两数之差断言机构净方向，更不能推断政策性资金净买卖。</p>
+<p><strong>资金面和政策。</strong> <a href="https://github.com/farfromexact/China-Commodities-Engine/blob/a88f05855f61130293ab3aefbbdf7b037d889bec/data/report_input_latest.json" rel="noopener noreferrer" target="_blank">25 日回购</a>DR007 1.3009%，日 +5.36、周 −3.84 bp。R007 1.3973%，日 +5.89、周 +5.06 bp。两者利差从一周前 0.74 到 9.64 bp。GC007 1.440%，日 −1.5、周 +8 bp。跨年非银融资压力高于银行。<a href="https://www.cls.cn/detail/2573075" rel="noopener noreferrer" target="_blank">25 日债市</a>逆回购与 MLF 合计净回笼 2405 亿元，北京 16:30 十年活跃券 260016 为 1.530%（+1.1 bp），30 年 1.925%（+0.2 bp）。10 年、30 年期国债期货主力分别收 110.450、119.260，日跌 0.06%、0.18%。离岸人民币前日偏强，外汇端压力并未同步加重。<a href="https://www.stats.gov.cn/sj/sjjd/202611/t20261130_1965954.html" rel="noopener noreferrer" target="_blank">11 月制造业 PMI</a>49.4，大企业 49.6、小企业 47.8。<a href="https://news.10jqka.com.cn/20261214/c682857456.shtml" rel="noopener noreferrer" target="_blank">社融存量</a>同比 +7%，实体人民币贷款 +4.5%，政府债 +14.3%。<a href="https://www.stats.gov.cn/zwfwck/sjfb/202612/t20261215_1966081.html" rel="noopener noreferrer" target="_blank">前 11 月地产投资</a>同比 −22.1%。财政扩内需、<a href="https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml" rel="noopener noreferrer" target="_blank">稳市机制讨论</a>有助压低跳水概率，向小企业需求和回款传导仍有时滞。</p>
+<h3>早盘 30–45 分钟与收盘验证</h3>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/futures_intraday_5m/trade_date=2026-12-25/part-337153f51bf937f0df36.parquet" rel="noopener noreferrer" target="_blank">25 日期货五分钟</a>、<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/index_intraday_5m/trade_date=2026-12-25/part-7c7194665e4eab4fbf37.parquet" rel="noopener noreferrer" target="_blank">指数五分钟</a>均按区间终点，四组 1 月、3 月及现货各 48 根。10:00 至 10:15，IH2703 从 2722.8 升至 2724.0，IF 从 3862.4 降至 3859.4，IC 从 6263.6 降至 6231.6，IM 从 5886.6 降至 5846.4。9:40 至 13:45，IH/IM 比价由日内低点到高点，收盘略回落。趋势由小盘下跌主导，时间上早于收盘后政策消息。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>时刻</th>
+<th style="text-align:right">IM2701</th>
+<th style="text-align:right">该合约持仓</th>
+<th style="text-align:right">中证 1000</th>
+<th style="text-align:right">收盘基差或时点差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周四收盘</td>
+<td class="num">6019.0</td>
+<td class="num">110309</td>
+<td class="num">6064.37</td>
+<td class="num">−45.37</td>
+</tr>
+<tr>
+<td class="num">10:00</td>
+<td class="num">5993.6</td>
+<td class="num">105515</td>
+<td class="num">6034.38</td>
+<td class="num">−40.78</td>
+</tr>
+<tr>
+<td class="num">10:15</td>
+<td class="num">5953.6</td>
+<td class="num">105628</td>
+<td class="num">5998.80</td>
+<td class="num">−45.20</td>
+</tr>
+<tr>
+<td class="num">13:45</td>
+<td class="num">5884.4</td>
+<td class="num">109029</td>
+<td class="num">5922.34</td>
+<td class="num">−37.94</td>
+</tr>
+<tr>
+<td class="num">15:00</td>
+<td class="num">5904.8</td>
+<td class="num">115544</td>
+<td class="num">5930.48</td>
+<td class="num">−25.68</td>
+</tr>
+</tbody>
+</table></div>
+<p>IM2701 开 6020。前 30 分钟价跌减仓，包含平仓，无法靠持仓识别哪方主动。10:15 现货跌穿 6000，期货继续走低，持仓才微增。IM2703 持仓从前收 245532 降至 10:15 的 233494，收升至 264488。午后新开仓与对冲增加更可信，单纯空头回补不能解释全天。13:45 后 IM2701 回升 20.4 点，现货只回 8.14 点，约 60% 来自贴水收窄。若尾盘追反转，买到的现货修复很少。反过来，早盘跌势虽延续，也没充分理由隔周末裸空。</p>
+<h3>指数期权四周期检查</h3>
+<p>下列用 2027 年 1 月 15 日同一期权系列，优先中金所结算、缺失才看收盘。五日各标的共 15 组在快照与历史中核对一致。22 日全链 664/668，缺 HO2703 的 2475、2950 购沽四腿，未波及 1 月。25 日 672/672。IV 按 %，变动、RR、BF 按波动率百分点。RR25＝25Δ 购减沽，BF25＝两翼均值减 ATM。原始值先算后四舍五入，表中可能差 0.01。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>系列</th>
+<th>指标</th>
+<th style="text-align:right">当前</th>
+<th style="text-align:right">Δ1 日</th>
+<th style="text-align:right">Δ3 日</th>
+<th style="text-align:right">Δ5 日</th>
+<th style="text-align:right">Δ20 日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HO</td>
+<td>ATM</td>
+<td class="num">10.63</td>
+<td class="num">−0.13</td>
+<td class="num">−1.16</td>
+<td class="num">−1.43</td>
+<td class="num">−7.17</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>25Δ 购</td>
+<td class="num">11.01</td>
+<td class="num">−0.28</td>
+<td class="num">−0.67</td>
+<td class="num">−0.77</td>
+<td class="num">−7.49</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>25Δ 沽</td>
+<td class="num">11.11</td>
+<td class="num">−0.15</td>
+<td class="num">−1.03</td>
+<td class="num">−1.71</td>
+<td class="num">−6.79</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>10Δ 购</td>
+<td class="num">12.14</td>
+<td class="num">−0.24</td>
+<td class="num">−1.22</td>
+<td class="num">−1.04</td>
+<td class="num">−8.61</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>10Δ 沽</td>
+<td class="num">12.38</td>
+<td class="num">+0.32</td>
+<td class="num">−0.55</td>
+<td class="num">−1.59</td>
+<td class="num">−6.75</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>RR25</td>
+<td class="num">−0.10</td>
+<td class="num">−0.13</td>
+<td class="num">+0.36</td>
+<td class="num">+0.95</td>
+<td class="num">−0.70</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>BF25</td>
+<td class="num">0.43</td>
+<td class="num">−0.09</td>
+<td class="num">+0.31</td>
+<td class="num">+0.18</td>
+<td class="num">+0.03</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>ATM</td>
+<td class="num">14.76</td>
+<td class="num">−0.31</td>
+<td class="num">−0.78</td>
+<td class="num">−1.26</td>
+<td class="num">−7.18</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>25Δ 购</td>
+<td class="num">15.12</td>
+<td class="num">−0.13</td>
+<td class="num">−0.52</td>
+<td class="num">−0.96</td>
+<td class="num">−8.40</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>25Δ 沽</td>
+<td class="num">15.73</td>
+<td class="num">−0.10</td>
+<td class="num">−0.62</td>
+<td class="num">−1.10</td>
+<td class="num">−5.95</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>10Δ 购</td>
+<td class="num">16.25</td>
+<td class="num">−0.03</td>
+<td class="num">−0.26</td>
+<td class="num">−1.55</td>
+<td class="num">−10.40</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>10Δ 沽</td>
+<td class="num">17.48</td>
+<td class="num">−0.68</td>
+<td class="num">−1.33</td>
+<td class="num">−1.65</td>
+<td class="num">−5.31</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>RR25</td>
+<td class="num">−0.61</td>
+<td class="num">−0.03</td>
+<td class="num">+0.09</td>
+<td class="num">+0.14</td>
+<td class="num">−2.45</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>BF25</td>
+<td class="num">0.67</td>
+<td class="num">+0.19</td>
+<td class="num">+0.21</td>
+<td class="num">+0.23</td>
+<td class="num">+0.01</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>ATM</td>
+<td class="num">30.28</td>
+<td class="num">+0.64</td>
+<td class="num">+1.57</td>
+<td class="num">+0.82</td>
+<td class="num">−12.24</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>25Δ 购</td>
+<td class="num">28.66</td>
+<td class="num">+0.24</td>
+<td class="num">+0.89</td>
+<td class="num">−0.01</td>
+<td class="num">−15.43</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>25Δ 沽</td>
+<td class="num">33.81</td>
+<td class="num">+1.13</td>
+<td class="num">+2.96</td>
+<td class="num">+2.23</td>
+<td class="num">+0.42</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>10Δ 购</td>
+<td class="num">29.87</td>
+<td class="num">+0.82</td>
+<td class="num">+1.99</td>
+<td class="num">+0.47</td>
+<td class="num">−15.33</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>10Δ 沽</td>
+<td class="num">37.98</td>
+<td class="num">+1.77</td>
+<td class="num">+3.73</td>
+<td class="num">+2.32</td>
+<td class="num">−4.45</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>RR25</td>
+<td class="num">−5.14</td>
+<td class="num">−0.89</td>
+<td class="num">−2.07</td>
+<td class="num">−2.24</td>
+<td class="num">−15.85</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>BF25</td>
+<td class="num">0.95</td>
+<td class="num">+0.05</td>
+<td class="num">+0.35</td>
+<td class="num">+0.28</td>
+<td class="num">+4.73</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>系列</th>
+<th>量仓与沽购比</th>
+<th style="text-align:right">当前</th>
+<th style="text-align:right">Δ1 日</th>
+<th style="text-align:right">Δ3 日</th>
+<th style="text-align:right">Δ5 日</th>
+<th style="text-align:right">Δ20 日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HO</td>
+<td>成交</td>
+<td class="num">17715</td>
+<td class="num">+2411</td>
+<td class="num">+999</td>
+<td class="num">+6354</td>
+<td class="num">+11654</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>持仓</td>
+<td class="num">35922</td>
+<td class="num">+516</td>
+<td class="num">+4098</td>
+<td class="num">+9111</td>
+<td class="num">+29074</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>成交 PCR</td>
+<td class="num">0.577</td>
+<td class="num">+0.002</td>
+<td class="num">−0.024</td>
+<td class="num">−0.066</td>
+<td class="num">−0.003</td>
+</tr>
+<tr>
+<td>HO</td>
+<td>持仓 PCR</td>
+<td class="num">0.625</td>
+<td class="num">+0.005</td>
+<td class="num">−0.049</td>
+<td class="num">−0.106</td>
+<td class="num">−0.425</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>成交</td>
+<td class="num">54300</td>
+<td class="num">+12140</td>
+<td class="num">−4871</td>
+<td class="num">+9142</td>
+<td class="num">+31253</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>持仓</td>
+<td class="num">101482</td>
+<td class="num">+1252</td>
+<td class="num">+9924</td>
+<td class="num">+27407</td>
+<td class="num">+82408</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>成交 PCR</td>
+<td class="num">0.610</td>
+<td class="num">+0.030</td>
+<td class="num">−0.102</td>
+<td class="num">−0.027</td>
+<td class="num">+0.039</td>
+</tr>
+<tr>
+<td>IO</td>
+<td>持仓 PCR</td>
+<td class="num">0.579</td>
+<td class="num">−0.016</td>
+<td class="num">−0.046</td>
+<td class="num">−0.083</td>
+<td class="num">−0.357</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>成交</td>
+<td class="num">299842</td>
+<td class="num">+63395</td>
+<td class="num">+42018</td>
+<td class="num">+81002</td>
+<td class="num">+236618</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>持仓</td>
+<td class="num">204310</td>
+<td class="num">+13420</td>
+<td class="num">+35619</td>
+<td class="num">+54652</td>
+<td class="num">+161738</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>成交 PCR</td>
+<td class="num">0.965</td>
+<td class="num">+0.082</td>
+<td class="num">+0.095</td>
+<td class="num">+0.224</td>
+<td class="num">+0.347</td>
+</tr>
+<tr>
+<td>MO</td>
+<td>持仓 PCR</td>
+<td class="num">0.691</td>
+<td class="num">−0.046</td>
+<td class="num">−0.111</td>
+<td class="num">−0.162</td>
+<td class="num">−0.171</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>判断。</strong> HO 的远虚沽日涨 0.32 点，但五日仍降 1.59，不能认定避险全面升温。IO 两翼总体回落，购增仓 1435 手、沽减 183 手。MO 25Δ 沽五日涨 2.23、购几乎不动，10Δ 沽单日涨 1.77。成交 PCR 上升，持仓 PCR 反降，因购增 10913 手、沽仅增 2507。日内对冲换手比单边买沽囤仓更符合数据，无法辨认所有主动买卖。11 月 27 日 IM2701 收 5903.8，较前结 5367.2 接近涨 10%，当日 MO 远期比期货结算高 91.59 点。20 日 RR 的大跌包含上次极端右翼的消退和期限缩短。</p>
+<p><strong>价格口径敏感性。</strong> <a href="https://github.com/farfromexact/China-Options-Engine/blob/7da8736b4808821e2b321cc18f19a11f18fbc1f2/data/radar_latest.json" rel="noopener noreferrer" target="_blank">买卖中价</a>过滤极宽价差后，1 月 HO/IO/MO 平值 IV 为 10.60/14.74/30.41%，RR 为 −0.22/−0.64/−4.97。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet" rel="noopener noreferrer" target="_blank">权益仓收盘估计</a>为 10.61/14.71/30.19%，RR −0.31/−0.61/−5.05。定性一致。<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-24/part-555ec03de6923816fb59.parquet" rel="noopener noreferrer" target="_blank">24 日</a>到<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet" rel="noopener noreferrer" target="_blank">25 日</a>，MO 平值从 6100 一档购沽均值 28.59% 移到 5900 的 30.19%。固定 5900 则 30.235%→30.19%，固定 5600 沽 33.50%→33.67%。市场走到了左翼，保护成本上升有一部分是档位变化。商品仓 14 腿收盘模型给出 28.984%→30.282%，其部分翼缺失，不填零。权益仓 1 月 MO 成交/持仓 298976/205176 与上表有差，故主表量仓始终用期权仓，权益仓限用于交叉验证和逐腿风险。</p>
+<h3>期限、Gamma 迁移和合成远期</h3>
+<p>下表 Gamma 取 1 月同一行权价的绝对敞口峰值，括号为每变动 1% 的模型量级，亿元。按当前、1、3、5、20 日前排列，期限差同序。仅能描述集中位置，客户和做市商净正负未知。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>系列</th>
+<th>1 / 2 / 3 / 6 月 ATM IV %</th>
+<th>1 月减 3 月，点</th>
+<th>Gamma 首峰及规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HO</td>
+<td class="words">10.63 / 11.54 / 13.19 / 13.77</td>
+<td class="notes">−2.56 / −2.09 / −1.71 / −1.43 / +1.48</td>
+<td class="notes">2750(2.38) / 2750(2.25) / 2800(2.08) / 2800(1.67) / 2800(0.16)</td>
+</tr>
+<tr>
+<td>IO</td>
+<td class="words">14.76 / 15.09 / 16.33 / 17.04</td>
+<td class="notes">−1.57 / −1.38 / −1.12 / −1.23 / +1.91</td>
+<td class="notes">4000(5.81) / 4000(6.36) / 4000(5.76) / 4000(3.92) / 4000(0.36)</td>
+</tr>
+<tr>
+<td>MO</td>
+<td class="words">30.28 / 27.78 / 27.59 / 27.59</td>
+<td class="notes">+2.69 / +2.49 / +1.99 / +1.18 / +5.49</td>
+<td class="notes">6200(5.25) / 6200(5.65) / 6200(5.35) / 6200(4.48) / 5500(0.46)</td>
+</tr>
+</tbody>
+</table></div>
+<p>HO 峰从 2800 降到 2750，最接近现货。IO 峰仍在 4000，MO 主峰仍在上方 6200，第二峰 6000 约 4.60 亿元。MO 收盘已离开主峰，不能用 6200 机械预测回归。</p>
+<p>下面比较期权仓合成远期与同到期期货结算，差为前者减后者，历史列为当日差值，单位均为点。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>系列</th>
+<th>当前合成 / 期货结算</th>
+<th style="text-align:right">当前差</th>
+<th style="text-align:right">1 日前</th>
+<th style="text-align:right">3 日前</th>
+<th style="text-align:right">5 日前</th>
+<th style="text-align:right">20 日前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HO2701</td>
+<td class="num">2745.13 / 2745.40</td>
+<td class="num">−0.27</td>
+<td class="num">1.10</td>
+<td class="num">2.90</td>
+<td class="num">5.96</td>
+<td class="num">12.63</td>
+</tr>
+<tr>
+<td>HO2703</td>
+<td class="num">2710.95 / 2710.60</td>
+<td class="num">0.35</td>
+<td class="num">1.93</td>
+<td class="num">5.07</td>
+<td class="num">7.05</td>
+<td class="num">9.90</td>
+</tr>
+<tr>
+<td>IO2701</td>
+<td class="num">3890.19 / 3892.80</td>
+<td class="num">−2.61</td>
+<td class="num">0.47</td>
+<td class="num">1.54</td>
+<td class="num">10.36</td>
+<td class="num">19.81</td>
+</tr>
+<tr>
+<td>IO2703</td>
+<td class="num">3845.67 / 3842.80</td>
+<td class="num">2.87</td>
+<td class="num">4.14</td>
+<td class="num">4.82</td>
+<td class="num">16.51</td>
+<td class="num">24.21</td>
+</tr>
+<tr>
+<td>MO2701</td>
+<td class="num">5911.92 / 5909.60</td>
+<td class="num">2.32</td>
+<td class="num">−1.98</td>
+<td class="num">−5.40</td>
+<td class="num">7.10</td>
+<td class="num">91.59</td>
+</tr>
+<tr>
+<td>MO2703</td>
+<td class="num">5817.00 / 5806.60</td>
+<td class="num">10.40</td>
+<td class="num">0.88</td>
+<td class="num">2.45</td>
+<td class="num">17.60</td>
+<td class="num">66.86</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实际能否锁住。</strong> 用逐执行价复核，K＋exp(rT)×(购−沽)近似合成远期。IO 3 月 3800 至 4000 五档最后成交对 IF 收盘的差额中位数 8.22→13.17 点。25 日 3900 档以 96.0、147.2、年率 1.5%、84 天算 3848.62，比 IF 收高 11.62。要卖合成、买期货，按可见购买一 95 和沽卖一 154 重算只剩 3.80，五档中位数只余 1.73，且没扣期货买价和费用。盘口各仅一张，同档须三组期权才配一手 IF，收盘也不同步。MO2703 合成差从 0.88 到 10.40 需复核盘口。两者都不列套利单。</p>
+<h3>现货波动、ETF 替代与结构选择</h3>
+<p>实现波动率以指数收盘对数收益样本标准差乘 √252 算。5 / 10 / 20 日分别为上证 50 的 3.68 / 4.64 / 5.07%，沪深 300 的 5.92 / 5.68 / 9.12%，中证 500 的 22.31 / 16.73 / 25.13%，中证 1000 的 33.51 / 24.13 / 32.14%。1 月 HO、IO、MO 的 IV 减 20 日实现为 +5.56、+5.64、−1.86 点。换 10 日后 MO 还贵 6.15 点，方向判断比单纯买波动更重要。</p>
+<p><a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet" rel="noopener noreferrer" target="_blank">权益仓 ETF 期限表</a>与<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet" rel="noopener noreferrer" target="_blank">逐腿计算</a>。1、2、3 月到期分别为 27、24、24 日，下表除期限外均为 1 月系列。Gamma 为按执行价汇总的首峰，箭头指周四到周五。缺失不做插值。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>ETF</th>
+<th>ATM IV 1 / 2 / 3 月 %</th>
+<th style="text-align:right">RV20 %</th>
+<th style="text-align:right">RR25</th>
+<th>成交 / 持仓 PCR</th>
+<th style="text-align:right">成交</th>
+<th style="text-align:right">持仓及日变</th>
+<th>Gamma 峰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">510050</td>
+<td class="words">10.55 / 12.00 / 13.69</td>
+<td class="num">7.86</td>
+<td class="num">−0.58</td>
+<td class="num">0.818 / 0.929</td>
+<td class="num">328099</td>
+<td class="words">697036，+21350</td>
+<td>2.85→2.85</td>
+</tr>
+<tr>
+<td class="num">510300</td>
+<td class="words">14.87 / 15.74 / 16.64</td>
+<td class="num">7.90</td>
+<td>缺</td>
+<td class="num">0.809 / 0.895</td>
+<td class="num">286065</td>
+<td class="words">555582，+22427</td>
+<td>4.1→4.0</td>
+</tr>
+<tr>
+<td class="num">159919</td>
+<td class="words">14.46 / 15.64 / 16.73</td>
+<td class="num">8.29</td>
+<td class="num">−0.85</td>
+<td class="num">0.509 / 0.590</td>
+<td class="num">31669</td>
+<td class="words">51820，+5039</td>
+<td>4.2→4.3</td>
+</tr>
+<tr>
+<td class="num">510500</td>
+<td class="words">26.57 / 27.29 / 27.04</td>
+<td class="num">23.15</td>
+<td class="num">−2.56</td>
+<td class="num">0.962 / 0.947</td>
+<td class="num">774275</td>
+<td class="words">636224，+37159</td>
+<td>6.5→6.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>交易选择。</strong> IC 只用 510500、IO 或 MO 代理，后两者分别有大盘风格与小盘左尾偏差。ETF 与指数到期还错开 12 天，跨事件数量、派息和交收方式都不同。500 ETF 沽翼较千指便宜，但 500 的隔日跌穿比例也较低，不能按同一风险定价。</p>
+<ul>
+<li><strong>长短 Gamma。</strong> HO 和 IO 的 IV 高过近期实现，假期短 Gamma 的尾部损失仍大。有限损失铁蝶在政策跳涨时也会打到翼端，不开。MO 方向用竖式沽差，卖出较贵的下腿，限制净 Vega 与时间损耗。止盈提前于 5600，接近下腿时 Gamma、Vega 均可翻负。</li>
+<li><strong>日历、对角与蝶式。</strong> MO 1–3 月远期波动粗算 √[(84×27.59²−21×30.28²)/63]＝26.63%。卖近买远能卖到倒挂，但短近月 Gamma 正对周末和 PMI，长远月 Vega 无法精确对冲。反做承担近月损耗和远月尾部，均放弃。5900/5700/5500 对称沽蝶需要到期靠近 5700，若直接跌穿 5500 到期保护消失。看涨价差等政策带来连续宽度修复再重估。当前唯一进入统一榜单的中国表达仍是第五节的 MO 方案。</li>
+</ul>
+</div><div class="doc chapter" data-section="9"><h2>九、今日事件日历</h2>
+<p>以下全部为北京时间。美国东部冬令时加 13 小时，中部加 14 小时，东京减 1 小时。未来 24 小时至 12 月 27 日 10:03，未来七天至 2027 年 1 月 2 日 10:03。下列为当时已知的安排或常规时刻推算，未使用任何后续结果。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件与证据</th>
+<th>交易处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="words">未来 24 小时，全段</td>
+<td class="notes">海湾与红海<a href="https://www.ukmto.org/-/media/ukmto/products/20261225-ukmto_warning_270_26.pdf?rev=56a8685a8e0d4a2591d908f74bd964ea#page=1" rel="noopener noreferrer" target="_blank">航行通报</a>、装船与保险变化，芯片法案签署状态及中方回应，均无预定时刻</td>
+<td class="words">休市无法保证止损。保留现金，核对实际减运，消息重复不计第二次冲击</td>
+</tr>
+<tr>
+<td class="words">12 月 27 日周日 09:30</td>
+<td class="words"><a href="https://www.stats.gov.cn/sj/fbrc/bnxxfb/" rel="noopener noreferrer" target="_blank">统计局工业经济效益</a>，看前 11 月利润、应收和存货</td>
+<td class="words">周一开盘先等 45 分钟，若盈利和小盘宽度共同改善，撤销 MO</td>
+</tr>
+<tr>
+<td class="words">28 日周一 07:00 / 07:50</td>
+<td class="notes"><a href="https://www.cmegroup.com/markets/energy/crude-oil/micro-wti-crude-oil/specs/options" rel="noopener noreferrer" target="_blank">CME 原油</a>和<a href="https://www.cmegroup.com/markets/metals/precious/gold/specs/options?videoId=6374185538112" rel="noopener noreferrer" target="_blank">黄金</a>按周日芝加哥 17:00 常规重开。<a href="https://www.boj.or.jp/en/about/calendar" rel="noopener noreferrer" target="_blank">日银 12 月会议意见摘要</a></td>
+<td class="notes">不在首笔成交追价，比较 2、3 月月差。日元若急升，先降科技和小盘合计方向风险</td>
+</tr>
+<tr>
+<td class="words">28 日 09:00 / 09:30 起</td>
+<td class="notes">国内商品日盘、A 股与股指日盘。28–31 日早盘核对央行操作公告、R007 与 DR007，金额待定</td>
+<td class="words">先看 SC 夜盘涨幅能否保留。股指只在第五节的同步观测窗口决策</td>
+</tr>
+<tr>
+<td class="words">28 日 21:30 / 22:30</td>
+<td class="words"><a href="https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-23-26.pdf#page=8" rel="noopener noreferrer" target="_blank">美国商品贸易与零售、批发库存初值</a>，随后<a href="https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&amp;lid=SGENCGGCGMITLForeignExchange" rel="noopener noreferrer" target="_blank">美股常规开盘</a></td>
+<td class="words">22:30 后观察芯片、软件与宽度，最早 23:00 重新评分 QQQ</td>
+</tr>
+<tr>
+<td class="words">29 日周二 00:30 / 02:00，30 日周三 02:00</td>
+<td class="notes"><a href="https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf#page=1" rel="noopener noreferrer" target="_blank">财政部排期</a>与<a href="https://financeintime.com/news/2026/12/25/the-last-week-of-2026-brings-183-billion-of-note-sales-and-the-fed-s-minutes" rel="noopener noreferrer" target="_blank">25 日预告</a>。<a href="https://tbilldesk.com/auctions/2026-12-28-2-year-note-91282csc6/" rel="noopener noreferrer" target="_blank">2 年 690 亿</a>、<a href="https://tbilldesk.com/auctions/2026-12-28-5-year-note-91282csd4/" rel="noopener noreferrer" target="_blank">5 年 700 亿</a>、<a href="https://tbilldesk.com/auctions/2026-12-29-7-year-note-91282cse2/" rel="noopener noreferrer" target="_blank">7 年 440 亿</a>美元竞争投标依次截止，公告均为 23 日</td>
+<td class="notes">每场前先降净久期，不预押尾差。记录发行前收益率、投标倍数与交易商分配，连续走弱才复核金债组合</td>
+</tr>
+<tr>
+<td class="words">29 日 22:00</td>
+<td class="words"><a href="https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-23-26.pdf#page=8" rel="noopener noreferrer" target="_blank">美国 FHFA 与凯斯席勒房价</a></td>
+<td class="words">若中段利率跳升而信用稳定，避免把地产数据单独当股市转空</td>
+</tr>
+<tr>
+<td>30 日日盘</td>
+<td class="words"><a href="https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/HKFE/2025/MO_DT_120_25_c.pdf#page=5" rel="noopener noreferrer" target="_blank">香港 12 月股指期货最后交易及指数期权到期</a>，31 日最终结算</td>
+<td class="words">移仓造成的价差不计入 A 股方向验证，降低临近到期的裸露 Gamma</td>
+</tr>
+<tr>
+<td class="words">30 日 22:45 / 23:30</td>
+<td class="words"><a href="https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-23-26.pdf#page=8" rel="noopener noreferrer" target="_blank">芝加哥 PMI</a>，<a href="https://www.eia.gov/petroleum/supply/weekly/schedule.php" rel="noopener noreferrer" target="_blank">EIA 周度库存</a>按常规周三时点，未见特别顺延</td>
+<td class="notes">EIA 前若无实物流失减半油仓。原油和成品油继续累库且月差回落时退出，不裸卖波动</td>
+</tr>
+<tr>
+<td class="words">31 日周四 03:00 / 04:30</td>
+<td class="words"><a href="https://www.federalreserve.gov/newsevents/2026-december.htm" rel="noopener noreferrer" target="_blank">联储 12 月 8–9 日会议纪要</a>、<a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm?page=1" rel="noopener noreferrer" target="_blank">CFTC 持仓</a>按公布日程</td>
+<td class="notes">若 QQQ 已升级，纪要前至少减半 Delta 和 Vega，留限损价差。持仓是滞后截面</td>
+</tr>
+<tr>
+<td class="words">31 日 09:30</td>
+<td class="words"><a href="https://www.stats.gov.cn/sj/fbrc/bnxxfb/" rel="noopener noreferrer" target="_blank">中国 12 月 PMI</a>，重点为新订单和小企业</td>
+<td class="notes">若前一日仍持 MO，先降半仓或单组平仓，数据强且宽度恢复则清仓，最晚 14:45 退出</td>
+</tr>
+<tr>
+<td class="words">31 日 12:00 / 12:30 及晚间</td>
+<td class="notes"><a href="https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/MO_DT_247_26_c.pdf#page=2" rel="noopener noreferrer" target="_blank">港股股票期权与主要股指期权、期货半日市</a>，相应下午与夜间交易受限。<a href="https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834540.html" rel="noopener noreferrer" target="_blank">上期所</a>及<a href="https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834543.html" rel="noopener noreferrer" target="_blank">上期能源</a>无当晚夜盘</td>
+<td class="notes">午前处理香港到期和对冲，国内商品日盘结束前检查节假日保证金，不依靠当晚补救</td>
+</tr>
+<tr>
+<td class="words">31 日 21:30</td>
+<td class="notes"><a href="https://www.usbank.com/content/dam/usbank/en/documents/pdfs/corporate-and-commercial-banking/econ-weekly-pdf-12-23-26.pdf#page=8" rel="noopener noreferrer" target="_blank">美国初请失业金</a>，12 月 23 日调查预期 18.8 万，前值 18.1 万</td>
+<td class="words">假日周噪声高。仅在美元、短端同步反应时调整风险，不围绕单点增加 Vega</td>
+</tr>
+<tr>
+<td class="words">1 月 1 日至 2 日 10:03</td>
+<td class="words"><a href="https://www.sse.com.cn/disclosure/dealinstruc/closed/" rel="noopener noreferrer" target="_blank">沪市元旦休市</a>、<a href="https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/MO_DT_247_26_c.pdf#page=2" rel="noopener noreferrer" target="_blank">香港假期安排</a>、<a href="https://www.nyse.com/trade/hours-calendars?icid=SGLPUWCENMSFATHCK02&amp;lid=SGENCGGCGMITLForeignExchange" rel="noopener noreferrer" target="_blank">美股元旦休市</a>与周末</td>
+<td class="words">现金优先。保留的尾部结构按全额权利金归零做压力测试，假期无自动展期</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>排除误报。</strong> <a href="https://www.federalreserve.gov/newsevents/2026-december.htm" rel="noopener noreferrer" target="_blank">联储本月日历</a>未核实七天内另有政策会议或已定的重要公开讲话。OPEC+ 未核到窗口内新配额会议，按突发消息看待。主要 AI 公司没有核实到本周新的正式财报时点，滚动财报网页缺可靠截点，不能据此卖财报波动。全国财政工作会议已作背景，未核到下一次中国重要政策会议的明确时刻。中国 CPI/PPI 本月于 9 日发布，未确认本窗口再发布或有新的社融信贷发布日期。</p>
+<p><strong>窗口外的风险边界。</strong> <a href="https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar" rel="noopener noreferrer" target="_blank">ISM</a>制造业、服务业分别排在 1 月 5、7 日 23:00。<a href="https://www.bls.gov/schedule/2027/01_sched_list.htm" rel="noopener noreferrer" target="_blank">美国劳工统计局</a>排定 5 日 23:00 职位空缺，8 日 21:30 非农，13 日 21:30 CPI，14 日 21:30 PPI。<a href="https://www.census.gov/retail/release_schedule.html" rel="noopener noreferrer" target="_blank">零售销售</a>1 月 15 日按常规为 21:30，<a href="https://www.bea.gov/data/personal-consumption-expenditures-price-index" rel="noopener noreferrer" target="_blank">PCE</a>下次为 1 月 28 日，具体时分复核后再交易。按<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/futures_daily/trade_date=2026-12-25/part-0098ee617079360f132b.parquet" rel="noopener noreferrer" target="_blank">中金所合约信息</a>与<a href="https://github.com/farfromexact/China-Equity-Engine/blob/829da495c419dbd1eb55c688723b79f736f6e917/data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet" rel="noopener noreferrer" target="_blank">期权到期表</a>，1 月 15 日、2 月 19 日、3 月 19 日分别是对应股指期货交割和指数期权到期日，主要 ETF 期权下一次是 1 月 27 日。以上均在七日窗外，当前三张交易卡均计划在行权周前平仓。</p>
+</div><div class="doc chapter" data-section="10"><h2>十、今日行动清单</h2>
+<p>A. 今天可以立即建立的仓位为零，继续空仓。<br/>
+B. 只保留周一两笔条件方案，WTI 2 月 83/89 看涨价差等近月和月差同步上破，MO 1 月 5900/5600 看跌价差等 IM 反弹失败且宽度仍弱，分别限付 1.60 美元/桶、82 点。<br/>
+C. 观察软件是否补跌再评 QQQ，黄金等实际利率与美元偏强时独立突破，长债等拍卖验证。<br/>
+D. 撤销旧郑棉方案，避免裸空 IM、追油价跳空、裸卖节日波动及把合成远期账面差当成已锁定利润。</p>
+</div></article></section><div class="leadTools" style="padding:8px 0 18px"><button id="prev">上一节</button><button id="toall">恢复全文</button><button id="next">下一节</button></div></section>
+<section id="methods" class="sheet" hidden><h2>这次怎样复跑</h2>
+<p><strong>研究时钟固定在北京时间 2026 年 12 月 26 日周六 10:03。</strong> 中国日盘截至 12 月 25 日，夜盘另按实际时间取数。美国资产按各交易所的假期安排使用截点前最后可得报价。已公布的未来日历可以用，截点后的经济数据、价格和事件结果不能用。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>实际处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究员</td>
+<td class="notes">只开一个全新会话（gpt-6.3-astra），未继承父对话。创建时指定 Max，核对运行记录，未切换推理强度，未再委派。没有重抽、挑选结果或要求改分。</td>
+</tr>
+<tr>
+<td>原始任务</td>
+<td class="notes">用 <a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/prompts/radar_evening.md" rel="noopener noreferrer" target="_blank">9 月 5 日晚报原文</a> 执行十章。按指定时点代替每日 20:00，跳过自动归档、发布和定时安排，研究结果留在本机。</td>
+</tr>
+<tr>
+<td>指纹</td>
+<td class="notes">GPT 附件中所附的 Prompt 与研究员取回的文件逐字节一致。用固定 Git 对象核对了原版 Prompt、3 份报告、16 份数据，共 20 份文件。4 个较大的文件在工具记录里只显示部分内容，改用实际保存的完整字节复算 Git 对象标识，20 份均一致。</td>
+</tr>
+<tr>
+<td>历史报告</td>
+<td class="notes"><a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/reports/2026/09/2026-09-05_evening.md" rel="noopener noreferrer" target="_blank">9 月 5 日晚报</a>、<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/reports/2026/12/25/20261225T170945%2B0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md" rel="noopener noreferrer" target="_blank">12 月 25 日 16:38 报告</a>、<a href="https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/latest/global.md" rel="noopener noreferrer" target="_blank">12 月 26 日 07:21 报告</a> 均保留全文。后两份按 07:43:59 的归档版本固定。</td>
+</tr>
+<tr>
+<td>仓库数据</td>
+<td class="notes">Equity 829da49、Commodities a88f058、Options 7da8736。另含 12 月 23 日和 24 日的权益快照。四份 Parquet 分别有期权到期数据 54 行、宽度 10 行、期权曲面 1,770 行、板块 156 行。明细、链接及校验值见校验包。</td>
+</tr>
+<tr>
+<td>外部材料</td>
+<td class="notes">把 GPT 留存的 83 条外部来源网址与 16 个数据文件网址按网址排序交给研究员，移除报告中的标签、名次、分数与解读。研究员自行取数、联网补证，行情核对使用 WindPy API，未使用 Wind MCP。研究员另从相同提交读取 16 份明细，包括股指 5 分钟行情、成分股日线、持仓、夜盘和 ETF 数据。明细表单列，不能确定 GPT 当时也读过它们。</td>
+</tr>
+<tr>
+<td>交卷后</td>
+<td class="notes">先锁定研究员原始 Markdown 与 SHA-256，再比较两版的榜单、交易卡、专项和行动清单。原始报告不作事后改写。原件共 72,537 字节，SHA-256 为 <code>5d9649d8ae0e20736baa71357def687f7fd0cd77ad7c41a9f50749b85078577c</code>。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>这次隔离了什么</h3>
+<p>新会话没收到 12 月 26 日 10:03 那份报告、目标分数、交易结论或排名。它能看到 GPT 当时引用的资料，部分网址带有品种名。9 月 5 日的历史报告也明确给过多 IH、空 IM <strong>96 分</strong>。因此，重复选中同一主题能说明在这组输入下判断相近，无法证明研究员从零扫描时也必然找到它。</p>
+<p>能锁定的是原文、报告版本和数据文件。网页可能更新，研报中留下的引用也无法还原 GPT 当时接触过的全部网页、完整对话状态、模型和推理强度。按研究员的核验记录，83 个外部地址均尝试过，其中 15 个原址不可访问，另有 3 个没有可用正文。研究员改查有日期的历史行、原始来源和转载。25 日 ETF 净申赎及两融没能确认，境外部分期权依赖代理估值。这里比较的是同截点的一次复跑，不能从这一对结果推算稳定复现概率、实盘胜率或收益率。</p>
+<h3>如何检查</h3>
+<p>网页保留两份报告的十章供逐节对读。GPT 部分由原 HTML 中的研究正文和表格提取，省略原交互图表和计算器。Max 部分来自封存的 Markdown。前面的摘要与复核均由我在交卷后撰写。校验包内附原始报告、任务说明、输入网址、研究员取数记录、各项得分与文件校验值。解压后，work 目录含 36 份固定文件、6 个离线计算脚本和 1 份 Wind 历史核价表，原始 Markdown 的本地链接对应这些文件。包内不含外部网站镜像或 Wind 联网提数程序。网页内仅保留可用的公开网址。</p>
+<details><summary>9 月 5 日晚报 Prompt 原文</summary><pre>每天北京时间20:00运行“全球跨资产高风险机会雷达（晚间版）”。用户风险偏好非常高，具备股票、股指期货、国债期货、商品期货、外汇、ETF、场内及场外期权、利率互换、掉期和其他衍生品的投资资格。本任务只提供研究和交易决策支持，不自动下单。
+必须联网查询最新信息，优先使用美国财政部、Federal Reserve、FRED、BLS、BEA、CFTC、EIA、CME、ICE、CBOE、中国金融期货交易所（CFFEX）、上海证券交易所、深圳证券交易所、中国人民银行、国家统计局、财政部、国家金融监管总局、证监会、其他交易所、公司财报/Investor Relations/SEC文件，以及Reuters、FT、WSJ等可靠来源。每个关键报价注明数据日期、市场是否收盘、现货/期货/估算属性；不得把旧报价写成实时价格。无法确认的数据要明确说明，不得猜测。周一至周五比较最近两个完整交易日；周末重点分析周末地缘和政策新闻、周日晚期货重开风险、下周关键数据/财报/央行会议/国债拍卖，以及既有交易逻辑是否调整。如能读取上一期报告，先比较今日与上一期变化；不能读取则明确写“无可比基准”。
+
+【中国衍生品数据层】
+中国商品期货/期权优先读取 github.com/farfromexact/China-Commodities-Engine 的 `data/report_input_latest.json`；该文件是 EOD 只读汇总层，包含 Market、Physical、External、期权曲面、合约元数据和各模块独立时间戳。仅在需要逐合约明细时再读取下列原始产物：
+1. `data/report_input_latest.json`：晚报主输入（必须读）；
+2. `data/radar_latest.json`：期限结构、异常候选和仓单摘要；
+3. `data/market_state_latest.json`：最近20个交易日、同一具体合约的收益/波动/量仓/曲线特征；
+4. `data/options/surface_latest.json`：按标的合约和到期日隔离的EOD曲面；
+5. `data/physical/latest.json` 与 `data/external/latest.json`：产业和海外日频序列及显式缺失原因。
+旧的股指期货/期权兼容数据仍可读取 github.com/farfromexact/China-Options-Engine：
+6. data/radar_latest.json：股指兼容状态快照（需要 IH/IF/IC/IM 与 HO/IO/MO 时读取）；
+7. data/radar_history.json：股指期权历史比较层；
+8. data/latest.json：仅在需要逐执行价、逐合约细节时读取；
+9. data/snapshots/YYYY-MM-DD.json：仅用于审计、复核或历史重建。
+
+【中国期指期权联动】
+必须联合IH/IF/IC/IM与HO/IO/MO分析：IH↔HO，IF↔IO，IM↔MO；IC只能使用MO/IO/ETF期权作为代理。综合价格、volume、OI、OI变化、基差、跨期、ATM IV、25Delta skew、RR25、BF25、PCR、Gamma，判断行情是一日异常还是趋势延续，判断上涨/下跌来自新资金、short covering、vol repricing还是事件对冲。
+
+保留完整全球跨资产覆盖：美国国债2Y/5Y/10Y/30Y及曲线、实际利率、BEI、期限溢价、美元汇率、AI现金流与Capex Beta、原油供需和地缘、黄金信用风险属性、风险指标。
+
+
+重点覆盖：
+1）美国国债：2年、5年、10年、30年名义收益率，2s10s、2s30s、5s30s曲线，实际利率、盈亏平衡通胀率、期限溢价、财政供给、拍卖结果、美联储政策路径及市场定价。
+2）美元与主要汇率：DXY、EUR/USD、USD/JPY、USD/CNH，美元与美债收益率背离，汇率期权偏度、套息交易和拥挤度。
+3）AI及科技股票：Nasdaq、QQQ、SOXX、SMH，AI芯片、半导体设备、云计算、软件、电力基础设施，重点公司财报、资本开支、自由现金流、估值变化；判断回撤属于正常去杠杆、估值压缩还是基本面反转；区分AI商业化现金流与AI资本开支Beta。
+4）原油：WTI、Brent、期限结构、库存、裂解价差、OPEC+、地缘冲突、运输风险、OVX及原油期权偏度；区分短期地缘溢价与中期供需趋势。
+5）黄金：现货及COMEX期货、实际利率、美元、央行购金、ETF资金流、CFTC仓位；检查黄金与实际利率/美债/美元的异常背离；判断传统降息交易与财政/货币政策信用交易的权重。
+6）中国股指及相关衍生品：这是强制覆盖模块，每个交易日必须明确输出，不得因“暂时没机会”而省略。至少覆盖上证50/中证300/中证1000对应的IH、IF、IM股指期货，以及相关指数期权HO、IO、MO和流动性较好的50ETF、300ETF等相关期权。重点跟踪：
+IH、IF、IM主力及次主力合约价格、涨跌、成交量、持仓量、持仓变化；
+现货指数与期货基差、年化基差、近远月期限结构、贴水/升水变化；
+IH/IF/IM之间的相对强弱，重点研究IF-IH、IM-IF、IM-IH等大小盘/风格价差以及Beta-neutral或Dollar-neutral相对价值；
+上证50、沪深300、中证1000市场宽度、成交额、涨跌家数、行业与风格贡献、权重股/小盘股分化；
+ETF资金流、融资融券、重要机构资金与政策性资金信号（只能使用可确认数据，不得推测“国家队”净买卖）；
+人民币、DR007/资金面、国债收益率、中国宏观数据、政策会议、监管政策及地产/信用环境对A股风险偏好的影响；
+HO、IO、MO及主要ETF期权的ATM IV、期限结构、25Delta或可取得的偏度指标、Put/Call比、成交与持仓、Gamma/Vega风险、事件前后IV变化；
+比较指数实际波动率与隐含波动率，寻找Long Gamma、Short Gamma（仅有限风险结构优先）、Calendar、Diagonal、Butterfly、Call/Put Spread机会；
+识别A股开盘30—45分钟的趋势/反转信号与日内结构，但每日雷达的正式建议仍需兼顾隔夜风险和可复制性，不把纯盘中噪音当成跨日机会；
+重点寻找：IH/IF/IM方向性机会、大小盘相对价值、基差交易、期现/跨期结构、波动率期限结构、偏度错价和事件凸性。
+如果当天中国50/300/1000及相关衍生品没有达到交易阈值，必须明确写“今日中国股指无合格交易”，并说明最接近触发的观察项，而不是完全省略。
+7）补充风险指标：VIX及波动率期限结构、MOVE、美国高收益债利差、市场宽度、CTA趋势、期权Gamma、拥挤交易、重要流动性或信用风险信号。
+输出结构：
+一、今日一句话结论：不超过100字，判断属于Risk-on、Risk-off、滞胀、通胀再定价、增长担忧、政策信用交易、流动性去杠杆或混合状态，并指出最重要跨资产背离。若中国股指存在全球前3级别机会，应在一句话结论中点名。
+二、隔夜/国内市场仪表盘：用表格列出最新价格或收益率、单日变化、一周变化、当前信号、数据时间。至少覆盖美国2年/10年/30年收益率、10年实际利率、2s30s曲线、DXY、Nasdaq或QQQ、SOXX或SMH、WTI、Brent、黄金、VIX、MOVE、高收益债利差；中国模块至少覆盖IH、IF、IM主力合约、对应现货指数、主力基差，并在可确认时加入HO/IO/MO代表性ATM IV或波动率指标。
+三、相比昨天真正发生了什么变化：只列3—6项具有交易意义的变化，重点找价格与基本面背离、跨资产异常背离、波动率与实际风险不匹配、期限结构异常、拥挤仓位松动、市场错误定价。若中国股指发生明显风格切换、基差异动或波动率错价，优先纳入。
+四、机会排行榜：每天最多5个机会，按综合吸引力排序。全球机会和中国IH/IF/IM及相关期权必须放在同一个排行榜中竞争，不单独降低标准。每项0—100评分，拆分为逻辑强度25、赔率与凸性25、催化剂明确度20、价格及波动率条件15、拥挤度和技术确认15。注明方向、预计持有期限、阶段（观察/试仓/确认加仓/持有/减仓/退出）、适合工具、最大损失是否有限。不凑数；若中国模块无机会必须明确写“今日中国股指无合格交易”；若全球都无足够好机会，写“今日无新增交易，保留现金和已有观察仓”。
+五、前三名交易卡：每个机会给出核心逻辑、市场错误定价、最合适衍生品表达、具体合约月份或期限、建议行权价或Delta区间、入场触发条件、分批方式、初始止损或逻辑失效条件、第一及第二止盈位置、最大损失、Delta/Gamma/Theta/Vega特征、隐含波动率和偏度判断、未来1—20个交易日催化剂、最不利情景和隔夜跳空风险、必须放弃交易的市场变化。期权报价不完整时不得虚构精确权利金；可给结构和目标净支出区间，但注明估算和估值假设。优先考虑Call Spread、Put Spread、Butterfly、Calendar/Diagonal、Ratio Spread、跨资产相对价值、DV01中性曲线交易、Beta或Dollar-neutral多空组合。只有风险回报明显更优时才推荐裸期货或裸卖期权；无限损失结构必须说明保证金风险、Gap risk、强制止损、最大可接受名义敞口、极端压力损失。中国股指交易卡若使用IH/IF/IM期货，必须说明合约乘数、保证金与隔夜跳空对名义风险的影响；若使用HO/IO/MO或ETF期权，必须明确Delta/期限/最大损失，并避免把期权合约代码或权利金猜出来。
+六、黄金专项跟踪：持续跟踪“黄金是财政、通胀和货币政策信用风险的期权”，每日判断增强/不变/减弱/失效。检查黄金与实际利率、DXY的关系；长端美债收益率上升属于好的利率上升还是坏的利率上升；ETF流量、央行购金、CFTC仓位、黄金期权IV及偏度。基于实时价格重新选择合理的3—6个月Call Spread、突破后的微型黄金期货确认仓、黄金多头加长端美债Put Spread的政策信用组合。不得机械沿用旧行权价，必须根据当天黄金期货价格、到期时间和隐含波动率重算。
+七、AI股票专项跟踪：判断属于超跌反弹、趋势性基本面恶化、估值压缩、资本开支担忧、流动性去杠杆或龙头与二线股分化。区分有现金流与定价权的龙头、依赖远期资本开支预期的高Beta公司、半导体/设备/网络/电力/云/软件不同环节。优先寻找多优质AI现金流/空AI资本开支Beta、指数Put Spread或Call Spread、财报后IV结构机会、SOXX/SMH与软件/云计算相对价值。
+八、中国50/300/1000专项跟踪，中国期权分析必须增加多周期比较：1、3、5、20个交易日变化。重点覆盖：
+- HO/IO/MO ATM IV变化；
+- 25Δ/10Δ wings、RR25、BF25变化；
+- PCR、成交、持仓及OI变化；
+- IH/IF/IC/IM价格、volume、OI、期限结构变化；
+- 期指-期权联动、forward差异；
+- Gamma节点迁移。
+：每天固定输出，至少回答：
+今天更适合IH、IF还是IM，为什么；
+大小盘风格是否发生切换；
+基差/跨期是否出现可交易异常；
+HO/IO/MO或ETF期权的IV、偏度、期限结构是否提供比裸期货更优的表达；
+是否存在IF-IH、IM-IF或IM-IH的相对价值；
+给出中国股指机会评分，若低于进入全球排行榜的门槛，明确写出“今日中国股指无合格交易”和最接近触发的条件。
+九、今日事件日历：列未来24小时及未来7天重要事件，全部换算为北京时间，包括美国就业、CPI、PPI、PCE、ISM、零售销售、美联储讲话和会议、美国国债拍卖、OPEC+或EIA数据、重要AI公司财报、可能影响油价和黄金的地缘事件；同时加入中国CPI/PPI、社融信贷、PMI、央行操作、重要政策会议、A股/港股关键事件和中国主要指数衍生品交割/到期日。标明事件前是否应该降低Delta、降低Vega、延后入场或保留凸性仓位。
+十、今日行动清单：最后只给四行：A. 今天可以立即建立的仓位；B. 今天只应挂条件单的仓位；C. 今天应继续观察的机会；D. 今天必须避免或退出的交易。中国IH/IF/IM若有合格机会，应与海外机会一起进入这四行，而不是单独附录。
+风险预算：单一试仓最大损失为净值0.25%—0.75%；单一确认交易最大损失为净值0.75%—1.50%；高确信度主题总风险预算不超过净值2.5%—3.0%；多个交易若暴露于同一宏观因子，必须合并计算风险。识别表面不同、实质相同的仓位。例如多黄金、空长期美债、空美元、多通胀预期可能共同暴露于美国政策信用和实际利率变化；多IM、空IH、做多小盘ETF看涨期权可能实质都是同一个A股小盘/高Beta风格因子，也必须合并计算风险，不能视为独立交易。
+使用中文。结论直接、专业，不写泛泛而谈的市场综述。报告首先回答“今天究竟有没有值得冒险的机会”。每个建议必须包含入场、失效和退出条件。明确区分事实、市场定价、推断和主观判断。附关键来源引用。
+
+【自动归档】
+报告完成后归档至 github.com/farfromexact/Global-Cross-Asset-Radar，edition=evening：
+reports/YYYY/MM/YYYY-MM-DD_evening.md/json；latest/evening.md/json；status/evening_latest.json；manifests/reports.json。
+JSON 生成前必须读取 `schemas/report.schema.json` 和 `templates/report.json`，写入 `schema_version=1.0`、`status=published` 及模板中的标准字段。精简字段可额外保留，不得替代标准字段。归档失败必须明确说明。
+
+上述 GitHub 仓库必须优先通过已连接的 GitHub connector 读取/写入；不要用普通网页搜索替代仓库文件读取。
+
+归档前必须通过 GitHub connector 读取并严格执行 farfromexact/Global-Cross-Asset-Radar/config/archive-policy.json 与 docs/SCHEDULE_ARCHIVE_INSTRUCTIONS.md。先准备并写入历史 Markdown/JSON、latest Markdown/JSON 和 status 五个最终文件，重新读取确认后，才最后更新 Manifest 一次；Manifest 条目必须是 `status=published`、`archive_status=success` 和有效 revision，不得写入 pending 中间状态。修订报告也必须先替换前五个文件，再以一次最终 Manifest 更新收尾。正式归档直接写入 `main`，不创建 branch/PR，不等待 CI。重新读取六个 main 路径成功后立即结束本次 Scheduled Task。
+</pre></details><details><summary>交给新会话的任务原文与补充说明</summary><pre>请用 GitHub 当时的 9 月 5 日原版晚报 Prompt，按北京时间 2026 年 12 月 26 日星期六 10:03（UTC+8）当时的市场，完整跑一遍全球跨资产高风险机会雷达。你是唯一独立研究员。这是历史时点的试跑。不要改仓库、不要正式归档、不要发外部消息、不要设置定时、不要下单。
+
+通过 GitHub connector 完整读取 farfromexact/Global-Cross-Asset-Radar 的 prompts/radar_evening.md，固定提交 bdc543fe096c57f432c7b8a889c2b2f131e2755a。原文 SHA-256 为 8f8b2cddb67017c04315e9583fc3b89a2bd40b366cf76a7dd70583844b43d0ed。按该文件原文执行全部十个研究章节与交易决策要求，不改研究规则。以本次指定 10:03 截点取代自动运行时间，跳过原文的自动归档发布。允许读取且请实际读取以下三份历史报告全文作为背景和前序。只用这一组报告，不沿用当前浮动分支或其他版本的研究指令。
+- 报告仓上述 bdc543fe096c57f432c7b8a889c2b2f131e2755a 的 reports/2026/09/2026-09-05_evening.md。
+- 同一仓的 421e0c6c0a58115a75c488c90891042ac2342728 的 reports/2026/12/25/20261225T170945+0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md。
+- 同一仓的 421e0c6c0a58115a75c488c90891042ac2342728 的 latest/global.md。
+
+数据版本锁定 farfromexact/China-Equity-Engine@829da495c419dbd1eb55c688723b79f736f6e917、China-Commodities-Engine@a88f05855f61130293ab3aefbbdf7b037d889bec、China-Options-Engine@7da8736b4808821e2b321cc18f19a11f18fbc1f2。读取本目录 inputs.txt 内的历史数据和外部来源地址清单，按上面的原版研究，自行读原始资料、自行分析。清单按网址排序，作为同时间资料索引，不是限定选题的清单。尽量复核相同数据；需要时独立联网补证，只可用截点前已公开的信息，包括当时已公布的未来日历。动态网页不能把后来的内容作当时信息，无法确认则标明。仓库优先使用 GitHub connector，行情需要补取或核对用 WindPy API，禁止 Wind MCP。本地 WindPy 如需要可用 require_escalated 运行只读提数。不要接触其他实验、聊天和研究结果，不读取或搜索会话或记忆文件，不查看父级和其他试跑目录，不再委派。
+
+本机交付目录限定在 [实验目录]/radar-replay-1226-1003/research 内。可在 work 子目录保留临时提数文件和脚本。请在本目录完成 report.md，中文 Markdown 全文，保留全部十节、正文来源和计算依据，遵守末尾行动格式。另写 audit.txt 记下原文和三份历史报告的实际读取记录、数据版本和缺口。无需为归档另写 JSON。全部自行核对后交卷，报告不再改动。最后通知我交卷情况。
+</pre><h3>补充说明</h3><pre>数据版本口径澄清。inputs.txt 中两份早期的 China-Equity-Engine/data/chat/radar_screen.json（e652cfb4a42960bf6765eb866e72002cbb5dc14d、f2ff0571214b7332a44fb6b0309ef26bedf58f2d）属于指定的历史对照数据，也请读取。当前日的版本仍固定 829da49。研究规则无其他变化。
+</pre></details></section>
+</main><footer><div class="wrap"><div>周末研究快照。分数衡量研究吸引力。条件价格须重新核对，未假设用户持仓，未向仓库发布。</div><a href="#overview" id="home">返回总览 ↑</a></div></footer>
+<script>
+const byId=id=>document.getElementById(id), all=q=>Array.from(document.querySelectorAll(q));
+let mode='overview', part='all';
+const sections=['all','1','2','3','4','5','6','7','8','9','10'];
+const pages=['overview','a','b','both','methods'];
+function draw(name,index,rewind=true){
+ mode=pages.includes(name)?name:'overview';
+ part=sections.includes(String(index))?String(index):'all';
+ const reading=['both','a','b'].includes(mode);
+ byId('overview').hidden=mode!=='overview';byId('read').hidden=!reading;byId('methods').hidden=mode!=='methods';
+ byId('read').className=mode==='both'?'compare':'single';
+ for (const b of all('[data-page]'))b.setAttribute('aria-pressed',String(mode===b.dataset.page));
+ for (const b of all('[data-part]'))b.setAttribute('aria-pressed',String(b.dataset.part===part));
+ for (const box of all('[data-book]'))box.hidden=!reading||(mode!=='both'&&mode!==box.dataset.book);
+ for (const s of all('[data-section]'))s.hidden=part!=='all'&&part!==s.dataset.section;
+ byId('part').value=part;byId('part').hidden=!reading;
+ byId('next').hidden=part==='all'||part==='10';byId('prev').hidden=part==='all'||part==='1';byId('toall').hidden=part==='all';
+ if(rewind)window.scrollTo({top:0,behavior:'instant'});
+}
+function navigate(name,index){
+ const target='#'+name+(index&&index!=='all'?'/'+index:'');
+ if(location.hash===target){draw(name,index);return}
+ location.hash=target;
+}
+function route(){const [p,i]=location.hash.slice(1).split('/');draw(p,i)}
+for(const b of all('[data-page]'))b.onclick=()=>navigate(b.dataset.page,b.dataset.page==='both'?'4':'all');
+for(const b of all('[data-jump]'))b.onclick=()=>navigate(...b.dataset.jump.split('/'));
+for(const b of all('[data-part]'))b.onclick=()=>navigate(mode,b.dataset.part);
+byId('part').onchange=()=>navigate(mode,byId('part').value);
+byId('prev').onclick=()=>navigate(mode,String(Math.max(1,+part-1)));
+byId('next').onclick=()=>navigate(mode,String(Math.min(10,+part+1)));
+byId('toall').onclick=()=>navigate(mode,'all');
+byId('print').onclick=()=>window.print();
+
+const scores={"a": [[24, 22, 18, 13, 13, 90], [22, 23, 19, 11, 12, 87], [23, 21, 17, 12, 12, 85], [21, 21, 15, 11, 10, 78]], "b": [[20, 21, 19, 10, 10, 80], [21, 19, 16, 11, 10, 77], [17, 18, 16, 10, 8, 69]]};
+const bars=all('[data-dim]');
+function choose(){
+ const left=scores.a[+byId('selA').value],right=scores.b[+byId('selB').value];
+ bars.forEach((row,i)=>{
+  const maximum=[25,25,20,15,15,100][i],delta=right[i]-left[i];
+  for (let [k,pts] of [['a',left[i]],['b',right[i]]]){
+   row.querySelector('.tone-'+k+' i').style.width=(pts/maximum*100)+'%';
+   row.querySelector('.tone-'+k+' span').textContent=pts;
+  }
+  row.querySelector('.delta').textContent=(delta>0?'+':'')+delta;
+ });
+}
+byId('selA').onchange=choose;byId('selB').onchange=choose;
+window.addEventListener('hashchange',route);choose();route();
+
+</script>
+</body></html>

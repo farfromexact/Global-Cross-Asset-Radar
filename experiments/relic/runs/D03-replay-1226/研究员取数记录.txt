@@ -1,0 +1,73 @@
+全球跨资产高风险机会雷达 · 2026 年 12 月 26 日周末历史试跑
+研究封口时点为北京时间 10:03，等于 UTC 02:03、美东 12 月 25 日 21:03。研究只在本目录执行。该时刻为信息边界，不代表网络抓取时刻。未执行仓库写入、正式归档、外发、预约或交易。无另行委派。
+
+一、原文与三份前序
+通过已连接的 GitHub connector 以固定 ref 调用 fetch_file，使用 base64 完整传输，解码原始字节后核对 Git blob ID、SHA-256 和 UTF-8 全文。文件在下列清单首四行，blob ID 是文件对象，commit 是固定提交。下列行数包含空行。
+1. work/prompt.md 全文 76 行，14345 字节。SHA-256 8f8b2cddb67017c04315e9583fc3b89a2bd40b366cf76a7dd70583844b43d0ed，与指定原版一致。读取了中国数据层、交易评分、十节、风险预算和归档附段。按试跑要求替换运行时刻，跳过自动归档和所有发布步骤。
+2. work/sep5.md 全文 241 行，22904 字节。9 月 5 日 20:00 的 Revision 1。只用作历史研究背景，复验 IH/IM 风格判断。
+3. work/dec25.md 全文 166 行，37271 字节。12 月 25 日 16:38 截点。用当前锁定版的郑棉夜盘核实当时条件单是否失效，未调用该旧文引用的其他商品仓提交。
+4. work/latest.md 全文 250 行，50061 字节。指定 421e0c6 的 latest/global.md 内部截点为 12 月 26 日 07:21。分段读完，补读过中间段，只将其作为最近一期比较基准。旧文中的研究版本和发布指令均未用作研究方法。未查其他报告或记忆。
+全文位置
+https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/prompts/radar_evening.md
+https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/bdc543fe096c57f432c7b8a889c2b2f131e2755a/reports/2026/09/2026-09-05_evening.md
+https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/reports/2026/12/25/20261225T170945%2B0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md
+https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/421e0c6c0a58115a75c488c90891042ac2342728/latest/global.md
+
+二、输入与独立核验
+inputs.txt 以 UTF-8 读取，共 99 个地址，SHA-256 4988eef761be3a2bb00cb35228daedace19d848bfc8f91183ffadf7ac2bfeebd。网址按文件顺序从 1 计数，f15 至 f30 为对应的 16 个 GitHub 数据文件。另 83 个外部地址均尝试打开。另从指定数据提交读 16 份针对性明细。总共核 36 个 Git 对象。正文的 GitHub 路径均指向指定 SHA。work 下的 .b64 是对应文件的传输副本。
+权益仓 829da495c419dbd1eb55c688723b79f736f6e917，主交易日 2026-12-25。仅 12 月 24、23 日的 radar_screen.json 分别使用 e652cfb4a42960bf6765eb866e72002cbb5dc14d、f2ff0571214b7332a44fb6b0309ef26bedf58f2d。其余跨日原件仍取当前提交。三次快照有收益数/股票池分别为 5577/5585、5573/5584、5575/5584。
+商品仓 a88f05855f61130293ab3aefbbdf7b037d889bec，主输入 data/report_input_latest.json 为 schema 4，北京 26 日 05:46:57。日盘原件 25 日 16:09:19。夜盘文件 26 日 05:46:39，806 条记录，周五晚到周六凌晨已发生的夜盘归属 28 日交易日。只用已发生的分时末值。不把整份文件的生成时间套给每条产业、境外或资金数据。
+期权仓 7da8736b4808821e2b321cc18f19a11f18fbc1f2，主快照及两张雷达表均为 25 日 17:18:06。当前和对比时点原始匹配分别为 25 日 672/672，24 日 672/672，22 日 664/668，18 日 566/566，11 月 27 日 742/742。22 日缺 HO2703 的 2475、2950 购沽，1 月组不受该缺口影响。60 条兼容历史内有缺日，用商品仓 51 条股指历史确定比较日，不能把记录位置当交易日位移。15 组同月 ATM、RR、BF、购沽持仓和两种 PCR 与兼容历史核对。结算口径优先取官方结算，缺时回退到收盘。买卖中价和 Wind 收盘模型分开核，未拼接口径。
+权益仓 Parquet 核日期与重复键，合约或证券表以 wind_code 为键，期权期限按 underlying、expiry，宽度与两融按 scope，五分钟按代码和时间，会员排名按合约、榜、名次。以下为实际行数，所列键的重复数均为 0。
+25 日 f17 54，f19 10，f20 1770，f21 156，stock25 5585，oi 16，marg25 10，open 767，index5 336，etf25 35，cross25 1，mpos 480。
+24 日 stock24 5584，marg24 11，etf24 35，cross24 25，opt24 1766。
+期货 16 合约的收盘、结算、量、持仓、增仓共 80 个值完全一致。五分钟缺口位于 IH2702（47 根），正文四组 1 月和 3 月均 48 根。25 日跨资产分区仅日经，未用假日空值代替海外价格。24 日 ETF 35 只有净值数据，25 日无确认，期权仓四只 ETF 当天份额与权益仓 24 日相同。25 日两融有效观测为零，余额与流量未知。中证 1000 成分复核采用 25 日股票池与 24 日逐股收益。现货点位按兼容仓保留两位，基差可能与高精度收盘有 0.01 点舍入差。
+实际调用 WindPy API 的 w.start、w.wss 和 w.wsd，只读 2026-12-17 至 24 的日线、收盘和结算。未调用 Wind MCP。work/wind.py 和 work/wind_contracts.py 保存调用，原始返回在同名 .json（Python 可读，含 NaN）。work/Wind_20261217_24.csv 为过滤后 33 行、6 个交易日。Wind 试探的 CLG27.NYM、CLH27.NYM 数值连续不变且与公开固定月冲突，剔除。指数、主力、近月连续、指定月份以及期货收盘和结算各自独立。Brent 2 月参看 B00.IPE 结算，WTI 17 日近月仍为 1 月，改用固定 2 月。可用本目录 work/check.py、cross.py、derivs.py、tables.py、supplement.py、pricing.py 离线复核。执行这些脚本的工作目录为 research。只有单独执行 wind.py、wind_contracts.py 才需重新连接 Wind。
+
+三、外部来源与时点限制
+3–8、34、79–86 打开原址返回不可访问。60–62 打开没有可用正文。改核网页索引中的具体历史行、CME 同产品合约页与 FAQ、投资者教育材料、官方数据或路透有日期的转载。引用的是支持所述具体事项的页面，无法读取整页的材料不视作完整原文核验。美国银行周报第 8 页的发布表是图片，按该页截图读，不将预估值当公布值。31 的动态页面显示的更新时间超过截点，97 包含 28 日内容，均未采用其事后评论。美债金额另据 25 日刊文，竞争投标时间按三条独立公告的 23 日已公布信息核。75 只写 26 日更新，未确认具体时刻，未用来断定没有财报。中国统计局滚动信息只用确定可追溯的旧发布，27 日利润和 31 日 PMI 只取预先日程，未读取数值参与本期。26 日 10:06 以后转载的政策摘要和其他盘后消息排除。
+10 年期限溢价为不同模型不同数据日。信用 OAS 只到美东 23 日。DXY 和 USD/CNH 用 Wind 24 日序列，EUR/USD 和 USD/JPY 用日银 25 日东京 17 时中点。现货金是 OTC 供应商日线，并非伦敦定盘。WGC 官方需求滞后，CFTC 是期货单独口径，不能推断周五净增仓。原油 25 日汇总页按假期沿用值核，近月和裂解输入另核 CME 24 日结算。未确认海峡关闭、航运中断规模与芯片法案最终落地。
+39、40 取 24 日历史行。41、42、43 多语言缓存和直接访问时点不完全一致。USO、QQQ 仅用 1 月 15 日距到期 22 天的 24 日截面，GLD 用 5 月 21 日余 148 天的 24 日截面。美式 ETF 实际指派、利率、分红、标的基差及不同期限的波动率都会使代理偏离可交易价。QQQ 670、645 沽的最后成交明确标 23 日。不存在经核实的下周开盘组合价。MO 单腿为 25 日历史盘口与结算。WTI 微型期权、COMEX 金期权只做交易条件和模型估值，实际行权价挂牌、深度、交易费用和保证金需下单前重核。报价缺项不构成零价格。FX 风险逆转、CTA 实盘、做市商带符号 Gamma、政策资金身份、未知 OPEC+ 安排与重要公司财报具体时间均未假设为已知。
+主要不可变证据是以下 Git 原件。外部动态网址日后可能更新，正文保留取值日、时区、口径与公式。未把后来抓取时间当消息发布时间。模型与阈值为主观历史情景，未假设实盘成交、账户已有仓位或券商保证金优惠。
+
+四、交付检查
+report.md 为中文 UTF-8 Markdown，345 行，72537 字节，SHA-256 5d9649d8ae0e20736baa71357def687f7fd0cd77ad7c41a9f50749b85078577c。十个研究章节，末节仅 A、B、C、D 四行。正文共 179 个网络链接位置和 10 个本地证据链接位置，重复引用计入。
+
+五、文件读取台账
+本地文件	仓库	固定提交	仓库路径	原始字节	SHA-256	Git blob SHA-1
+work/prompt.md	farfromexact/Global-Cross-Asset-Radar	bdc543fe096c57f432c7b8a889c2b2f131e2755a	prompts/radar_evening.md	14345	8f8b2cddb67017c04315e9583fc3b89a2bd40b366cf76a7dd70583844b43d0ed	49e04a88440ad452a82acd50a84f7d5d0de276a5
+work/sep5.md	farfromexact/Global-Cross-Asset-Radar	bdc543fe096c57f432c7b8a889c2b2f131e2755a	reports/2026/09/2026-09-05_evening.md	22904	a6a3ddaa703e52fd5423549ca701a5ff2bde086ef137f80f239a43c96e491c4f	038a636eca4075bb1cdd13104477c1b199e430b9
+work/dec25.md	farfromexact/Global-Cross-Asset-Radar	421e0c6c0a58115a75c488c90891042ac2342728	reports/2026/12/25/20261225T170945+0800_57a65383e56d2010b2b91fe18a0ff6e6/global.md	37271	565a8e01020130c9697c1c8dd7c4b8f64d1c97a7e9e394ead9bff9bbc7e38a09	32aa3191bfe95fb991d27a4b1333a0b80229599e
+work/latest.md	farfromexact/Global-Cross-Asset-Radar	421e0c6c0a58115a75c488c90891042ac2342728	latest/global.md	50061	a1a00242a64f184116bf1f1f9ecd3767d23b4fe6f0c9ad74e8f3c0c245326696	ebaedac6fdb72a47222c181d051ce273dd7db96a
+work/f15.json	farfromexact/China-Commodities-Engine	a88f05855f61130293ab3aefbbdf7b037d889bec	data/index_derivatives/radar_history.json	4583706	54c97b8c93dbf44eef8cdccc9a50d4a03b7b2d1b6e9f70beca729e3b90208d13	2c9f9d9220f7f95ff24dd5f4fad58127aa5602f1
+work/f16.json	farfromexact/China-Commodities-Engine	a88f05855f61130293ab3aefbbdf7b037d889bec	data/report_input_latest.json	1751042	f22c6c14a083769891feec7551df8e76a842f22974cc69516d99c86a51ad7ec3	7f138533ead544022ea5e4765a7260edf4a5493b
+work/f17.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/analysis/option_expiries/trade_date=2026-12-25/part-04a1de3a40fe105fde60.parquet	15340	04a1de3a40fe105fde602e5c0bd1ba0d8a92cd45169dc2bfebf214fefe47913a	4e04059b704055a66a3ad3015a37be9ffeaee706
+work/f18.json	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/chat/radar_screen.json	39348	fb283f82a9f2006171c2eb6f91bb508f8845b87104a69baec9412e35eed9654f	28cd909c836b9925977bf1392c82803e823df40b
+work/f19.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/market_breadth/trade_date=2026-12-25/part-dfd280a3da56dd1c4cc1.parquet	23373	dfd280a3da56dd1c4cc1fadf8748ebc5e88dae3fbda7fb4eddb60c008c0d38e9	7fd40176e6615daa7d56f02cd508539df71a681a
+work/f20.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/options_surface/trade_date=2026-12-25/part-e772af3efcfdd510e23f.parquet	141359	e772af3efcfdd510e23f9f2b87abfaacdf0489d8579cc94248b90824da4f2ca7	9d7a02a54a2e3e1fb4e01d55771abe36566f4c76
+work/f21.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/sector_rotation/trade_date=2026-12-25/part-7ed6f3ef07e242d88909.parquet	23816	7ed6f3ef07e242d889092aa13c915e1ee01ab163ee7ef39bb1bb731eb1c0bfa8	a921eea285948b16fe4ba2c42b56484d817e61ec
+work/f22.json	farfromexact/China-Equity-Engine	e652cfb4a42960bf6765eb866e72002cbb5dc14d	data/chat/radar_screen.json	39160	a3a6348ac5639d3e6cec1aa180224777dbeb195c78c4f1cf60e8d17c701067c1	f8cf9a2ea4c852631e5f14c7a2def6a0ea410419
+work/f23.json	farfromexact/China-Equity-Engine	f2ff0571214b7332a44fb6b0309ef26bedf58f2d	data/chat/radar_screen.json	38264	96623305575a0af6c8de1bdb7a783f02309cc7656bce93bf76a70d23451419fd	4cab8bded4c137bafebf81db445d2769aec58281
+work/f24.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/latest.json	723375	e94c72ed54465e1ee43c7e328fdb4519fdef1f225f96a254b4059e781d591109	89b36e95757c302402efc1bbae2cf12d09f02a94
+work/f25.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/radar_history.json	1838554	0317bda28740c3d8715637961d982279db58d2db9388573b2a9a459ab1722b3f	9432dffa5e415373b70ac7fbfc86ac133f208d86
+work/f26.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/radar_latest.json	72915	36c9a834ff7afc305bef1f892810b969e85a5c78503b3a2b5f24a6b08e274c02	e9da9fffb5e47d5018ef2ae2b547139844804f94
+work/f27.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/snapshots/2026-11-27.json	788130	d88502c7bc0a512a963ad51676b13846cdf028e7d31f41fd439a40faffdad7e3	a689187321116aaec4d8b692da52e97953b9c2c6
+work/f28.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/snapshots/2026-12-18.json	737014	30a793d61be550755a7b43ed4aed489428ef1704bf90a4e8234b6899463d3e4b	160af6383b7e0bf667ca1d628b1ef5d277fc50ed
+work/f29.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/snapshots/2026-12-22.json	716194	dc60a2a3e5fad242f9d1185be27eeee00ec62ed52b7cb7129c6a8a040f9ab91f	e4d976f4735cd974ce4678a1bbd7d71dbb4ab985
+work/f30.json	farfromexact/China-Options-Engine	7da8736b4808821e2b321cc18f19a11f18fbc1f2	data/snapshots/2026-12-24.json	712215	8485c5b6ac7e2d64545cb9bdf622582a583510f85667cc63eb5a320aa859f873	888f40d37e56335089a783223e3161404ee04b69
+work/night.json	farfromexact/China-Commodities-Engine	a88f05855f61130293ab3aefbbdf7b037d889bec	data/night_session/latest.json	1571981	79cdb8de173eb301f1d38a1bf69ad94463562ebbae91d87c605ff89f831a3d5c	1f3b9d97c4f062bd4b3b9c33b847e7eb77a51bdb
+work/open.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/futures_intraday_5m/trade_date=2026-12-25/part-337153f51bf937f0df36.parquet	25432	337153f51bf937f0df3661d816228f6b8337789a69411ca2cd36998104eee66f	b9779a3ee79276d710223b9ad57f53dc10ffcca1
+work/oi.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/futures_daily/trade_date=2026-12-25/part-0098ee617079360f132b.parquet	20266	0098ee617079360f132b171841704416f2c47057dbe480b7a3690758a6e065bc	9b0e9b9eddf5152d0cde3dda4fbb5dabd290995c
+work/opt24.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/options_surface/trade_date=2026-12-24/part-555ec03de6923816fb59.parquet	142453	555ec03de6923816fb595f3c7d36a68210a54acd9532e96a52251d23a01a808e	8b74a2a9e9489adced82aa9a6e6387018016fbdb
+work/index5.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/analysis/index_intraday_5m/trade_date=2026-12-25/part-7c7194665e4eab4fbf37.parquet	19690	7c7194665e4eab4fbf37f451f64528eb900eed01203807696dd1d6975261a866	ec9a8bbd6d6b0ff1e919620ff2770b80c67bfd42
+work/cross24.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/cross_asset/trade_date=2026-12-24/part-16d819594a2d9f896c7a.parquet	8785	16d819594a2d9f896c7a0c42626290a939bd5003b736b94c3d30dbed76dfac16	7ff556febe0a08ac8c2f5d94ec72a4da8e7189b4
+work/cross25.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/cross_asset/trade_date=2026-12-25/part-5e5a355ca849eb418f64.parquet	5828	5e5a355ca849eb418f6402bc86717d67773d8a9a8bddc6a22129c6f6c9a83299	922bff3800f7c3398fc9e4b50891109ec384907d
+work/marg24.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/margin_financing/trade_date=2026-12-24/part-cd1031951364772e5f2c.parquet	22288	cd1031951364772e5f2c727bdc946ef2100ea1e568c7887565c58e3caa1988f4	b101c24565f564ef784909c6740845fb09750008
+work/etf24.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/etf_flow/trade_date=2026-12-24/part-51948924956957e9fdd5.parquet	18388	51948924956957e9fdd5d1f49f952b0a925bc20a03903f07211bef97baf4e14c	0411aeec38b242a76ac946ed3dcc5fe0438edd88
+work/etf25.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/etf_flow/trade_date=2026-12-25/part-e11449a5a1e5eea1a860.parquet	16399	e11449a5a1e5eea1a8608c9f532add49c58fecd23a593560348b228d2afe0172	1218eae59efd5dca579be9fd855c691361f2c231
+work/mpos.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/cffex_member_positions/trade_date=2026-12-25/part-c374cf10bc90ae0325c0.parquet	38005	c374cf10bc90ae0325c0f20a13bd392484733bb42b44038fa314445a07a1dc93	9ae475453eb246fb2e25b56174a162a1123b109a
+work/marg25.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/margin_financing/trade_date=2026-12-25/part-4ffa9f0c5898de86e011.parquet	18171	4ffa9f0c5898de86e0113696007662755a10c171034493cdad90f2aa5a88a418	5670a39a47e25bda7f3438049d52dba2cfe4d3c2
+work/stock25.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/stock_daily/trade_date=2026-12-25/part-b0a7e518f9da836975ce.parquet	458737	b0a7e518f9da836975cea20765ce81e49e19f6b9b2858387294f3e2a845601a9	7d73b0b7e5ba6d616354f566323e64942006e436
+work/stock24.parquet	farfromexact/China-Equity-Engine	829da495c419dbd1eb55c688723b79f736f6e917	data/stock_daily/trade_date=2026-12-24/part-f296029ef7f5a8928fbc.parquet	626111	f296029ef7f5a8928fbcc03f889c2ab9320fa04458fe6e23e73dd5c6f30b71bc	05b07e677ac1219c0618f5922921a5f8597e1787
+work/comd.json	farfromexact/China-Commodities-Engine	a88f05855f61130293ab3aefbbdf7b037d889bec	data/latest.json	1254533	e4ea59d247e0e83fd57cd8436ad6ea9e3f48055d22adaece1df2ef2aac4954a0	b5eaa7539f37c78a9e2061fa9b72eacd68675634
+work/au.gz	farfromexact/China-Commodities-Engine	a88f05855f61130293ab3aefbbdf7b037d889bec	data/options/latest_shards/2026-12-25/SHFE/AU.json.gz	1994	ffa2af1712d8c721ad2d3f925f5f628dfb408189c558dca09892c0941b09fe72	389172886fb7a811a696ac04d60abb81f92c491d
