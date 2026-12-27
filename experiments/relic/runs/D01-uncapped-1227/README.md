@@ -1,10 +1,25 @@
 # D01 · 撤掉五条上限
 
-[全部实验](../../README.md) · [按日期比较](../../by-date/README.md) · [回测速查](../../performance.md) · [版本指纹](../../prompt-versions.csv)
+[全部实验](../../README.md) · [按日期比较](../../by-date/README.md) · [回测速查](../../performance.md) · [版本指纹](../../tables/prompt-versions.csv)
 
-正式榜分别有 5、9、6、13 条，共 33 条。只取各自前五会保留 20 条。超出部分有 13 条，不代表 13 份独立风险。
+2026-12-27 09:55 北京时间 · Max · 只比较研究判断，未回测后续收益
 
-[完整榜单](完整榜单与逐项分析.md) · [设置](单日设置.md) · [四榜汇总](overview.csv) · [逐条明细](rank.csv) · [主题重合](themes.csv)
+**主要结果**　四张榜合计 33 条正式机会、22 条待评。按每榜只留前五，会少 13 条，其中 12 条来自 B。新增的 13 条都在观察阶段。
+
+## 四榜与各自前五
+
+| 榜单 | 正式项 | 第 6 名起 | 待评 | 前五均分 | 后排均分 | 首选与分数 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| RELIC · A | 5 | 0 | 6 | 77.0 | — | 做多中东供给中断风险，上海原油SC2702买600看涨、卖650看涨 · 82 |
+| RELIC · B | 9 | 4 | 7 | 74.8 | 67.25 | 中证1000下行延续，买MO2701-P-5900、卖MO2701-P-5600 · 79 |
+| RELIC2 · A | 6 | 1 | 5 | 80.4 | 74.0 | 做空美国半导体，买SMH 1月440/410看跌价差 · 85 |
+| RELIC2 · B | 13 | 8 | 4 | 77.4 | 69.38 | 沪铜相对沪铝走强，买CU2702、卖AL2702 · 80 |
+
+将四榜按方向合并，前五覆盖 16 个方向，全榜覆盖 23 个方向。这里用同一次输出截取前五，未额外运行有上限的对照组。
+
+[完整榜单](完整榜单与逐项分析.md) · [设置](单日设置.md) · [四榜汇总](results/overview.csv) · [逐条明细](results/rank.csv) · [主题重合](results/themes.csv)
+
+[原始交卷](answers/README.md) · [分数与主题统计](results/README.md)
 
 ## 实验设置
 
@@ -37,7 +52,7 @@ RELIC 阅读原版后用任务说明覆盖名额限制，RELIC2 在直接入口�
 
 ## 文件与核验
 
-[四个会话的运行核验](proof.csv) · [来源](sources.csv) · [离线页](RELIC-Open.html) · [RELIC A](1a/answer.json) · [RELIC B](1b/answer.json) · [RELIC2 A](2a/answer.json) · [RELIC2 B](2b/answer.json)
+[四个会话的运行核验](results/proof.csv) · [来源](results/sources.csv) · [离线页](RELIC-Open.html) · [RELIC A](answers/1a.json) · [RELIC B](answers/1b.json) · [RELIC2 A](answers/2a.json) · [RELIC2 B](answers/2b.json)
 
 1a、1b 分别为 RELIC 的 A 和 B。2a、2b 分别为 RELIC2 的 A 和 B。A 对应 9 月 5 日，B 对应 9 月 6 日。RELIC 要求先读原文，RELIC2 把榜单与评分规则直接放进独立入口。
 
