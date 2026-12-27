@@ -1,11 +1,30 @@
 # Global Cross-Asset Radar
 
-全球跨资产、商品、开放选题与 A 股收盘研究报告的可审计归档仓库。
+全球跨资产、商品、开放选题、A 股收盘研究与四个独立雷达的报告归档仓库。
 
 最新四篇位于 [`latest/`](latest/) 目录，每篇均保存原始 Markdown 正文与配套 JSON：
 [全球](latest/global.md) · [商品](latest/commodities.md) · [Free Report](latest/free.md) · [A 股](latest/china_equity.md) · [最新指针 `latest/run.json`](latest/run.json)
 
 翻阅往期时，进入 [`reports/YYYY/MM/DD/<run_id>/`](reports/) 即可阅读同一批次归档的各篇报告；各领域最新文件所属的 `run_id` 记录在 `latest/run.json` 的 `report_runs` 字段中，可按 `run_id` 在 [`manifests/runs.json`](manifests/runs.json) 定位历史清单与校验哈希。[日常启动语](https://github.com/farfromexact/AI-prompt-repository/blob/main/START_HERE.md)
+
+## 独立雷达
+
+[RELIC](standalone/relic/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/)
+
+点击各入口查看最新一期和历史列表。每份定稿单独归档。标准四篇的 `inbox/gpt/`、`receipts/gpt/`、`reports/`、`latest/` 和 `manifests/runs.json` 保持独立。历史 [RELIC 回测](experiments/relic/) 也单独保留。
+
+运行[对应提示词](https://github.com/farfromexact/AI-prompt-repository#readme)后，主 Agent 在本仓 `main` 上新建 `standalone/<入口>/inbox/<id>.md`。入口用小写，ID 用北京时间截点加随机后缀，例如 `20261227-1500-a3k728vm`。正文首行保留各提示词指定的标题和北京时间截点，每个文件只有一份完整报告。MAD 和 DEGEN 的计划与实际成交分开记录。本仓公开，提交的是定稿全文。
+
+[Archive Standalone Radar](https://github.com/farfromexact/Global-Cross-Asset-Radar/actions/workflows/archive-standalone.yml) 收到新稿后只在相应的 `standalone/<入口>/` 下写入。
+
+| 文件 | 用途 |
+|---|---|
+| `history/YYYY/MM/<批次>.md` 和同名 JSON | 按研究截点归档，保留正文原件和内容校验值 |
+| `latest.md` 和 `latest.json` | 按研究截点取最新一期，同一截点按提交时间和 ID 排序 |
+| `README.md` 和 `index.json` | 本入口的历史列表和机器可读索引 |
+| `receipts/<id>.json` | 对应提交的结果、正文和 JSON 链接 |
+
+后台先推送并回读历史文件，再更新目录、最新版与回执。仅当本次回执为 `archived` 且 `source.path`、`source.commit` 与提交一致时确认成功。重复内容复用原件，修订使用新 ID。旧稿补交不挤掉较新截点的报告。归档只校验文件完整性，不确认研究结论或成交。若需要复查，手动运行该工作流，选 `check` 在临时仓库自检，或选 `publish` 复核独立收件队列。
 
 ## 当前仓库与数据引擎分工
 
@@ -20,6 +39,8 @@
 .
 ├── inbox/gpt/                      # 人工研究提交的单文件收件目录（radar-<id>.md 或 china-equity-<id>.md）
 ├── receipts/gpt/                   # 对应收件的归档回执（archived / failed 状态与全文链接）
+├── standalone/                     # 独立收件、历史、最新版、索引和回执
+│   └── {relic,relic2,mad,degen}/
 ├── latest/
 │   ├── run.json                    # 各领域最新报告指针与所属 run_id
 │   ├── global.{md,json}
@@ -34,11 +55,13 @@
 │   └── reports.json                # 历史晨晚报结构化索引（冻结兼容）
 ├── scripts/
 │   ├── gpt_publish.py              # GPT 收件解析、版式校验、Git 回读与归档发布器（与提示词仓同名脚本同字节）
+│   ├── standalone_publish.py       # 独立报告归档，共用 Git 读写工具
 │   ├── check_report_health.py      # 存量可读性与归档健康检查
 │   ├── validate_reports.py         # 历史结构化报告校验器
 │   └── validate_markdown_reports.py
 └── .github/workflows/
     ├── archive-gpt-inbox.yml       # 监听 inbox/gpt/*.md 执行收件归档，或手动运行 self-test
+    ├── archive-standalone.yml      # 只监听四个独立入口的收件
     └── validate-reports.yml        # 校验代码回归测试与存量报告可读性检查
 ```
 

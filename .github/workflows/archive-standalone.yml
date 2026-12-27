@@ -1,0 +1,65 @@
+name: Archive Standalone Radar
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'standalone/relic/inbox/*.md'
+      - 'standalone/relic2/inbox/*.md'
+      - 'standalone/mad/inbox/*.md'
+      - 'standalone/degen/inbox/*.md'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Test in a disposable local repository or retry the standalone queues'
+        type: choice
+        options: [check, publish]
+        default: check
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_standalone_publish.py' -v
+
+  archive:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.mode == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: standalone-radar-archive
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Archive individual submissions
+        env:
+          RADAR_ARCHIVE_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        shell: bash
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/standalone_publish.py --publish --push-range "$PUSH_BEFORE" "$PUSH_AFTER"
+          else
+            python scripts/standalone_publish.py --publish
+          fi
