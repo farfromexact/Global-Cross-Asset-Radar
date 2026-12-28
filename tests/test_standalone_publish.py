@@ -1,5 +1,6 @@
 """Exercise standalone publication against a local bare remote, never the live archive."""
 from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, timedelta
 from io import StringIO
 import json
 import os
@@ -9,11 +10,28 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import gpt_publish as gpt
 import standalone_publish as pub
+import martin_luk as luk
+
+
+WATCH = 'wind_code,基线简称,形态,突破日\n'
+
+
+def screening(rows='', day='2025-01-01', stamp='2025-01-01 12:00'):
+    return (f"Martin Luk 选股｜北京时间 {stamp}\n交易日 {day}｜股票仓 {'a' * 40}\n\n"
+            f"研究定稿。\n\n```csv\n{WATCH}{rows}```\n").encode()
+
+
+def chart_data(info, stocks):
+    end = date.fromisoformat(info['trade_date'])
+    days = [(end - timedelta(days=i)).isoformat() for i in reversed(range(100))]
+    bar = dict(open=10, close=11, high=12, low=9, volume=100, amt=1080, adjfactor=1)
+    return days, {s['wind_code']: [bar] * 100 for s in stocks}
 
 
 def inbox(prompt, key='20250101-1200-abc12345'):
@@ -36,7 +54,7 @@ def git(*args):
 
 class StandaloneTests(unittest.TestCase):
     def test_only_one_correctly_routed_report(self):
-        self.assertEqual(set(pub.TITLES), {'relic1', 'relic1a', 'relic2', 'mad', 'degen'})
+        self.assertEqual(set(pub.TITLES), {'relic1', 'relic1a', 'relic2', 'mad', 'degen', 'martin_luk'})
         workflow = (ROOT / '.github/workflows/archive-standalone.yml').read_text(encoding='utf-8')
         self.assertNotIn('inbox/gpt/', workflow)
         for prompt in pub.TITLES:
@@ -69,6 +87,89 @@ class StandaloneTests(unittest.TestCase):
             self.assertEqual(clone.call_count, 2)
             self.assertNotEqual(*[call.args[0] for call in clone.call_args_list])
 
+    def test_screening_contract_and_adjusted_chart(self):
+        pick = '600000.SH,样本&A,A,2024-12-31\n'
+        for raw in (screening('x/y,z,B,\n'), screening(pick * 2), screening('600000.SH,=1+1,B,\n'),
+                    screening('600000.SH,样本,A,\n'), screening('600000.SH,样本,A,2025-01-01\n'),
+                    screening(day='2025-01-02'), screening().replace(b'a'*40, b'main'), report('martin_luk')):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                luk.parse(*pub.parse('martin_luk', raw))
+        info, stocks, _ = luk.parse(*pub.parse('martin_luk', screening(pick+'000001.SZ,股票,B,\n')))
+        days, series = chart_data(info, stocks)
+        values = series['600000.SH']
+        values[-2] = dict(values[-1], adjfactor=.5, open=20, close=22, high=24, low=18, amt=2160)
+        bars, levels = luk.prices(days, values, stocks[0])
+        self.assertEqual(levels['前高'], 12)
+        self.assertAlmostEqual(bars[-1][50], 11)
+        self.assertAlmostEqual(bars[-1]['AVWAP'], 10.8)
+        with patch.object(luk, 'snapshot', return_value=(days, series)):
+            chart = luk.render(info, stocks)
+        ElementTree.fromstring(chart)
+        for word in ('样本&amp;A', '箱顶', 'EMA9', 'EMA21', 'EMA50', 'AVWAP  10.80'):
+            self.assertIn(word, chart.decode())
+
+    @unittest.skipUnless(os.environ.get('CHECK_PINNED_EQUITY') == '1', 'Manual read-only price check')
+    def test_public_snapshot_chart(self):
+        raw = screening('300229.SZ,拓尔思,A,2026-12-21\n', '2026-12-25', '2026-12-25 16:30')
+        raw = raw.replace(b'a'*40, b'829da495c419dbd1eb55c688723b79f736f6e917')
+        info, stocks, _ = luk.parse(*pub.parse('martin_luk', raw))
+        chart = luk.render(info, stocks)
+        ElementTree.fromstring(chart)
+        for word in ('收盘  13.40', '前高 13.38', 'EMA9  13.31', 'AVWAP  13.80'):
+            self.assertIn(word, chart.decode())
+
+    def test_screening_publication(self):
+        root = 'standalone/martin_luk'
+        path = inbox('martin_luk', 'first')
+        raw = screening('600000.SH,样本,A,2024-12-31\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            remote = Path(tmp) / 'bare'
+            git('init', '-q', '--bare', '-b', 'main', remote)
+            seed = Path(tmp) / 'seed'
+            git('init', '-q', '-b', 'main', seed)
+            git('-C', seed, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                'commit', '--allow-empty', '-qm', 'Seed')
+            git('-C', seed, 'push', '-q', remote, 'main')
+            store = gpt.GitStore(Path(tmp) / 'archive', str(remote))
+            before = store.git('rev-parse', 'HEAD').decode().strip()
+            first = store.commit({path: raw}, 'Submit')
+            with patch.object(luk, 'snapshot', side_effect=chart_data):
+                result = pub.process_inbox(store, (before, first))
+            self.assertFalse(result['errors'])
+            receipt = result['receipts'][0]
+            self.assertEqual(receipt['source']['commit'], first)
+            self.assertEqual(receipt['candidate_count'], 1)
+            for name, field in [('report.md', 'markdown'), ('report.json', 'json'),
+                                ('watchlist.csv', 'watchlist'), ('chart.svg', 'chart')]:
+                historical = receipt[field + '_url'].removeprefix(pub.WEB)
+                self.assertTrue(historical.startswith(root + ('/charts/' if field == 'chart' else '/reports/')))
+                self.assertEqual(store.read(historical), store.read(root + '/latest/' + name))
+            self.assertIn('600000.SH', store.read(root + '/latest/watchlist.csv').decode())
+            with patch.object(luk, 'snapshot', side_effect=AssertionError('Unexpected data access')):
+                self.assertEqual(pub.process_inbox(store)['receipts'], [receipt])
+                self.assertEqual(pub.process_inbox(store)['errors'], [])
+                later = store.commit({inbox('martin_luk', 'empty'): screening(stamp='2025-01-01 13:00'),
+                                      inbox('martin_luk', 'duplicate'): raw}, 'New empty report')
+                self.assertFalse(pub.process_inbox(store, (first, later))['errors'])
+                older = store.commit({inbox('martin_luk', 'older'): screening(stamp='2025-01-01 11:00')}, 'Backfill')
+                self.assertFalse(pub.process_inbox(store, (later, older))['errors'])
+            self.assertEqual(len(read(store, root + '/index.json')), 3)
+            self.assertEqual(store.read(root + '/latest/watchlist.csv').decode('utf-8-sig'), WATCH)
+            self.assertNotIn(b'600000.SH', store.read(root + '/latest/chart.svg'))
+            self.assertEqual(read(store, root + '/latest/report.json')['candidate_count'], 0)
+            last = store.read(root + '/latest/README.md')
+            bad = store.commit({inbox('martin_luk', 'bad'): screening('600001.SH,数据缺失,B,\n',
+                                stamp='2025-01-01 15:00')}, 'Unavailable inputs')
+            with patch.object(luk, 'snapshot', side_effect=ValueError('Unavailable')):
+                self.assertTrue(pub.process_inbox(store, (older, bad))['errors'])
+            self.assertEqual(read(store, root + '/receipts/bad.json')['status'], 'failed')
+            self.assertEqual(store.read(root + '/latest/README.md'), last)
+            store.commit({receipt['chart_url'].removeprefix(pub.WEB): b'broken'}, 'Damaged chart')
+            with self.assertRaisesRegex(ValueError, 'disagree'):
+                pub.publish(store, path)
+            self.assertEqual(store.git('diff', '--name-only', before, 'HEAD', '--', '.',
+                                       ':(exclude)standalone/martin_luk/**'), b'')
+
     def test_round_trip_with_four_report_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -92,7 +193,8 @@ class StandaloneTests(unittest.TestCase):
             before = store.git('rev-parse', 'HEAD').decode().strip()
 
             # A queued job may be replaced by another push. Both batches must be drained.
-            first = store.commit({inbox(p): report(p) for p in ('relic1', 'relic1a', 'relic2')}, 'Submit RELIC variants')
+            group = {inbox(p): report(p) for p in ('relic1', 'relic1a', 'relic2')}
+            first = store.commit({**group, inbox('martin_luk'): screening()}, 'Submit RELIC variants and empty screen')
             second = store.commit({inbox(p): report(p) for p in ('mad', 'degen')}, 'Submit two more')
             result = pub.process_inbox(store, (first, second))
             self.assertFalse(result['errors'] or result['other_errors'])
@@ -106,6 +208,9 @@ class StandaloneTests(unittest.TestCase):
                 self.assertEqual(receipt['status'], 'archived')
                 self.assertEqual(receipt['source']['path'], inbox(prompt))
                 self.assertIn(row['stem'], store.read(base + '/README.md').decode())
+                if prompt == 'martin_luk':
+                    self.assertEqual(store.read(base + '/latest/report.md'), screening())
+                    continue
                 for ext, kind, hash_key in [('md', 'markdown_url', 'submission_sha256'),
                                             ('json', 'json_url', 'json_sha256')]:
                     name = f"{base}/{row['stem']}.{ext}"

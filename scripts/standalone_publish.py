@@ -10,6 +10,7 @@ import tempfile
 
 from gpt_publish import (BJT, REPOSITORY, GitError, GitStore, digest, encode, read_json,
                          receipt_history, require, utc)
+import martin_luk
 
 
 TITLES = {
@@ -18,6 +19,7 @@ TITLES = {
     'relic2': 'Radar Relic 2',
     'mad': 'MAD',
     'degen': 'DEGEN',
+    'martin_luk': 'Martin Luk 选股',
 }
 ROUTES = '|'.join(map(re.escape, TITLES))
 INBOX = re.compile(r'standalone/(' + ROUTES + r')/inbox/([a-z0-9][a-z0-9_-]{0,63})\.md')
@@ -46,6 +48,16 @@ def parse(prompt, raw):
 
 
 def listing(prompt, rows):
+    if prompt == 'martin_luk':
+        lines = ['# Martin Luk 选股', '',
+                 '[最新一期](latest/) · [历史报告与名单](reports/) · [K 线图](charts/) · [索引](index.json) · [回执](receipts/)', '',
+                 '| 研究截点（北京） | 行情日 | 候选数 | 报告 | 名单 | K 线 | 首次归档 |', '|---|---|---:|---|---|---|---|']
+        for r in rows:
+            stem = r['stem']
+            lines.append(f"| {r['cutoff_bjt'][:16].replace('T', ' ')} | {r['trade_date']} | {r['candidate_count']} "
+                         f"| [正文]({stem}.md) · [JSON]({stem}.json) | [CSV]({stem}.csv) "
+                         f"| [图]({r['chart_url']}) | [回执](receipts/{r['id']}.json) |")
+        return encode_lines(lines)
     lines = [f'# {prompt.upper()} 独立报告', '']
     if not rows:
         return encode_lines(lines + ['尚无归档。首份报告通过回读后，这里会列出最新一期和全部历史。'])
@@ -82,24 +94,41 @@ def publish(store, path):
         require(archived['submission_sha256'] == sha, 'Published inbox file changed; use a new filename')
     text, cutoff = parse(prompt, raw)
     run = cutoff.strftime('%Y%m%d-%H%M-') + sha[:24]
-    stem = cutoff.strftime('history/%Y/%m/') + run
+    screen = prompt == 'martin_luk'
+    folder = cutoff.strftime('%Y/%m/') + run
+    stem = ('reports/' if screen else 'history/') + folder
     md_name, json_name = f'{root}/{stem}.md', f'{root}/{stem}.json'
-    report = encode({'schema_version': 'radar_standalone_v1', 'prompt': prompt, 'run_id': run,
-                     'cutoff_bjt': cutoff.isoformat(), 'submission_sha256': sha, 'markdown': text,
-                     'research_quality': 'not_certified_by_archive_tool'})
-    history = {md_name: raw, json_name: report}
     index_name = f'{root}/index.json'
     rows = read_json(store, index_name, [])
     require(isinstance(rows, list), 'Invalid standalone index')
     existing = next((row for row in rows if row['submission_sha256'] == sha), None)
+    if not archived:
+        source = store.source(path)
+        require(cutoff <= utc(source['submitted_at_utc']) + timedelta(minutes=5), 'Future research cutoff')
+    history, extra = {}, {}
+    if screen:
+        info, stocks, csv = martin_luk.parse(text, cutoff)
+        csv_name, chart_name = f'{root}/{stem}.csv', f'{root}/charts/{folder}.svg'
+        # A replay verifies the original chart without fetching data or rendering it again.
+        chart = store.read(chart_name) if existing else martin_luk.render(info, stocks)
+        require(chart, 'Missing archived chart')
+        extra = {**info, 'watchlist_url': WEB + csv_name, 'watchlist_sha256': digest(csv),
+                 'chart_url': WEB + chart_name, 'chart_sha256': digest(chart)}
+        history.update({csv_name: csv, chart_name: chart})
+    report = encode({'schema_version': 'radar_standalone_v1', 'prompt': prompt, 'run_id': run,
+                     'cutoff_bjt': cutoff.isoformat(), 'submission_sha256': sha, 'markdown': text,
+                     'research_quality': 'not_certified_by_archive_tool', **extra})
+    history.update({md_name: raw, json_name: report})
     if archived:
         require(existing and archived['run_id'] == run and archived['prompt'] == prompt
                 and archived['source']['path'] == path and archived['json_sha256'] == digest(report)
+                and all(archived.get(k) == v for k, v in extra.items())
                 and archived['markdown_url'] == WEB + md_name and archived['json_url'] == WEB + json_name,
                 'Archived receipt and index disagree')
     if existing:
         require(existing['stem'] == stem and existing['cutoff_bjt'] == cutoff.isoformat()
                 and existing['json_sha256'] == digest(report)
+                and all(existing.get(k) == v for k, v in extra.items())
                 and all(store.read(name) == data for name, data in history.items()),
                 'Archived report mismatch')
         if archived:
@@ -107,29 +136,37 @@ def publish(store, path):
                 commit(store, root, {receipt_name: encode(archived)}, 'Restore standalone archive receipt')
             return archived
 
-    source = store.source(path)
-    require(cutoff <= utc(source['submitted_at_utc']) + timedelta(minutes=5), 'Future research cutoff')
     changes = {}
     if not existing:
-        require(rows or (store.read(f'{root}/latest.md') is None and store.read(f'{root}/latest.json') is None),
+        latest = f'{root}/latest/report' if screen else f'{root}/latest'
+        require(rows or (store.read(latest + '.md') is None and store.read(latest + '.json') is None),
                 'Missing standalone index for an existing latest report')
         # A retry may see the first push without its receipt. Only accept identical bytes.
         for name, data in history.items():
             require(store.read(name) in (None, data), 'Immutable history conflict')
         commit(store, root, history, f'Store {prompt} report for Git readback')
         row = {'id': key, 'stem': stem, 'submitted_at_utc': source['submitted_at_utc'],
-               'cutoff_bjt': cutoff.isoformat(), 'submission_sha256': sha, 'json_sha256': digest(report)}
+               'cutoff_bjt': cutoff.isoformat(), 'submission_sha256': sha, 'json_sha256': digest(report), **extra}
         rows.append(row)
         rows.sort(key=lambda r: (r['cutoff_bjt'], r['submitted_at_utc'], r['id']), reverse=True)
         changes[index_name] = encode(rows)
         changes[f'{root}/README.md'] = listing(prompt, rows)
         if rows[0] == row:
-            changes[f'{root}/latest.md'] = raw
-            changes[f'{root}/latest.json'] = report
+            changes[latest + '.md'] = raw
+            changes[latest + '.json'] = report
+            if screen:
+                changes[f'{root}/latest/watchlist.csv'] = csv
+                changes[f'{root}/latest/chart.svg'] = chart
+                changes[f'{root}/latest/README.md'] = encode_lines([
+                    f"# Martin Luk 选股 · {info['trade_date']} · {len(stocks)} 只候选", '',
+                    f"研究截点（北京时间）{cutoff:%Y-%m-%d %H:%M}", '',
+                    f'[正文](report.md) · [名单](watchlist.csv) · [JSON](report.json) · [回执](../receipts/{key}.json) · [历史](../)', '',
+                    '![本期 K 线](chart.svg)'])
     receipt = {'status': 'archived', 'prompt': prompt, 'run_id': run, 'source': source,
                'cutoff_bjt': cutoff.isoformat(), 'submission_sha256': sha, 'json_sha256': digest(report),
                'markdown_url': WEB + md_name, 'json_url': WEB + json_name,
-               'verification': 'two_report_files_read_back', 'research_quality': 'not_certified_by_archive_tool'}
+               'verification': 'report_csv_chart_read_back' if screen else 'two_report_files_read_back',
+               'research_quality': 'not_certified_by_archive_tool', **extra}
     changes[receipt_name] = encode(receipt)
     commit(store, root, changes, f'Publish verified {prompt} archive receipt')
     return receipt

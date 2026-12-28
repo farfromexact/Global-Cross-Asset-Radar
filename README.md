@@ -9,7 +9,7 @@
 
 ## 独立雷达
 
-[RELIC1 原版全球双榜](standalone/relic1/) · [RELIC1A 期货优先版](standalone/relic1a/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/)
+[RELIC1 原版全球双榜](standalone/relic1/) · [RELIC1A 期货优先版](standalone/relic1a/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/) · [Martin Luk 选股](standalone/martin_luk/)
 
 点击各入口查看最新一期和历史列表。每份定稿单独归档。标准四篇的 `inbox/gpt/`、`receipts/gpt/`、`reports/`、`latest/` 和 `manifests/runs.json` 保持独立。历史 [RELIC 回测](experiments/relic/) 也单独保留。
 
@@ -26,6 +26,14 @@
 
 后台先推送并回读历史文件，再更新目录、最新版与回执。仅当本次回执为 `archived` 且 `source.path`、`source.commit` 与提交一致时确认成功。重复内容复用原件，修订使用新 ID。旧稿补交不挤掉较新截点的报告。归档只校验文件完整性，不确认研究结论或成交。若需要复查，手动运行该工作流，选 `check` 在临时仓库自检，或选 `publish` 复核独立收件队列。
 
+### Martin Luk 选股
+
+[最新一期](standalone/martin_luk/latest/) · [全部记录](standalone/martin_luk/) · [历史 K 线](standalone/martin_luk/charts/) · [启动语及提交格式](https://github.com/farfromexact/AI-prompt-repository#martin-luk-选股启动语)
+
+此入口也只收一份 Markdown。由于包含图表和名单，最新版在 `standalone/martin_luk/latest/`，历史正文、JSON 和 CSV 在同入口的 `reports/YYYY/MM/`，对照图在 `charts/YYYY/MM/`。每份回执同时记录交易日、股票仓提交、候选数、四个文件的链接和校验值。
+
+后台按提交中指定的 China-Equity-Engine 版本读取已发布的日线，校验分区后绘制截至所选交易日的 K 线，不调用实时行情。无候选时保留空表和当期空名单说明。取数或绘图失败时保留失败回执，上一期仍可查看。按研究截点排序，不以后台完成时间决定最新一期。
+
 ## 当前仓库与数据引擎分工
 
 - **[AI-prompt-repository](https://github.com/farfromexact/AI-prompt-repository)**：维护 GPT 研究入口、各领域章节规则、v17 共用研究质量门禁（`Radar Research Quality Gate`）与收件归档协议。研究由人工从 `START_HERE.md` 启动，不启用定时自动生成。
@@ -40,7 +48,7 @@
 ├── inbox/gpt/                      # 人工研究提交的单文件收件目录（radar-<id>.md 或 china-equity-<id>.md）
 ├── receipts/gpt/                   # 对应收件的归档回执（archived / failed 状态与全文链接）
 ├── standalone/                     # 独立收件、历史、最新版、索引和回执
-│   └── {relic1,relic1a,relic2,mad,degen}/
+│   └── {relic1,relic1a,relic2,mad,degen,martin_luk}/
 ├── latest/
 │   ├── run.json                    # 各领域最新报告指针与所属 run_id
 │   ├── global.{md,json}

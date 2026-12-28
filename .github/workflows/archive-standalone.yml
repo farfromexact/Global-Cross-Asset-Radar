@@ -9,6 +9,7 @@ on:
       - 'standalone/relic2/inbox/*.md'
       - 'standalone/mad/inbox/*.md'
       - 'standalone/degen/inbox/*.md'
+      - 'standalone/martin_luk/inbox/*.md'
   workflow_dispatch:
     inputs:
       mode:
@@ -33,7 +34,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: pyarrow==24.0.0
       - run: python -m unittest discover -s tests -p 'test_standalone_publish.py' -v
+        env:
+          CHECK_PINNED_EQUITY: '1'
 
   archive:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.mode == 'publish')
@@ -52,6 +56,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Enable charts for pending Martin Luk reports
+        # Installation failure produces a failed receipt only if a chart needs fresh bars.
+        continue-on-error: true
+        run: |
+          for file in standalone/martin_luk/inbox/*.md; do
+            [ -f "$file" ] || continue
+            id=$(basename "$file" .md)
+            if ! grep -q '"status": "archived"' "standalone/martin_luk/receipts/$id.json" 2>/dev/null; then
+              python -m pip install --only-binary=:all: pyarrow==24.0.0
+              break
+            fi
+          done
       - name: Archive individual submissions
         env:
           RADAR_ARCHIVE_TOKEN: ${{ github.token }}
