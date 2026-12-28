@@ -2,6 +2,6 @@
 
 [最新一期](latest/) · [历史报告与名单](reports/) · [K 线图](charts/) · [索引](index.json) · [回执](receipts/)
 
-尚无归档。首份报告、JSON、候选名单和 K 线图通过回读后，这里会按北京时间研究截点列出各期记录。
-
-[选股启动语](https://github.com/farfromexact/AI-prompt-repository#martin-luk-选股启动语)
+| 研究截点（北京） | 行情日 | 候选数 | 报告 | 名单 | K 线 | 首次归档 |
+|---|---|---:|---|---|---|---|
+| 2026-12-28 16:16 | 2026-12-28 | 17 | [正文](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.md) · [JSON](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.json) | [CSV](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.csv) | [图](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/main/standalone/martin_luk/charts/2026/12/20261228-1616-f33771c70ff7dca71d283463.svg) | [回执](receipts/20261228-1616-qo347pal.json) |
