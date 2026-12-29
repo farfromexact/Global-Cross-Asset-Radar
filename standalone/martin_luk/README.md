@@ -4,4 +4,5 @@
 
 | 研究截点（北京） | 行情日 | 候选数 | 报告 | 名单 | K 线 | 首次归档 |
 |---|---|---:|---|---|---|---|
+| 2026-12-29 16:50 | 2026-12-29 | 6 | [正文](reports/2026/12/20261229-1650-9a557b291cb851dfe2351b38.md) · [JSON](reports/2026/12/20261229-1650-9a557b291cb851dfe2351b38.json) | [CSV](reports/2026/12/20261229-1650-9a557b291cb851dfe2351b38.csv) | [图](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/main/standalone/martin_luk/charts/2026/12/20261229-1650-9a557b291cb851dfe2351b38.svg) | [回执](receipts/20261229-1650-xru12irc.json) |
 | 2026-12-28 16:16 | 2026-12-28 | 17 | [正文](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.md) · [JSON](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.json) | [CSV](reports/2026/12/20261228-1616-f33771c70ff7dca71d283463.csv) | [图](https://github.com/farfromexact/Global-Cross-Asset-Radar/blob/main/standalone/martin_luk/charts/2026/12/20261228-1616-f33771c70ff7dca71d283463.svg) | [回执](receipts/20261228-1616-qo347pal.json) |
