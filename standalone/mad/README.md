@@ -4,6 +4,7 @@
 
 | 研究截点（北京） | 正文 | JSON | 首次归档 |
 |---|---|---|---|
+| 2026-12-31 07:30 | [阅读](history/2026/12/20261231-0730-a086c61eba72b5bfc26f5113.md) | [JSON](history/2026/12/20261231-0730-a086c61eba72b5bfc26f5113.json) | [回执](receipts/20261231-0730-k1t9x7ty.json) |
 | 2026-12-30 19:30 | [阅读](history/2026/12/20261230-1930-3e3aabfd53190290861bf5c3.md) | [JSON](history/2026/12/20261230-1930-3e3aabfd53190290861bf5c3.json) | [回执](receipts/20261230-1930-mdgbf1fc.json) |
 | 2026-12-30 07:33 | [阅读](history/2026/12/20261230-0733-ab83e4a2e52a25a668172e44.md) | [JSON](history/2026/12/20261230-0733-ab83e4a2e52a25a668172e44.json) | [回执](receipts/20261230-0733-e1ggnap2.json) |
 | 2026-12-29 20:09 | [阅读](history/2026/12/20261229-2009-0bff6da0aefcdf87c97c9dff.md) | [JSON](history/2026/12/20261229-2009-0bff6da0aefcdf87c97c9dff.json) | [回执](receipts/20261229-2009-dq67e8eb.json) |
