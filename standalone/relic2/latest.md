@@ -1,424 +1,156 @@
-Radar Relic 2｜北京时间 2026-12-31 19:34
+Radar Relic 2｜北京时间 2026-12-31 22:05
 
 ### 0905 · 全球机会排行榜
 
 | 排名 | 方向与工具 | 总分 | 逻辑25 | 赔率与凸性25 | 催化20 | 价格与波动15 | 拥挤与技术15 | 持有期 | 阶段 | 亏损封顶 |
 |---:|---|---:|---:|---:|---:|---:|---:|---|---|---|
-| 1 | 多布伦特原油，3月92/100看涨价差 | **85估** | 22 | 23 | 18 | 11 | 11 | 3–12日 | 试仓 | 是，完整组合 |
-| 2 | 空沪铜，CU2702 96000/92000看跌价差 | **82估** | 22 | 21 | 17 | 12 | 10 | 3–12日 | 观察 | 是，完整组合 |
-| 3 | 多日元，USD/JPY 160/155看跌价差 | **81估** | 20 | 23 | 17 | 11 | 10 | 5–15日 | 试仓 | 是，完整组合 |
-| 4 | 空标普500，SPXW 1月15日7175/7125看跌价差 | **79估** | 21 | 20 | 19 | 11 | 8 | 3–10日 | 观察 | 是，完整组合 |
-| 5 | 多上证50，HO2701 2850/2900看涨价差 | **77估** | 19 | 21 | 15 | 12 | 10 | 3–8日 | 观察 | 是，完整组合 |
-
-「估」表示分数依赖期权估值或复市定价假设。试仓表示达到限价及触发条件时可考虑的研究阶段，未假定已经成交。持有期按交易日计算。
+| 1 | 多波动率 · VIX 1月买 C20／卖 C25 | **84 估** | 21 | 22 | 19 | 11 | 11 | 3–9个交易日 | 试仓（待触发） | 是，整组净支出 |
+| 2 | 空沪铜 · CU2702 买 P96000／卖 P92000 | **81 估** | 21 | 21 | 18 | 10 | 11 | 节后3–12个交易日 | 观察 | 完整价差有限，指派后另计 |
+| 3 | 多沪深300 · IO2701 买 C4000／卖 C4100 | **78 估** | 19 | 19 | 16 | 13 | 11 | 节后3–8个交易日 | 观察 | 是，整组净支出 |
+| 4 | 多原油 · WTI 2月 LOG27 买 C84／卖 C90 | **74 估** | 18 | 21 | 17 | 8 | 10 | 1–7个交易日 | 观察 | 完整价差有限，指派后另计 |
 
 ### 0906 · 全球机会排行榜
 
 | 排名 | 方向与工具 | 总分 | 逻辑25 | 赔率与凸性25 | 催化20 | 定价与波动15 | 拥挤与技术15 | 研究判断 | 证据 | 执行 |
 |---:|---|---:|---:|---:|---:|---:|---:|---|---|---|
-| 1 | 多美国2月联邦基金期货ZQG27 | **79** | 18 | 21 | 19 | 12 | 9 | 存在待验证优势 | 部分 | 等待触发 |
-| 2 | 多3月Brent、空3月WTI | **78** | 21 | 16 | 18 | 12 | 11 | 存在待验证优势 | 部分 | 等待触发 |
-| 3 | 多上证50，HO2701 2850/2900看涨价差 | **74** | 19 | 21 | 13 | 12 | 9 | 存在待验证优势 | 部分 | 休市 |
-| 4 | 空台积电ADR，TSM 1月15日340/310看跌价差 | **71** | 16 | 17 | 20 | 9 | 9 | 存在待验证优势 | 部分 | 休市 |
+| 1 | 多 ZQG27 · 1月加息预期回落 | **80** | 18 | 21 | 19 | 13 | 9 | 存在待验证优势 | 部分 | 等待触发 |
+| 2 | 多上证50、空中证1000 · HO 看涨价差＋MO 看跌价差 | **76** | 20 | 18 | 15 | 12 | 11 | 存在待验证优势 | 部分 | 休市 |
+| 3 | 多台积电 · TSM 1月买 C350／卖 C370 | **73** | 18 | 17 | 20 | 10 | 8 | 存在待验证优势 | 部分 | 休市 |
+| 4 | 冲高回落后空 WTI · CLG27 | **67** | 16 | 16 | 16 | 11 | 8 | 存在待验证优势 | 部分 | 等待触发 |
 
-**0906重要待评项**
-
-以下按研究优先级展示，不占正式名次。分数衡量研究吸引力，不能直接换算为胜率、预期收益或仓位。缺失分项不补零、不折算。
-
-| 优先级 | 方向与工具 | 总分 | 逻辑25 | 赔率25 | 催化20 | 定价15 | 拥挤15 | 研究判断 | 证据 | 执行 | 关键缺口 |
-|---|---|---|---:|---|---:|---|---:|---|---|---|---|
-| A | 多COMEX铜、空LME铜 | **待评** | 21 | 待评 | 19 | 待评 | 10 | 存在待验证优势 | 部分 | 待报价或参数 | 同步买卖价、提示日调整、仓储及资金成本 |
-| B | 多1月VX、空2月VX | **待评** | 18 | 待评 | 17 | 待评 | 12 | 存在待验证优势 | 部分 | 待报价或参数 | 事件后同步盘口、可成交跨期成本 |
-| C | USD/JPY 162/158看跌价差 | **待评** | 17 | 待评 | 14 | 待评 | 9 | 存在待验证优势 | 部分 | 待报价或参数 | 同步远期、偏度、双边权利金及结算条款 |
-| D | 多IC2703、买510500认沽保护 | **待评** | 14 | 待评 | 11 | 待评 | 8 | 证据不足 | 不足 | 待报价或参数 | 分红融资、ETF期权价格、Delta与跟踪误差 |
+**0906 待评，未计入名次**　多 COMEX 三月铜、空 LME 同到期日铜。逻辑 21/25，赔率与凸性待评，催化 19/20，定价与波动待评，拥挤与技术 8/15，**总分待评**。研究判断为存在待验证优势，证据部分，执行待报价或参数。缺同步双边盘口、LME 交割日期调整成本及完整跨市费用。
 
 ### 逐项分析
 
-#### 0905 第1名｜布伦特原油3月92/100看涨价差 · **85估**
+#### 0905 第 1 名 · 用 VIX 看涨价差买入 1 月事件风险
 
-**交易判断。** 海峡航运与沙特替代出口线路同时出现风险。油价已经上涨，市场仍可能低估两条运输路径同时受阻时的供应损失。
+**错价与反证。** [油价已经跳升](https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/)，股指波动率的 1 月合约仍低于 2 月。12 月 29→30 日，[VIX](https://www.investing.com/indices/volatility-s-p-500-historical-data) 从 15.55 升至 16.82，[VVIX](https://www.investing.com/indices/cboe-vix-volatility-historical-data) 从 81.00 升至 85.18。[29 日](https://www-api.cboe.com/us/futures/market_statistics/settlement/csv?dt=2026-12-29)与 [30 日 Cboe 结算](https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily/)显示，VX/F7、VX/G7 从 18.025、19.0417 变为 18.4469、19.3007，近月减次月由 −1.0167 收窄至 −0.8538 点。新一轮中东消息在 30 日结算之后，近端可能仍低估就业、通胀和 AI 公司披露集中出现的风险。反面看，[高收益债利差](https://fred.stlouisfed.org/data/BAMLH0A0HYM2) 12 月 28→29 日从 352 收至 351 基点，30 日 VIX 仍比 1 月期货低 1.63 点。油价回落或美股缓跌都可能消耗这份溢价。12 月 31 日北京时间 21:30 公布的[美国初请](https://www.dol.gov/ui/data.pdf)为 18.8 万，较上修后的 18.2 万增 6,000 人，已在截点前公布。
 
-12月29日20:30 UTC，英国海上贸易行动办公室记录一艘油轮在霍尔木兹海峡通行时遭不明投射物击中。12月30日，沙特吉赞炼厂附近又发生油轮遇袭事件。北京时间12月31日上午，已有美国考虑重新打击伊朗及胡塞武装声称袭击沙特能源设施的报道。延布以东泵站的实际损失尚未确认。[UKMTO第279号通告](https://www.ukmto.org/-/media/ukmto/products/20261229-ukmto_warning_279_26.pdf?rev=0a2db7c551c94303a03f6ac5969332c6)、[第280号通告](https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_280_26.pdf)、[12月31日美伊消息](https://www.chinanews.com/gj/2026/12-31/10757652.shtml)、[Reuters早间报道](https://uk.marketscreener.com/news/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh-ce7959d9d98ef32d)。
+**结构和触发。** 使用 2027 年 1 月 20 日到期的 [Cboe 标准 VIX 指数期权](https://www.cboe.com/tradable-products/vix/vix-options/specifications)，买 1 张 C20、卖 1 张 C25，每点 100 美元。卖出高执行价腿以减少偏斜溢价，放弃 25 以上的收益。截点为美东 09:05，仍在[全球交易时段](https://www.cboe.com/about/hours/us-options/)，优先等北京时间 22:30 美股常规开盘后。仅在 1 月 VX 为 18.7–19.2、近减远 ≥−0.85 点时考虑净付 0.75–0.95 点。缺截点同步双边价。以 Black-76、剩余 20 天、年利率 4.5%、远期 18.98、两腿 IV 85%/90% 估得 0.88 点。[18.98](https://www.cboe.com/tradable-products/vix/vix-futures)缺成交时间，只作假设，VVIX 仅作情景参考。
 
-[EIA于12月30日公布的运输数据](https://www.eia.gov/todayinenergy/detail.php?id=68684)显示，沙特东西向管道能力约700万桶/日。延布原油装船量从2025年平均130万桶/日升至2026年3–11月平均360万桶/日。替代线路已经承担更多出口任务。
+**损益与退出。** 试仓预算为净值 0.50%。净付 0.95 点时，特别开盘结算值 ≤20 亏 95 美元，20.95 回本，22 赚 105 美元，≥25 赚 405 美元。价差升至 1.90–2.40 分批兑现，近减远低于 −1.10 且 1 月 VX 低于 18 则退出。催化为 [1 月 6 日英伟达投资者问答](https://investor.nvidia.com/events-and-presentations/events-and-presentations/default.aspx)、[8 日美国就业和 13 日 CPI](https://www.bls.gov/schedule/2027/01_sched_list.htm)、[14 日台积电业绩](https://investor.tsmc.com/english/financial-calendar)。最迟美东 1 月 14 日收盘前离场。
 
-**价格、期限与仓位。** 12月29日至30日，Brent 3月结算从87.18跌至84.32美元/桶，3月减4月价差从1.80收窄至1.50美元。WTI 2月从78.93跌至76.36美元/桶，OVX从38.48微升至38.55。事件前原油下跌且波动率变化很小。[分月行情](https://pricing.ems.schneider-electric.com/cme/ngco/default.aspx)、[OVX历史行情](https://ca.finance.yahoo.com/quote/%5EOVX/history/)。
+**同场比较。** [12 月 29 日](https://apnews.com/article/a258be904578b15928e8122c9aebd531)至 [30 日](https://apnews.com/article/452fc0f1432ad4cb4c2f33d1ca5b34a4)，纳指综合由 24,936.33 跌至 24,729.82，[英伟达](https://www.investing.com/equities/nvidia-corp-historical-data)由 140.11 跌至 136.67 美元。[美国 2、10、30 年期国债](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve)收益率从 4.85%、5.07%、5.46% 变为 4.83%、5.06%、5.47%，10 年减 2 年由 22 扩至 23 基点，趋势加速证据有限。[美元兑日元](https://www.investing.com/currencies/usd-jpy-historical-data)从 162.76 降至 162.45，[欧元兑美元](https://www.investing.com/currencies/eur-usd-historical-data)从 1.0626 降至 1.0599，缺少同步期权报价来衡量日元干预风险。[黄金期货](https://www.investing.com/commodities/gold-historical-data)从 3,564.20 降至 3,533.60 美元/盎司，[31 日 21:19 现货](https://www.reuters.com/world/india/gold-heads-biggest-annual-drop-since-2013-hawkish-fed-outlook-2026-12-31/)为 3,552.65，口径分列。31 日[香港半日微涨、东京休市](https://www.wsj.com/finance/commodities-futures/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026-8bb5f36e)，[欧洲早段矿股走强](https://www.reuters.com/markets/europe/european-stocks-muted-year-end-trade-set-yearly-gain-2026-12-31/)。缺同步美盘期权链及事件后的投机分仓，不能据此推断持仓方向。
 
-Brent 2月已于12月30日到期。12月31日17:43刊发的行情文章报89.04美元/桶，较3月前结算上涨5.60%。文章未提供逐笔时间及合约代码，月份依据换月和涨幅判断。18:00明确标注3月合约的另一份报价为88.84美元。两者均为截点前盘中参考。[ICE到期表](https://www.ice.com/products/219/brent-crude-futures/expiry)、[3月前结算](https://www.100ppi.com/news/detail-20261231-6722618.html)、[17:43行情文章](https://cn.investing.com/news/stock-market-news/article-3733624)、[18:00同月报价](https://edgeconsultancykw.com/oil-update-31-december-2026/)。
+#### 0905 第 2 名 · 沪铜能否留住关税溢价
 
-截至12月28日，WTI实物期货管理基金多144,387手、空145,240手，净空853手，一周净持仓减少10,533手。该数据于截点前公开，反映事件前的资金方向，无法替代ICE Brent持仓。[CFTC石油持仓](https://www.cftc.gov/dea/futures/petroleum_sf.htm)、[CFTC发布日历](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm)。
+**错价与反证。** [美国公告（12 月 30 日）](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/)规定，适用的精炼铜自美东 2027 年 1 月 1 日 00:01 起加征 15% 关税，2028 年升至 30%。关税首先拉开地区价格，美国铜价上涨能否传到国内，取决于非美供应是否同步收紧。按[12 月 31 日 16:21:15 提交的商品快照](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/report_input_latest.json)，12 月 30→31 日 [CU2702](https://www.shfe.com.cn/products/futures/metal/nonferrousmetal/) 结算由 91,470 升至 96,380 元/吨，收 98,950，最高 99,700，增仓 10,333 手，成交量高出历史均值 3.82 个标准差。沪铜、国际铜、液化气同合约结算涨幅为 5.37%、5.26%、3.35%，前两者风险高度重叠。[伦铜](https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/)盘中一度涨 9%，北京时间 20:20 仅涨 1.9% 至 12,238 美元/吨。[中国 12 月新订单指数](https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261231_1966220.html)降 0.1 点至 49.3。反证是[上期所铜完税仓单](https://market.cnal.com/shfe/2026/12-31/1798701301674645.shtml)由 5,965 降至 5,689 吨，仓单仅覆盖已注册部分，抢运若加剧非美缺货，回吐逻辑就会失效。看关税落地首周的贸易流向、复市现货接货及 [1 月 9 日 CPI、PPI](https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202612/t20261229_1966201.html)。
 
-**结构与赔率。** 交易ICE Brent 2027年3月美式期权，2027年1月26日到期。买1手92 Call、卖1手100 Call，每组1,000桶。期货回到88.00–89.10美元时，接受净成本1.45–1.75美元/桶。按上限计算，完整组合理论最大亏损1,750美元，最大盈利6,250美元，到期盈亏平衡93.75美元，最高净赔率3.57倍，另计费用。
+**结构和触发。** [上期所铜期权](https://www.shfe.com.cn/products/option/nonferrousmetal/cu_o/)于 2027 年 1 月 25 日到期，买 1 手 CU2702P96000、卖 1 手 CU2702P92000，每手 5 吨。卖出隐波较高的深虚值看跌腿降低成本。[12 月 31 日 15:00 盘口](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/options/surface_latest.json)两腿买卖价为 1,310/1,350 和 578/584 元/吨，穿价净付 772 元/吨，买入腿卖一只有 1 手。[12 月 31 日晚无夜盘，1 月 4 日复市](https://www.shfe.com.cn/publicnotice/notice/202612/t20261228_834672.html)，数据中标为 12 月 31 日的夜盘属于 30 日晚至 31 日凌晨。复市若期货在 98,000–98,900，反抽后跌回 98,500 下方且伦铜未重上 12,500，才考虑净付 800–1,000 元/吨。低开至 97,000 以下放弃。按剩余 21 天、期货 98,000、两腿 IV 28%/31%、利率 1.5% 作欧式近似，估值 943 元/吨。
 
-以期货89.04美元、剩余26个自然日、两腿IV分别40%–50%和43%–55%进行Black-76近似，估值约1.67–1.79美元/桶。OVX仅供事件前参考，未取得事件后的Brent同步期权曲面。卖出100美元看涨期权可以减少波动率回落的损失，同时放弃100美元以上的收益。[ICE期权规格](https://www.ice.com/products/218)、[期权到期表](https://www.ice.com/products/218/Brent-Crude-American-style-Options/expiry)。
+**损益与退出。** 按 1,000 元/吨，试仓预算为净值 0.25%。到期 95,000 回本，94,000 赚 5,000 元，≤92,000 赚 15,000 元，≥96,000 亏 5,000 元。价差到 1,900–2,300 元/吨止盈。沪铜收复 99,700，或伦铜稳定在 12,750 以上且仓单继续快速下降，退出。最迟 1 月 20 日双腿平仓。美式期货期权若提前指派或单腿成交，新增期货或裸腿敞口可能使实际损失超过净支出。
 
-**催化与退出。** 未来1–3日核实设施损坏、油轮通行及美国军事决策。下一次EIA常规库存窗口为北京时间1月6日23:30。[EIA日程](https://www.eia.gov/petroleum/supply/weekly/schedule.php)。
+#### 0905 第 3 名 · 沪深 300 试探 4,000 点后的回踩
 
-- 试仓风险预算为净值0.60%。确认出口中断且Brent突破92美元后，主题风险可提高至1.00%。
-- 组合价值达到3.50美元减半，5美元附近退出剩余部分。
-- 若没有新增供应损失且期货跌破85.50美元，退出。1月8日前仍无实物流量冲击，撤销事件交易。
+**错价与反证。** 12 月 30→31 日，沪深 300 从 3,950.52 升至 3,985.80，IO 近月平值 IV 由 14.2748% 降至 14.2729%，为[近 60 个观测](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_history.json)最低。4,000 是绝对 Gamma 集中位，无法从总量判断做市商方向。[12 月大型企业 PMI](https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261231_1966220.html) 升 1.2 点至 50.8，中小型降至 48.1、47.0。[12 月 30 日发改委](https://www.ndrc.gov.cn/fggz/202612/t20261230_1410936.html)已披露首批设备更新约 490 亿元、以旧换新 400 亿元。节后落地和 [1 月 9 日通胀数据](https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202612/t20261229_1966201.html)检验大盘相对受益的判断。反证是沪深 300 近 20 日收盘回报均方根年化仅 8.88%，14.27% 的隐波相对实现波动仍有溢价。若 4,000 成为阻力，时间损耗会很快。
 
-**最强反证。** 截至12月25日当周，美国商业原油库存增加496万桶至4.28269亿桶。航线正常、库存继续增加时，地缘溢价可能迅速收缩。[EIA库存](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1)。
+**结构和触发。** 买 1 张 IO2701-C-4000、卖 1 张 IO2701-C-4100，1 月 15 日到期，每点 100 元。用 IO 直接表达大盘突破，避开小盘风格风险及 MO 较高的隐波。[12 月 31 日收盘](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/latest.json)两腿 35、11 点，[Wind 盘口](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/index_derivatives/books/latest.json)为 35/35.2 和 10.8/11，缺可核同步时间，24.4 点仅为穿价参考。[1 月 4 日复市](https://www.bocifco.com/newsinfo.aspx?cid=3&id=50571)后只看 4–5 日的首次试探，现货触及 4,000 后回踩 3,980–3,995 守住，IF2703 维持 3,940 以上，净付 22–26 点。跳涨不追。剩余 11 天、远期 3,980、IV 15%/15.5%、利率 1.5% 下估值 24.8 点。
 
-12月31日ICE Brent交易提前至北京时间1月1日04:00结束。美式期权采用期货式逐日盯市，须预留保证金。提前行权、单腿成交及转换为期货后的敞口均可能改变实际损失，应优先组合交易并提前平仓。[ICE节日安排](https://www.ice.com/publicdocs/Trading_Schedule.pdf#page=12)。
+**损益与退出。** 试仓预算为净值 0.35%。按 26 点，到期交割结算价 4,026 回本，4,050 赚 2,400 元，≥4,100 赚 7,400 元，≤4,000 亏 2,600 元。价差 48–55 点兑现。现货收破 3,950 或 1 月 7 日仍未站上 4,000 则退出，最迟 1 月 13 日清仓。
 
-#### 0905 第2名｜沪铜CU2702 96000/92000看跌价差 · **82估**
+**同场比较。** [12 月 30→31 日股指数据](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_history.json)显示，IH2703、IF2703、IC2703、IM2703 收盘分别由 2,768.2、3,905、6,195、5,781.8 变为 2,790.8、3,940.8、6,335.8、5,909.6，对应基差从 −26.78、−45.52、−116.39、−97.59 变为 −26.58、−45、−108.53、−98.07 点。HO、IO、MO 近月平值 IV 分别从 10.17%、14.27%、30.32% 变为 10.91%、14.27%、28.22%。IM 总持仓减少 20,718 手，MO 当月看涨减仓 11,365 手，反弹缺少净增仓支持。IH 有相对强势，但 HO 已提价。IC 没有同标的期权，用 IO 或 MO 对冲会留下基差、风格、波动率和对冲比例变化风险。[12 月 31 日快照](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_latest.json)与历史文件的 IV 计算略有差异，跨日比较统一使用后者。
 
-**交易判断。** 美国精炼铜关税可能扩大美国本土溢价，同时令非美市场面对货源重新分配。沪铜快速上涨后，若伦铜回落而国内现货紧张没有进一步恶化，沪铜存在回吐空间。
+#### 0905 第 4 名 · WTI 供应受阻的上行尾部
 
-白宫12月30日公布，适用范围内的精炼铜进口关税于北京时间2027年1月1日13:01升至15%，2028年1月1日升至30%。[总统公告](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/)、[征税商品附件](https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf)。
+**错价与反证。** [WTI 期货](https://www.investing.com/commodities/crude-oil-historical-data) 12 月 29→30 日从 78.93 跌至 76.36 美元/桶。[12 月 31 日 19:30](https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/)，WTI 报 81.12，布伦特报 89.46。市场已在交易美方考虑再次打击伊朗的消息。若沙特出口替代路线也受袭，实际运输中断仍可能把油价推得更高。最强反证是尚未证实减供，[EIA 美国商业原油库存](https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm)由 12 月 18 日的 4.23309 亿桶升至 25 日的 4.28269 亿桶，增加 496 万桶。跟踪跨年航运及 [1 月 6 日、13 日 EIA 库存](https://www.eia.gov/petroleum/supply/weekly/schedule.php)，第二次发布晚于计划离场时间。
 
-| 合约及价差，元/吨 | 12月30日收盘 | 12月31日收盘 |
-|---|---:|---:|
-| CU2701 | 95,200 | 101,440 |
-| CU2702 | 91,680 | 98,950 |
-| CU2703 | 90,540 | 96,580 |
-| 1月减2月 | 3,520 | 2,490 |
-| 2月减3月 | 1,140 | 2,370 |
+**结构和触发。** [NYMEX LOG27](https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/calendar/options) 于 1 月 14 日到期，标的 CLG27，买 1 张 84C、卖 1 张 90C，[每张 1,000 桶](https://www.cmegroup.com/content/dam/cmegroup/markets/energy/files/wti-crude-options-fact-card.pdf#page=1)。只在回踩 80–81.2 美元/桶后守住且航运风险延续时，考虑净付 0.90–1.20 美元/桶。卖 90C 降低冲击后购买波动率的成本。缺实时链，按剩余 14 天、期货 81.12、利率 4.5%、两腿 IV 45%/48% 作欧式近似，估值 1.14。[12 月 30 日 OVX](https://www.investing.com/indices/cboe-crude-oil-volatility-historical-data) 约 40，仅为 USO 波动率代理。
 
-12月31日CU2702最高99,700元，收盘较前收上涨7.93%。结算价96,380元，较前结算上涨5.37%。成交367,717手，成交量Z值约3.82。北京时间18:00，伦铜回落至12,321美元/吨，涨幅从盘中约9%缩至2.6%。两地价格比较存在交易时差。[12月30日上海期货行情](https://www.cnmn.com.cn/ShowNews1.aspx?id=476267)、[12月31日固定版本合约数据](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/latest.json)、[Reuters伦铜行情](https://wkzo.com/2026/12/31/copper-miners-rise-as-trump-announces-tariffs-on-refined-copper-imports/)。
+**损益与退出。** 按 1.20 美元/桶，到期 85.20 回本，87 赚 1,800 美元，≥90 赚 4,800 美元，≤84 亏 1,200 美元。价差 2.40–3.00 兑现，实际运输正常且 WTI 跌回 78.93 下方则离场。最迟 1 月 12 日同时平掉两腿，防范美式提前指派和行权后期货敞口突破预算。
 
-**结构与实价。** 买1手CU2702P96000、卖1手CU2702P92000，均于2027年1月25日到期，每组5吨。上期所合约文本写法分别为CU-2702-P-96000和CU-2702-P-92000。[上期所铜期权规格](https://www.shfe.com.cn/products/option/nonferrousmetal/cu_o/)。
+**0905 风险合并。** 本项试仓预算为净值 0.25%，与 VIX 共用冲突升级因子，合计 0.75%。四项全部触发时预算合计 1.35%。上面为每组到期假设损益，未扣费用和滑点，用含费净支出向下取整算组数，一组超预算即跳过。试仓单笔 0.25%–0.75%，确认后单笔 0.75%–1.50%，高确信度同主题合计上限 2.5%–3.0%。
 
-12月31日15:00:00的Wind盘口显示，96000 Put买卖价1,310/1,350元，92000 Put为578/584元，两腿IV分别25.23%和28.38%。按跨盘口计算净支出772元/吨，即3,860元/组。对应卖价和买价展示深度分别1手、3手，只支持计算1组。该系列仅抽取4份合约，数据标记为未达到执行条件，原始压缩分片未独立展开。[固定版本期权样本](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/options/surface_latest.json)。
+#### 0906 第 1 名 · 等就业或通胀走弱，再看 2 月联邦基金期货
 
-**入场与赔率。** 1月4日复市后，等待期货反弹到97,500–98,900元，组合净支出控制在760–960元/吨。假设剩余21天、两腿IV约25%和28%、期货97,500–98,000元，模型估值约860–960元/吨。
+**定价与分歧。** 12 月 31 日北京时间 21:41，[Frenzy Capital 的 1 月 27 日会议模型](https://www.frenzycap.com/fedwatch)给出加息 25 基点概率 86%、暂停 14%。同次读取的 ZQG27 买卖价 95.640/95.645，最新 95.645，较 [30 日收盘](https://za.investing.com/rates-bonds/cbot-30-day-federal-funds-comp-c1-futures-historical-data?cid=1199743)低 0.5 基点，对应 2 月平均有效利率 4.355%。页面动态更新，概率有时间标记，报价缺独立逐笔时间。[FRED](https://fred.stlouisfed.org/series/EFFR) 于 22:02 更新的 30 日 EFFR 为 4.14%，与 29 日相同，价差隐含约 21.5 基点紧缩。
 
-按960元上限计算，最大亏损4,800元/组，最大盈利15,200元/组，到期盈亏平衡95,040元/吨，最高净赔率3.17倍，另计费用。试仓风险0.45%，确认后0.90%。节后直接跳空至95,000元附近则放弃追空。
+[12 月 4 日公布的 11 月非农](https://www.bls.gov/news.release/archives/empsit_12042026.pdf)减少 6,000 人，在[美联储 9 日加息](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)前已知。[10 日公布的核心 CPI](https://www.bls.gov/news.release/archives/cpi_12102026.pdf)环比从 0.3% 降至 0.2%，才是会后新增证据。油价回升和 [31 日初请 18.8 万低于预期 19 万](https://www.cmegroup.com/education/events/econoday/672542)削弱暂停逻辑。最强反证是[会议纪要](https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm)显示几乎所有与会者仍预计需要进一步加息，个别与会者曾考虑加 50 基点。[12 月 28 日 CFTC](https://www.cftc.gov/dea/futures/financial_lf.htm) 杠杆基金持仓由 21 日净空 15,288 手转为净多 9,950 手，缺分月数据，多头已有一定拥挤。
 
-**催化与退出。** 关税生效后跟踪美国与亚洲升贴水、国内仓单和货物流向。1月4–8日观察跨期结构，1月9日关注中国CPI、PPI。[国家统计局发布日程](https://www.stats.gov.cn/xw/tjxw/tzgg/202612/t20261227_1966161.html)。
+**观察，1–4 周。** 买 1 手 [CBOT ZQG27](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund/specs?videoId=6394091974112)。[2 月无例行会议](https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm)，比 1 月合约更直接反映 1 月 26–27 日决议。[1 月 8 日非农](https://www.bls.gov/schedule/2027/01_sched_list.htm)不增或失业率 ≥4.2%，或者 13 日核心 CPI 环比 ≤0.2%，且仍可在 95.650 以内成交，才考虑。数据未走弱或地缘风险推动通胀明显加速则放弃。目标 95.75–95.80，分批退出，决议后清仓。跌破 95.60 且加息预期继续上移则提前退出。
 
-- 期货跌至95,000元附近、价差升至1,500元以上减半。期货降至92,000–93,000元退出。
-- 重新站稳100,000元且现货升水继续扩大，逻辑失效。
+**每手净损益，美元。** 假设利率变化完全传导至 EFFR，每基点约 41.67 美元，摩擦包含假设手续费和退出滑点。数字为决议完全重定价情景，提前到目标平仓的收益会不同。
 
-**最强反证。** 12月31日上期所铜仓单仅5,689吨，减少276吨。美国囤铜可能令非美供应更紧。看跌价差限制逼仓和连续涨停造成的方向风险，仍需管理提前行权与保证金。[仓单数据](https://news.smm.cn/live/detail/SMEZBTP4HXMYBX4HBAIRI3WCPMRTR67H73Z5G2I)。
+| 成交 | 买入价 | 额外摩擦 | 暂停 | 加 25 基点 | 加 50 基点 |
+|---|---:|---:|---:|---:|---:|
+| 好 | 95.640 | 0.2 基点 | +908 | −133 | −1,175 |
+| 中 | 95.645 | 0.7 基点 | +867 | −175 | −1,217 |
+| 坏 | 95.650 | 1.0 基点 | +833 | −208 | −1,250 |
 
-12月30日晚国内商品夜盘归属12月31日交易日，12月31日晚暂停夜盘，1月4日白天复市。[上期所元旦安排](https://www.shfe.com.cn/publicnotice/notice/202612/t20261228_834672.html)。
+中性成交下暂停与加 25 基点的盈亏比约 4.95。只考虑表中三种结果，若加 50 基点的概率为 q，暂停概率须超过 16.8%＋q 才有正期望。**14% 仍低于门槛。** EFFR 与政策区间的基差、流动性和跳空未对冲，期货亏损无硬上限。
 
-#### 0905 第3名｜USD/JPY 160/155看跌价差 · **81估**
+**其他市场的约束。** [12 月 30 日美债 2 年和 10 年收益率](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve)为 4.83%、5.06%，[利差](https://fred.stlouisfed.org/series/T10Y2Y) 23 基点，31 日[美东 07:09 的 10 年期](https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026)约 5.134%。缺同步曲线、基点价值与期货转换因子，暂不单列陡峭化。[美元兑日元](https://www.reuters.com/world/china/global-markets-global-markets-2026-12-31/) 162.30、[欧元兑美元](https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458) 1.0604、[美元兑离岸人民币](https://www.reuters.com/markets/asia/chinas-yuan-poised-best-year-since-2020-exports-fx-inflows-fuel-gains-2026-12-31/) 6.6647 均为 31 日分时参考。日元干预具有凸性，但息差逆风，缺同期隐波和风险逆转。[北京时间 17:43 黄金、白银](https://cn.investing.com/news/stock-market-news/article-3733624)为 3,566.99、42.17 美元/盎司，避险需求和实际利率作用相反。[高收益债](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)、[投资级债](https://fred.stlouisfed.org/series/BAMLC0A0CM) 12 月 29 日利差为 351、96 基点，较 22 日收窄 7、1 基点。[VIX](https://www.cboe.com/data/quotes/vix/multiple) 30 日由 15.55 升至 16.82，事件后信用与波动率曲面不全，缺少给做空信用或买波动率定价的依据。
 
-**交易判断。** 日本银行12月18日已将政策利率提高至1.5%，美元兑日元仍处于162附近。日元杠杆基金空头快速增加，短期波动率尚未呈现恐慌型期限结构，存在集中回补的凸性机会。[日本银行决议](https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf)。
+#### 0906 第 2 名 · 上证 50 转强、中证 1000 受阻的四腿组合
 
-日本银行东京17时参考汇率从12月29日的162.68–69降至30日的162.45–48。30日盘中一度从162.79降至162.05。同期欧洲央行EUR/USD参考汇率从1.0662降至1.0597，日元在美元整体走强时表现相对坚挺。31日可核盘中参考约162.30。[日本银行29日](https://www.boj.or.jp/en/statistics/market/forex/fxdaily/fxlist/fx261229.pdf)、[30日](https://www.boj.or.jp/statistics/market/forex/fxdaily/fxlist/fx261230.pdf)、[欧洲央行29日](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261229.pdf)、[30日](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261230.pdf)、[Reuters盘中汇率](https://live.euronext.com/en/financial-news/stocks-dip-dollar-stands-tall-ai-worries-loom-over-2027)。
+**分歧。** [12 月 31 日 PMI](https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261231_1966220.html)显示大企业景气改善，中小企业转弱，中证 1000 当天却跑赢上证 50 约 1.38 个百分点。IM 总持仓从前日增加 26,464 手变为减少 20,718 手，3 月基差仍在扩大。最强反证是 IC 基差改善，小盘反弹可能跨年延续，PMI 企业规模与指数成分也不一一对应。观察 [1 月 4 日复市](https://chinaexchangecirculars.com/zh/notices/cffex-95ad994bf8d630e8dadc/)和 [1 月 9 日 09:30 CPI、PPI](https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/202612/t20261229_1966201.html)。
 
-截至12月28日，CFTC日元期货杠杆基金多76,495手、空117,094手，净空40,599手，一周净空增加22,379手。[CFTC金融期货持仓](https://www.cftc.gov/dea/futures/financial_lf.htm)。
+| [12 月 31 日](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_latest.json) | 现货收盘及日涨幅 | 2703 收盘 | 2703 基差，前日→当日 | 总持仓变化，手 | 参考 ETF 净申赎估算，亿元 |
+|---|---|---:|---:|---:|---:|
+| IH | 2,817.38，+0.80% | 2,790.8 | −26.78→−26.58 | −3,271 | +6.09 |
+| IF | 3,985.80，+0.89% | 3,940.8 | −45.52→−45.00 | −878 | +3.70 |
+| IC | 6,444.33，+2.11% | 6,335.8 | −116.39→−108.53 | −4,007 | +1.22 |
+| IM | 6,007.67，+2.18% | 5,909.6 | −97.59→−98.07 | −20,718 | −0.34 |
 
-| USD/JPY期权指标 | 12月30日 | 12月31日 |
-|---|---:|---:|
-| 一周IV | 5.86% | 5.89% |
-| 一个月IV | 6.92% | 6.93% |
-| 三个月IV | 7.22% | 7.22% |
-| 一个月25Δ风险逆转，波动率百分点 | −1.6075 | −1.6800 |
+ETF 估算用份额变化乘收盘价，无法识别资金身份。[历史 60 个观测](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_history.json)有缺日，按结算口径，HO、MO 近月 IV 由 10.17%、30.32% 变为 10.91%、28.22%，MO 25 Delta 风险逆转由 −4.02 变为 −3.48 个波动率点。MO 当月认购减仓 11,365 手，认沽增仓 2,640 手，无法推断卖方方向。下表来自 17:21:34 提交的[原始合约快照](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/latest.json)，含 674 份期权和 16 份期货。盘口中价模型与历史结算口径分开使用。
 
-31日参考行情时刻为北京时间15:41，文章于16:27发布。日元看涨保护有所变贵，整体期限波动率仍低。[12月30日波动率](https://fu.minkabu.jp/news/742080)、[31日波动率](https://fx.minkabu.jp/news/388497)。
-
-**结构与赔率。** 拟采用2027年1月25日纽约10时到期、现金结算的场外欧式外汇期权。等美元名义本金买160 Put、卖155 Put。即期162.25–162.60时询价，接受净支出0.42–0.52日元/美元。
-
-以美元利率4.125%、日元利率1.5%、两腿IV分别7.8%和9.0%、剩余25天、即期162.30估算，组合约0.50日元。具体行权价IV为模型假设，尚无同步实盘报价。
-
-按10万美元名义本金及0.52成本上限计算，最大亏损52,000日元，最大盈利448,000日元，盈亏平衡159.48，最高净赔率8.62倍。到期汇价158时净盈利148,000日元，约2.85倍风险。另计询价、结算及交易对手成本。
-
-**催化与退出。** 试仓风险0.50%，确认后1.00%。年初流动性恢复、日本汇率政策、1月8日美国非农、13日CPI及21–22日日本银行会议构成窗口。[美国劳工统计局日程](https://www.bls.gov/schedule/2027/01_sched.htm)、[日本银行2027年会议日程](https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf)。
-
-- 跌破162.05后进一步跌破161.50，确认回补信号。汇价159附近或组合升至1.40日元减半，156.50附近退出。
-- 连续两个纽约收盘高于163.50，或日本银行明显降低加息倾向，退出。
-- 持有至接近15个全球外汇交易日才可能覆盖1月22日决议。若选择交易会议，须保留至决议公布后，实际平台假期日历另核。
-
-**最强反证。** 日本财务省12月30日披露，11月27日至12月28日实际干预金额为零。12月30日的急跌尚无充分证据证明官方入场。高油价可能继续恶化日本进口成本。[日本财务省干预数据](https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20261230e.html)。
-
-没有符合条件的场外期权权限或报价时保持观察，不以高杠杆现汇替代。
-
-#### 0905 第4名｜SPXW 1月15日7175/7125看跌价差 · **79估**
-
-**交易判断。** 年末股市承受融资成本上升、AI产业链调整和能源反弹压力。信用与波动率市场仅部分确认，若就业或通胀数据迫使股票重新定价，短期下跌可能加速。
-
-| 市场指标 | 12月29日 | 12月30日 |
-|---|---:|---:|
-| 标普500，点 | 7,393.40 | 7,331.44 |
-| 纳斯达克综合，点 | 24,936.33 | 24,729.82 |
-| SOXX，美元 | 139.97 | 137.82 |
-| NVDA，美元 | 140.11 | 136.67 |
-| MU，美元 | 712.35 | 698.22 |
-| 美国2年/10年/30年国债收益率 | 4.85% / 5.07% / 5.46% | 4.83% / 5.06% / 5.47% |
-| HYG，美元 | 76.28 | 76.08 |
-| VIX，点 | 15.55 | 16.82 |
-
-[美股29日收盘](https://apnews.com/article/8073a570b4d5bb0bf674b10c9cfafad6)、[30日收盘](https://apnews.com/article/0251181728131a5f5d53b2f2fbecf9ad)、[SOXX](https://stockanalysis.com/etf/soxx/history/)、[NVDA](https://stockanalysis.com/stocks/nvda/history/)、[MU](https://stockanalysis.com/stocks/mu/history/)、[美国财政部收益率](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve)、[HYG](https://finance.yahoo.com/quote/HYG/history/)、[VIX](https://finance.yahoo.com/quote/%5EVIX/history/)。
-
-截至12月29日，高收益债OAS为351bp，前一日352bp，信用尚未出现全面恶化。12月31日17:43刊发的行情报ESH27为7,355.25点，跌0.49%，美国10年收益率约5.138%。黄金2月结算由12月29日3,564.20降至30日3,533.60美元/盎司，31日盘中反弹。油价和收益率同时上行限制了单纯做多长债或黄金的吸引力。[信用利差](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)、[盘前行情](https://cn.investing.com/news/stock-market-news/article-3733624)、[黄金历史行情](https://finance.yahoo.com/quote/GC%3DF/history/)。
-
-北京时间12月31日03:00公开的美联储会议纪要显示，进一步紧缩获得广泛支持，部分官员讨论过50bp加息。11月非农却减少6,000人。先进芯片出口限制立法及年初政策进展增加了科技股的不确定性。[美联储纪要](https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm)、[美国就业报告](https://www.bls.gov/news.release/archives/empsit_12042026.htm)、[美国众议院立法说明](https://foreignaffairs.house.gov/news/press-releases/chairman-mast-applauds-house-passage-of-the-export-controls-modernization-act-of-2026)。
-
-**结构与定价。** 买1手`SPXW270115P07175000`、卖1手`SPXW270115P07125000`，均为2027年1月15日下午结算系列，每点100美元。与同日AM结算的标准SPX分开核验。[Cboe产品对照](https://www.cboe.com/tradable_products/sp_500/spx_weekly_options/specifications)、[合约规格](https://www.cboe.com/tradable-products/sp-500/spx-options/spx-specifications/)。
-
-12月30日两腿末成交为34.16和32.10点，时间分别为美东15:54、15:11，相隔43分钟。两份延迟页面的跨盘口算术结果为8.20和9.70点，无法验证同步时间或页面先后顺序，均不作为可执行报价。[加拿大期权链](https://ca.finance.yahoo.com/quote/%5ESPX/options/?date=1799971200&straddle=false&type=all)、[美国期权链](https://finance.yahoo.com/quote/%5ESPX/options/?date=1799971200&straddle=false&type=all)。
-
-假设同期限远期7,295–7,315点、折现率4.2%、两腿IV分别17.45%和18.21%，截至截点剩余约15.393天，Black-76估值9.93–11.04点。保留9–11点净支出限制。按11点计算，最大亏损1,100美元，最大盈利3,900美元，盈亏平衡7,164点，最高净赔率3.55倍，另计费用。
-
-**触发与退出。** 截点为美东06:34，美股常规交易北京时间22:30开始。SPXW有全球交易时段，但此结构等待现金指数开盘确认。[NYSE交易日历](https://www.nyse.com/trade/hours-calendars)、[Cboe节日安排](https://www.cboe.com/notices/content/?id=62780)。
-
-- 反弹受阻于7,330附近，或跌破7,300后回抽失败，才考虑0.35%试仓。跌破7,250且10年收益率保持5.10%以上，确认风险可达0.75%。
-- 1月5日JOLTS、7日英伟达CES投资者交流、8日非农、13日CPI提供验证窗口。[BLS日程](https://www.bls.gov/schedule/2027/01_sched.htm)、[英伟达官方活动](https://investor.nvidia.com/events-and-presentations/events-and-presentations/event-details/2027/JP-Morgan-CES-2027-Fireside-Chat-2027-LrnvcE1tMV/default.aspx)。
-- 价差22点减半，30–35点退出。标普重新站稳7,420，或通胀压力消退且10年收益率跌破4.90%，退出。最迟1月14日清仓。
-
-**最强反证。** 12月28日标普综合期货杠杆基金净空430,616手，一周增加56,000手。年初存在集中回补风险。美光12月17日披露季度收入636.1亿美元，基本面仍有支撑。选择指数价差可限制单一公司利好造成的损失，也减少直接持有正向期限结构VIX期货的成本。[CFTC金融期货](https://www.cftc.gov/dea/futures/financial_lf.htm)、[美光财报](https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx)。
-
-#### 0905 第5名 **77估** · 0906 第3名 **74**｜HO2701 2850/2900看涨价差
-
-**共同事实。** 国家统计局12月31日09:30公布制造业PMI为49.5%，新订单49.3%。大型企业PMI升1.2个百分点至50.8%，中型、小型分别下降1.7、0.8个百分点至48.1%、47.0%。大型企业景气改善与当日小盘股领涨形成分歧。[国家统计局原始数据](https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html)。
-
-中国股指期货联动如下。价格为指数点，基差使用期货收盘减现货收盘。
-
-| 品种 | 现货12月30日→31日 | 2701收盘变化 | 2701最新基差 | 2703最新基差 | 全期限持仓日变化，手，30日→31日 |
-|---|---|---|---:|---:|---:|
-| IH | 2,794.98→2,817.38 | 2,791.8→2,811.0 | −6.38 | −26.58 | +14,026→−3,271 |
-| IF | 3,950.52→3,985.80 | 3,944.4→3,981.4 | −4.40 | −45.00 | +13,866→−878 |
-| IC | 6,311.39→6,444.33 | 6,291.6→6,430.0 | −14.33 | −108.53 | +11,662→−4,007 |
-| IM | 5,879.39→6,007.67 | 5,869.2→5,995.0 | −12.67 | −98.07 | +26,464→−20,718 |
-
-| 近月期权 | 统一历史口径ATM IV，30日→31日 | 31日最新快照ATM IV | 快照25Δ风险逆转，百分点 | 持仓PCR |
-|---|---|---:|---:|---:|
-| HO2701 | 10.17%→10.91% | 10.96% | −0.73 | 0.634 |
-| IO2701 | 14.27%→14.27% | 14.35% | −0.37 | 0.622 |
-| MO2701 | 30.32%→28.22% | 28.31% | −3.34 | 0.720 |
-
-风险逆转为25Δ看涨IV减看跌IV。快照与历史结算口径分别列示。0905按历史序列得到的最新风险逆转为−0.58、−0.42、−3.48个百分点。
-
-**固定数据版本与缺口。** 0905使用12月31日16:21的China-Commodities-Engine提交`9101bd1ce02817bab8271950ab86b020729505dc`，读取[指定输入](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/report_input_latest.json)、[股指原始行情](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/index_derivatives/latest.json)及[历史行情](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/index_derivatives/radar_history.json)。两版所用China-Options-Engine均固定于17:21提交`69631e97d0803804c65e19bd24acba588367177e`，对应[最新数据](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_latest.json)、[历史序列](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_history.json)及[原始合约](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/latest.json)。
-
-期权仓记录16份股指期货、674份期权与官方合约匹配。历史有60个实际观测日，存在日期缺口。[中金所当日CSV](http://www.cffex.com.cn/sj/hqsj/rtj/202612/31/20261231_1.csv)未能独立下载。不同数据源的成交量、估值方法及采集时间存在差异。
-
-**其他股指的竞争结果。** IF近月贴水收窄，但IO的IV高于近期实现波动率约5个百分点。IC远月贴水仍深，保护工具存在跟踪误差。IM上涨2.18%同时全期限减仓20,718手，MO近月看涨持仓减少11,365手、看跌增加2,640手，符合部分空头回补的特征。MO近月IV高于次月26.77%，下行偏度较大，直接追多或做空均缺少充分确认。
-
-两版共同选择买1手HO2701-C-2850、卖1手HO2701-C-2900，每点100元，2027年1月15日到期。中金所无夜盘，1月4日复市。[元旦休市通知](https://cfc108.com/zxjtqh/2026-12/21/article_2026122113445749817.shtml)、[HO合约规则](https://edu.xzfutures.cn/uploads/file/20221215/1671071864396024125.pdf)。
-
-**0905的判断与执行条件。** 上证50绝对波动率较低，卖出更高IV的2900看涨腿可以降低方向性交易成本。观察阶段，计划持有3–8个交易日。
-
-Wind日线样本12月31日收盘分别为10.8、4.8点，收盘价差6.0点，成交3,831、1,775手。以平价隐含远期2,808.898点、利率1.5%、剩余15天反算收盘IV为11.55%、13.59%。当日结算字段缺失。盘后快照显示成交3,844、1,801手，采集于16:20:52，供应商时间15:38:20且未通过时间验证，不能与日线量混用。[Wind日线及模型](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/index_derivatives/latest.json)、[独立盘口记录](https://github.com/farfromexact/China-Commodities-Engine/blob/9101bd1ce02817bab8271950ab86b020729505dc/data/index_derivatives/books/latest.json)。
-
-- 1月4日假设同期限远期2,810–2,818点，曲面稳定，剩余11天，组合估值5.2–6.5点。接受净权利金5.0–6.4点。
-- 现货守住2,810，IH2701贴水没有继续扩大，并出现相对IM走强，才考虑试仓。预算0.30%，确认后0.75%。
-- 按6.4点计算，费用前最大亏损640元、最大盈利4,360元、盈亏平衡2,856.4点，最高净赔率6.81倍。交割价2,875时盈利1,860元。
-- 现货突破2,850或价差达到12点减半，20点附近退出。现货跌破2,780，或IH贴水扩大至15点以上且伴随增仓下跌，逻辑失效。最迟1月14日退出。
-
-催化包括年初资金再配置、消费品以旧换新政策执行及1月9日物价数据。[发改委12月29日通知](https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918.html)、[统计局日程](https://www.stats.gov.cn/xw/tjxw/tzgg/202612/t20261227_1966161.html)。最强反证为中小盘继续领涨，且HO隐含波动率已经高于0905计算的20日实现波动率7.74%，横盘会持续损耗权利金。
-
-**0906的判断与执行条件。** 研究判断为存在待验证优势，证据部分，执行休市。观察阶段，普通持有期3–9个交易日，完整组合损失有限。
-
-12月29日国资委提出健全央企常态化稳市机制。31日510050估算净申购约6.09亿元，510300约3.70亿元，512100约净赎回0.34亿元，按份额变化乘收盘价估算。HO2701隐含远期约2,809.38点，ATM IV约10.96%，剩余15天对应一个标准差约62点。[国资委公告](https://wap.sasac.gov.cn/n2588025/n2588119/c36418770/content.html)、[固定版本期权快照](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_latest.json)。
-
-逻辑19分来自大企业景气与央企增持安排。赔率21分来自固定风险及上方较高IV。催化13分反映政策执行日期仍有不确定性。定价12分考虑同合约44次历史观测中IV处于约11.4百分位，但已经回升，且20个观测日实现波动仅7.85%。拥挤9分体现ETF份额改善与IH减仓并存。
-
-| 12月31日原始合约记录 | 买价 | 卖价 | 收盘 | 前结算 | IV | 成交量，手 | 持仓变化，手 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| HO2701-C-2850 | 10.6 | 10.8 | 10.8 | 6.2 | 11.46% | 3,844 | −261 |
-| HO2701-C-2900 | 4.6 | 4.8 | 4.8 | 2.8 | 13.50% | 1,801 | +117 |
-
-跨盘口计算成本6.2点，前一日结算价差3.4点。1月4日复市后，要求上证50站稳2,820–2,825区域，IH贴水没有显著扩大。权利金不超过6.2点，含费用及滑点总成本不超过8.2点。50点宽度除以6得到8.33点的理论上限，采用8.2点以保留至少5倍最高净赔率。
-
-[中信期货12月31日起公开费率](https://www.citicsf.com/e-futures/content/000213/775602)显示每腿每手单边45元，双腿往返180元，另留20元滑点，合计200元。实际账户费率须另核。按成本上限，计划风险820元/组，理论净收益上限4,180元，等效盈亏平衡2,858.2点。
-
-| 成交情景 | 假设退出价值 | 入场权利金 | 附加成本 | 净损益/组 |
-|---|---:|---:|---:|---:|
-| 好 | 50点 | 5.8点 | 1.8点 | +4,240元 |
-| 中 | 20点 | 6.0点 | 2.0点 | +1,200元 |
-| 坏 | 0点 | 6.2点 | 2.0点 | −820元 |
-
-上述采用平仓费用压力测试。若选择持有至1月15日交割，持有期最多10个交易日，交割结算采用标的最后两小时算术平均价，另核2027年行权履约费用。[交割规则](https://www.citicsf.com/e-futures/content/000211/824476)、[2026年费率优惠期限](https://www.citicsf.com/e-futures/content/000509/819886)。
-
-试仓风险0.50%，确认后0.75%–1.00%。组合18–22点减仓，35–45点优先兑现。现货跌破2,780、复市前三个交易日持续无法站稳2,820，或组合跌至3点附近且逻辑未改善，退出。跳高超过限价则放弃。
-
-最强反证为大企业景气修复已经反映在权重股价格中，实际波动较低，温和上涨仍可能无法覆盖成本。两版对复市确认程度和费用预算的要求分别保留。
-
-#### 0906 第1名｜做多美国2月联邦基金期货ZQG27 · **79**
-
-**观察，持有1–4周，等待触发。最大损失没有封顶。**
-
-12月9日美联储加息25bp至4.00%–4.25%。截至12月29日最新可核有效联邦基金利率为4.14%。12月30日CME第251期初步结算显示，1月至4月合约分别为95.835、95.650、95.565、95.460。[美联储声明](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm)、[EFFR](https://fred.stlouisfed.org/series/EFFR)、[CME利率结算预报](https://www.cmegroup.com/daily_bulletin/current/Section10_Interest_Rate_Futures_Continued.pdf)。
-
-2月没有例行FOMC会议。假设EFFR与目标区间的相对位置稳定，2月隐含平均利率4.35%，较当前高21bp。只考虑暂停与加息25bp两种结果，隐含加息概率约84%。2月合约可以较集中地表达1月政策分歧，减少长债期限溢价干扰。
-
-**评分依据。** 逻辑18分来自就业停滞与核心通胀放缓。11月非农减少6,000人，核心CPI环比从此前连续三个月0.3%降至0.2%。赔率21分体现暂停带来的价格收益大于常规加息损失，同时保留50bp加息风险。催化19分来自明确的数据和会议日历。定价12分反映12月29、30日均结算95.650，缺截点实时盘口。拥挤9分来自12月28日非商业净空97,411手，较一周前减少1,178手，覆盖全部月份。[就业报告](https://www.bls.gov/news.release/archives/empsit_12042026.htm)、[CPI报告](https://www.bls.gov/news.release/archives/cpi_12102026.pdf)、[CFTC持仓](https://www.cftc.gov/dea/futures/deacbtsf.htm)。
-
-12月31日03:00公布的会议纪要保留更大幅度加息可能，随后原油和美债收益率同步上行，构成最强反证。美国2s10s利差仅从12月29日22bp扩大至30日23bp，10s30s由39bp扩大至41bp。投资级、高收益债最新可核利差分别96bp、351bp，信用压力尚未确认衰退交易。[美联储纪要](https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm)、[收益率曲线](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202612&type=daily_treasury_yield_curve)、[投资级OAS](https://fred.stlouisfed.org/series/BAMLC0A0CM)、[高收益债OAS](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)。
-
-**入场条件。** 买1手CBOT ZQG27，价格95.640–95.645，最高95.645。要求Brent回落至88美元附近或以下，短端没有出现更强加息信号。若就业疲软后价格仍在区间内，优先级提高。正常往返摩擦预算0.6bp，每bp约41.67美元。[CME合约规格](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund/specs)。
-
-| 成交及政策情景 | 入场价 | 退出价 | 往返摩擦 | 净损益/手 |
-|---|---:|---:|---:|---:|
-| 好，暂停 | 95.640 | 95.860 | 0.5bp | +896美元 |
-| 中，加息25bp | 95.645 | 95.610 | 0.6bp | −171美元 |
-| 坏，加息50bp | 95.645 | 95.360 | 1.5bp | −1,250美元 |
-
-**概率门槛。** 假设三种政策结果完整传导至2月平均EFFR，统一以95.645入场、0.6bp往返成本计算，暂停、加25、加50的净损益分别为+20.9、−4.1、−29.1bp。常规两情景净赔率5.10倍。期望净收益为正要求暂停概率减加息50bp概率大于16.4个百分点。按95.650入场则门槛升至18.4个百分点。
-
-若直接采用上表不同成交条件，设暂停和加50bp概率分别为p₀、p₅₀，则条件变为25.6p₀−25.9p₅₀＞4.1。现有证据不足以确认这些条件成立，维持观察。
-
-**催化与退出。** 北京时间1月5日23:00公布JOLTS，8日21:30公布非农，13日21:30公布CPI。FOMC于美国当地1月26–27日举行，决议预定北京时间1月28日03:00公布。[BLS日程](https://www.bls.gov/schedule/2027/01_sched.htm)、[FOMC日历](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm)。
-
-- 95.720–95.760减仓，目标95.800–95.860。跌至95.600附近重新评估并退出。
-- 核心通胀加速、就业显著反弹或50bp加息成为实质风险时失效。原则上不晚于决议后首个完整交易日退出。
-- 试仓风险0.35%，确认后0.75%–1.00%。按1,250美元/手压力损失估算仓位，实际跳空损失可能更大。
-
-12月30日结算在纪要发布之后形成。12月31日CME利率产品特别结算时刻为北京时间1月1日02:00，截点尚未发生。SIFMA建议美国固定收益市场北京时间03:00提前收市，两者须区分。[CME特别结算安排](https://www.cmegroup.com/tools-information/holiday-calendar/files/2026/new-years-eve-holiday-settlement-times-2027.pdf)、[SIFMA假期通知](https://www.sifma.org/news/press-releases/sifma-fixed-income-market-close-recommendations-in-the-u-s-the-u-k-and-japan-for-new-years-day-holiday-2026)。
-
-#### 0906 第2名｜多3月Brent、空3月WTI · **78**
-
-**观察，持有2–10个交易日，等待触发。最大损失没有封顶。**
-
-**市场分歧。** 中东海运风险增加，美国商业原油库存却增至4.28269亿桶。国际海运原油供应受到的影响可能比美国内陆库存风险持续更久。采用等桶数同月价差，减少共同油价方向敞口。[EIA库存数据](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1)、[12月30日吉赞事件](https://www.ukmto.org/-/media/ukmto/products/20261230-ukmto_warning_280_26.pdf)、[12月31日Reuters报道](https://uk.marketscreener.com/news/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-on-riyadh-ce7959d9d98ef32d)。
-
-| 时点 | Brent 2703，美元/桶 | WTI 2703，美元/桶 | 价差，美元/桶 |
+| 1 月 15 日到期 | 手数 | 12 月 31 日买一／卖一，点 | 穿价参考，点 |
 |---|---:|---:|---:|
-| 12月29日结算 | 87.18 | 78.36 | 8.82 |
-| 12月30日结算 | 84.32 | 75.88 | 8.44 |
-| 12月31日12:08 | 87.50 | 78.72 | 8.78 |
-| 12月31日18:00 | 88.84 | 79.80 | 9.04 |
+| HO2701-C-2850 | +5 | 10.6 / 10.8 | 10.8 |
+| HO2701-C-2900 | −5 | 4.6 / 4.8 | 4.6 |
+| MO2701-P-5900 | +2 | 96.4 / 96.6 | 96.6 |
+| MO2701-P-5700 | −2 | 47.0 / 47.2 | 47.0 |
 
-结算参考CME对应Brent Last Day与WTI合约，盘中采用ICE Brent与NYMEX WTI。执行前须核对Brent的跨交易所差异及同步深度。[CME能源结算预报](https://www.cmegroup.com/daily_bulletin/current/Section61_Energy_Futures_Products.pdf)、[12月31日同月盘中报价](https://edgeconsultancykw.com/oil-update-31-december-2026/)。
+**观察，4–10 个交易日。** [每点 100 元](https://futures.hnchasing.com/cx-website/sys/common/static/temp/162D471E6AC6FA495BCECCB928458B0A.pdf#page=5)。两边各卖出隐波较高的一翼。单组价差现金 Delta 约 +4.11 万元和 −10.33 万元，按 5∶2 配比使初始方向敞口接近抵消。前日按结算价约 17,260 元，当日逐腿穿价约 13,020 元，但 HO 2900 买一仅 2 手，MO 5700 买一仅 1 手，无法假设整组都在该档成交。优先完整价差成交，不先裸卖。
 
-**评分依据。** 逻辑21分来自运输风险与美国库存增长，但持续减供尚未证实。赔率16分反映配对降低共同方向风险，仍有基差跳空。催化18分来自航运、装船及下次库存数据。定价12分反映价差从8.44扩至9.04，追入空间减少。拥挤11分来自WTI管理资金由净多9,680手转为净空853手，缺少同期完整ICE Brent资金数据。[CFTC石油持仓](https://www.cftc.gov/dea/futures/petroleum_sf.htm)。
+上证 50 现货除以中证 1000 现货由 0.475386 降至 0.468964。复市首小时结束时，比值须回升至至少 0.470，中证 1000 仍低于 6,028 且整组含费 ≤14,000 元。6,028 取自 31 日现货高点 6,027.81。若现货收复 12 月 18、22 日收盘所在的 6,130 一带且 IM2703 增仓，或比值持续低于 0.460，放弃或退出。组合价值达到成本的 1.8 倍止盈，1 月 12 日仍无分化且价值低于成本一半则退出。
 
-**结构与条件。** 买1手ICE Brent 2027年3月B H27，卖1手NYMEX WTI 2027年3月CLH27，每腿1,000桶。价差回踩8.75–8.90后重新站稳8.80，且航运风险没有解除，才考虑入场。最高接受8.90，正常往返成本控制在0.10美元/桶。[ICE规格](https://www.ice.com/products/219/Brent-Crude-Futures)、[CME规格](https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/specs)。
+**每组净损益，元。** [交割结算](https://hicend.com.cn/ftpfile/static/file/upload/file/202207/19/vsMTpRa7vh6bRBqw.pdf)按最后两小时指数均价计算。最高总兑付 65,000 元，要求净利至少为成本 3.5 倍，成本须 ≤14,444 元，向下取 14,000 元。坏成交最高净利为成本 3.64 倍，温和分化仍可能亏损。
 
-| 情景 | 入场价差 | 出场价差 | 摩擦，美元/桶 | 净损益/组 |
+| 到期上证 50／中证 1000 | 好，13,200 | 中，13,580 | 坏，14,000 |
+|---|---:|---:|---:|
+| 2,900 / 5,700 | +51,800 | +51,420 | +51,000 |
+| 2,875 / 5,850 | +9,300 | +8,920 | +8,500 |
+| 2,870 / 5,890 | −1,200 | −1,580 | −2,000 |
+| ≤2,850 / ≥5,900 | −13,200 | −13,580 | −14,000 |
+
+完整组合最大损失为净支出，仍有非线性 Delta、相关性、时间衰减、保证金和分腿风险。若只表达相对风格，备选多 7 手 IH2703、空 5 手 IM2703，名义金额约 586 万、591 万元，IM 贴水收敛会拖累空腿，跳空亏损无硬上限。IC 无同标的指数期权，用 MO 代理会留下成分、基差、波动率与跟踪误差。
+
+#### 0906 第 3 名 · 台积电营收与财报窗口
+
+**定价与分歧。** [台积电 10、11 月营收](https://investor.tsmc.com/english/monthly-revenue/2026)为 5,868.90、5,619.07 亿新台币，同比增 59.7%、63.5%。以[四季度指引](https://investor.tsmc.com/english/quarterly-results/2026/q4) 523 亿–543 亿美元、汇率 31.8 反推，12 月需 5,143 亿–5,779 亿新台币，中点 5,461 亿。11 月水平若延续，可超过中点。但[英伟达第三财季](https://investor.nvidia.com/financial-info/financial-reports/)收入 1,158 亿美元、同比增长 103%，股价仍在 12 月 30 日跌 2.46%，[31 日美东 08:57 盘前](https://stockanalysis.com/stocks/nvda/)再跌 1.10%。高利率下小幅超预期可能不足以推升估值。[北京时间 1 月 8 日 13:30 月营收、14 日 14:00 财报](https://investor.tsmc.com/english/financial-calendar)是两次验证。
+
+**观察，1–2 周。** [TSM](https://stockanalysis.com/stocks/tsm/) 12 月 30 日收 341.38 美元，31 日美东 08:50 盘前报 343.45。前一日 [342.5 跨式](https://finviz.com/stock?ov=list_strike&s=342.5&t=tsm&ty=oc)中价约 25.98 美元，约 7.6% 波幅，事件已部分计价。[12 月 30 日美东 12:38 延迟链](https://finviz.com/stock?b=2&e=2027-01-15&ov=list_date&p=m&t=TSM&ty=oc)显示，买 1 张 TSM270115C00350000、卖 1 张 TSM270115C00370000 的买卖价分别为 9.40/9.60、3.50/3.75 美元，穿价净付 6.10。持仓 10,896、8,233 张，不能识别方向。卖掉 370 以上收益降低成本。[截点美股尚未常规开盘](https://www.nyse.com/trade/hours-calendars)，须重新取价。
+
+财报前重新站上 345，或 12 月营收超过 5,779 亿新台币，且两腿含费净付 ≤6.50 美元/股才考虑。价差宽 20 美元，若要求最大净利至少为成本的 2 倍，成本不能超过 6.67。若营收低于 5,143 亿、公司下调指引，或跌破前低 339.94 无法收复，放弃或退出。1 月 14 日财报后退出，避开 15 日到期交割。
+
+**每组净损益，美元。** 按 [100 股一组](https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications)，好、中、坏成交含费净付分别为 5.95、6.25、6.50 美元/股。到期 ≥370 时赚 1,405、1,375、1,350，360 时赚 405、375、350，≤350 时亏 595、625、650。完整价差亏损限于成本，提前退出受剩余时间价值影响。美元、台湾地缘风险和美式提前指派后产生的股票敞口未对冲。
+
+#### 0906 第 4 名 · WTI 跌破 80 后的反抽失败
+
+**分歧。** 12 月 30 日 CLG27 跌 3.26% 至 76.36 美元/桶。31 日[美方考虑对伊打击、沙特遇袭的消息](https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/)令 WTI 于北京时间 19:30 升至 81.12，[21:04 延迟价](https://bullquill.com/oil-price-today/)为 80.71，涨 5.70%，布伦特 3 月报 89.03。[美国商业原油库存](https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm)增加 496 万桶，[路透调查](https://www.reuters.com/business/energy/oil-prices-rise-more-than-2-after-fresh-houthi-strikes-riyadh-2026-12-31/)原预期减少 210 万桶，需求供给信号与地缘溢价相反。最大反证是确有供应中断风险，且 [CFTC 12 月 28 日实物 WTI](https://www.cftc.gov/dea/futures/petroleum_sf.htm) 管理资金从前周净多 9,680 手转为净空 853 手，仍可能逼空。该版核到的 [12 月 29 日 OVX](https://fred.stlouisfed.org/series/OVXCLS) 为 38.48，早于油价跳升。[天然气、农产品及其他工业金属](https://www.insiderfinance.io/commodity-prices)未发现足够强的独立错价。
+
+**观察，1–4 个交易日。** 只有军事局势未再升级、无新增实质供应中断，且价格跌破 80 后回抽失败，才在 79.70–79.90 美元/桶空 1 手 [CLG27](https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude/specs?ds_medium=cpc&gclsrc=aw.ds&videoId=6375052703112)，每手 1,000 桶。CME 前一晚开盘的电子盘归 12 月 31 日。81.30 或新增供应中断即失效，目标 78.93、76.36，[1 月 6 日预计北京时间 23:30 的 EIA 周报](https://www.eia.gov/petroleum/supply/weekly/schedule.php)前退出。缺事件后期权报价，若改用 80/75 看跌价差，买 80P、卖 75P 各一张，要求最大净利至少为成本两倍，含费上限为 5/3 ≈ 1.67 美元/桶，仍须核对期限和盘口。
+
+| 每手情景 | 卖出价，美元/桶 | 摩擦，美元/桶 | 至 76.36 净利，美元 | 至 81.30 正常净亏，美元 |
 |---|---:|---:|---:|---:|
-| 好 | 8.80 | 10.30 | 0.06 | +1,440美元 |
-| 中 | 8.85 | 9.45 | 0.10 | +500美元 |
-| 坏，跳空收窄 | 8.90 | 7.80 | 0.25 | −1,350美元 |
+| 好 | 79.90 | 0.05 | 3,490 | 1,450 |
+| 中 | 79.80 | 0.10 | 3,340 | 1,600 |
+| 坏 | 79.70 | 0.20 | 3,140 | 1,800 |
 
-按8.90入场、8.40止损、10.30目标和0.10成本估算，正常净赔率约2.17倍。试仓风险0.40%，确认后0.75%–1.00%。
+期货空头亏损无硬上限，跳至 90 可亏逾 1 万美元。0906 的多 ZQ、看涨 TSM 与空油均受益于通胀压力缓解，应合并压力测试。研究分数只衡量吸引力，不能当成胜率或加仓指令。单笔试仓风险为净值 0.25%–0.75%，确认交易 0.75%–1.50%，同一高确信度主题合计上限 2.5%–3.0%，止损无法保证损失封顶。
 
-**退出与反证。** 首个目标9.45–9.60，主要目标10.30。跌破8.40、美国库存迅速下降或沙特装运及航线安全恢复时退出。1月中旬前重新核验催化。美国出口增加可能使WTI同步补涨，沙特设施若未实际减产，Brent溢价也可能快速消失。运输成本、品质、交割、两地流动性及单腿成交风险仍未对冲。
+#### 0906 待评 · 美国精炼铜相对伦铜的升水
 
-#### 0906 第4名｜TSM 1月15日340/310看跌价差 · **71**
+**错价与反证。** [12 月 30 日美国公告](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/)将在 2027 年元旦起对适用精炼铜征收 15% 关税，2028 年升至 30%。美国境内两交易所仓库[前置库存已逾 100 万吨](https://www.reuters.com/world/us/what-do-trumps-new-copper-tariffs-cover-who-supplies-us-2026-12-31/)，升水未必达到税率。12 月 31 日北京时间 [19:59 纽约三月铜](https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026)为 5.9665 美元/磅，[20:20 伦敦三个月铜](https://www.reuters.com/world/china/copper-miners-rise-trump-announces-tariffs-refined-copper-imports-2026-12-31/)为 12,238 美元/吨。纽约价乘 2,204.62262 再除以伦铜价减一，约为 7.48%。两笔相差 21 分钟，期限也未配齐，不能据此成交。[12 月 28 日 CFTC](https://www.cftc.gov/dea/futures/other_sf.htm) 显示管理资金多 53,260 手、空 23,692 手，净多 29,568 手，较 21 日增加 5,437 手，缺公告后配对持仓。盘前已上涨的 [FCX](https://stockanalysis.com/stocks/fcx/) 与 [SCCO](https://stockanalysis.com/stocks/scco/statistics/) 分别有[美国本土矿源和 COMEX 定价](https://www.sec.gov/Archives/edgar/data/831259/000083125926000051/fcx-20260930.htm)、[墨西哥及秘鲁资产和 COMEX 价格敞口](https://www.sec.gov/Archives/edgar/data/1001838/000110465926120639/scco-20260930x10q.htm)，股票配对难以分离关税效应。
 
-**观察，持有2–12个交易日，股票期权常规交易时段尚未开始。完整价差亏损有限。**
+**观察，5–20 个交易日。** 研究多 11 手 [HGH27](https://www.cmegroup.com/markets/metals/base/copper/specs)、空 5 手 [LME 同交割日精铜](https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications)，约 124.738 吨对 125 吨。要求同步同期限升水低于 6%、美国可交割仓单连续下降、关税条款未放宽。升至 10% 开始退出，12% 全退，回落至 4% 或库存持续回升即失效，最迟 2 月中旬退出。两腿亏损无硬上限，残余净空约 0.262 吨，另有双边追保、跳空、错时成交及交割日风险。[上期所](https://www.shfe.com.cn/publicnotice/notice/202612/t20261228_834672.html)与[能源中心](https://www.shfe.com.cn/publicnotice/notice/202612/t20261218_834540.html) 12 月 31 日晚均无夜盘。
 
-**市场分歧。** 台积电三季度给出的四季度营收指引为523亿–543亿美元、毛利率65%–67%，汇率假设31.8新台币兑1美元。10月营收5,868.9亿新台币，11月5,619.1亿新台币，环比下降4.3%、同比增长63.5%。[三季度指引](https://pr.tsmc.com/english/news/3346)、[10月营收](https://pr.tsmc.com/english/news/3349)、[11月营收](https://pr.tsmc.com/english/news/3361)。
+**每组成本压力测试。** 假设以 5.8% 升水入场、伦铜固定在 12,238 美元/吨，每变动 1 个百分点约影响 15,265 美元。下表假设在 10% 或 4% 一次性退出。
 
-采用台湾央行10月、11月平均汇率32.181、32.881及12月22个交易日收盘汇率平均约33.040，估算达到不同美元收入目标所需的12月营收。
-
-| 四季度目标 | 按31.8换算，亿新台币 | 按各月汇率近似换算，亿新台币 |
-|---|---:|---:|
-| 下限523亿美元 | 5,143 | 5,608 |
-| 中值533亿美元 | 5,461 | 5,938 |
-| 上限543亿美元 | 5,779 | 6,269 |
-
-达到中值需要12月收入较11月增长约5.7%。2025年12月环比下降2.5%，2024年同期增长0.8%。实际会计换算、美元确认与对冲均可能造成差异，新台币贬值也可能提高毛利率。[台湾央行月均汇率](https://www.cbc.gov.tw/tw/cp-863-189625-f6780-1.html)、[每日汇率](https://www.cbc.gov.tw/tw/lp-645-1-1-60.html)、[2025年12月营收](https://pr.tsmc.com/english/news/3278)、[2024年12月营收](https://pr.tsmc.com/english/news/3198)。
-
-12月30日TSM收盘341.38美元，31日18:30附近盘前参考343.80美元。台湾2330当日收盘2,150新台币，外资净卖出约3,617张。按每份ADR对应5股、汇率33.088折合324.89美元，盘前溢价约5.8%，已低于12月24日约8.5%的非同步参考值。[TSM历史行情](https://stockanalysis.com/stocks/tsm/history/)、[台交所12月成交表](https://www.twse.com.tw/exchangeReport/STOCK_DAY?date=202612&response=html&stockNo=2330)、[ADR比例披露](https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/exhibit21.htm)、[盘前参考](https://bestshares.com/stocks/TSM/dividends)、[法人买卖资料](https://histock.tw/stock/chips.aspx?m=&no=2330)。
-
-**评分依据。** 逻辑16分来自营收门槛抬升及11月环比回落。赔率17分体现封顶风险与事件波动率成本。催化20分来自北京时间1月8日13:30营收披露、1月14日14:00四季度业绩说明会，均在合约到期前。定价9分考虑股价已回落、ADR溢价收窄且缺同步盘口。拥挤9分来自外资卖出及尚未有效跌破340美元。[公司财务日历](https://investor.tsmc.com/english/financial-calendar)。
-
-**结构与价格。** 买1手`TSM270115P00340000`、卖1手`TSM270115P00310000`，2027年1月15日到期，标准乘数100股。12月30日340 Put参考买卖价11.00/11.20美元，310 Put为2.55/2.65美元。跨盘口算术成本8.65美元，两腿末成交时间不同，无法证明报价同步。[Finviz期权链](https://finviz.com/stock?b=2&e=2027-01-15&ov=list_date&p=m&t=TSM&ty=oc)、[340合约](https://finance.yahoo.com/quote/TSM/options/?straddle=false&strike=340&type=all)、[310合约](https://finance.yahoo.com/quote/TSM/options/?straddle=false&strike=310&type=all)、[OCC合约规格](https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications)。
-
-常规交易时段跌破340美元且反抽失败，或1月8日营收低于约5,610亿新台币，才考虑入场。权利金不超过8.65美元，含摩擦总成本不超过9美元。按30美元宽度计算，盈亏平衡331美元，最高净赔率2.33倍。
-
-| 情景 | 到期股价 | 权利金/股 | 附加成本/股 | 净损益/组 |
+| 假设成交 | 往返摩擦，升水百分点 | 至 10% 净利，美元 | 至 4% 净亏，美元 | 盈亏比 |
 |---|---:|---:|---:|---:|
-| 好 | ≤310美元 | 8.10 | 0.25 | +2,165美元 |
-| 中 | 330美元 | 8.50 | 0.35 | +115美元 |
-| 坏 | ≥340美元 | 8.65 | 0.35 | −900美元 |
+| 好 | 0.10 | 62,588 | 29,004 | 2.16 |
+| 中 | 0.20 | 61,062 | 30,531 | 2.00 |
+| 坏 | 0.50 | 56,482 | 35,110 | 1.61 |
 
-试仓风险0.35%，确认后0.75%。价差16–19美元减仓，24美元以上优先兑现。股价重新站稳350美元，或12月营收超过约6,000亿新台币且盈利展望稳定，退出。最迟1月15日常规时段平仓，避免指派及实物交割产生股票敞口。
-
-**最强反证。** 2nm产能放量可能显著超过历史季节性，汇率也可能改善利润率。股价已提前下跌，营收接近指引下限仍可能引发反弹。价差结构限制反弹损失，同时保留财报跳空、波动率回落及提前指派风险。
-
-#### 0906 待评A｜多COMEX铜、空LME铜
-
-**观察2–6周。存在待验证优势，证据部分，待报价或参数。组合亏损没有封顶。**
-
-12月30日美国精炼铜关税公告改变地区间进口成本。31日早盘纽约铜约6.30美元/磅、伦铜约12,930美元/吨，折算溢价约959美元/吨。17:20附近COMEX 3月参考6.1195美元/磅，18:00伦铜12,321美元/吨，两个时点不能直接合并为可成交价差。[早盘价格](https://ph.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-2772375)、[CME铜行情](https://www.cmegroup.com/markets/metals/base/copper/specs?videoId=6370158367112)、[18:00伦铜](https://wkzo.com/2026/12/31/copper-miners-rise-as-trump-announces-tariffs-on-refined-copper-imports/)。
-
-逻辑21分来自制度性成本变化，催化19分来自1月1日生效及后续物流变化。拥挤10分反映截至12月28日COMEX铜非商业净多18,170手，一周增加4,382手。缺少匹配期限的同步价格和完整费用，赔率及定价待评。[CFTC金属持仓](https://www.cftc.gov/dea/futures/deacmxsf.htm)。
-
-**结构。** 多11手HGH27，合计275,000磅或124.737902吨。空5手LME Grade A铜，合计125吨，锁定2027年3月17日提示日或经过真实远期价差调整的等效报价。残余净空0.262098吨。滚动三个月伦铜不能直接替代指定提示日。[COMEX规格](https://www.cmegroup.com/markets/metals/base/copper/specs)、[LME规格](https://www.lme.com/en/metals/non-ferrous/lme-copper/contract-specifications)、[提示日规则](https://www.lme.com/Sustainability-and-Physical-Markets/Physical-market-benefits/Prompt-date-structure)。
-
-定义每吨价差D为2,204.6226乘HG美元/磅价格，再减LME美元/吨价格。实际组合美元损益约为124.737902×ΔD−0.262098×ΔLME−整组成本。COMEX首次通知日为2月26日，交割窗口为3月1–31日，仍有期限错配。[CME交割日历](https://www.cmegroup.com/markets/metals/base/copper/calendar?videoId=6366875700112)。
-
-**成本上限。** 观察区间700–900美元/吨。目标1,500，失效600。按往返摩擦50美元/吨及至少2倍正常净赔率，入场只能接受700–850。若实际摩擦为c、残余及期限风险预留为r，最高接受900−c−r美元/吨。850以上仅观察。
-
-| 情景，以850入场 | 退出价差 | 摩擦，美元/吨 | 净损益，美元/吨 |
-|---|---:|---:|---:|
-| 好 | 1,500 | 50 | +600 |
-| 中 | 1,050 | 80 | +120 |
-| 坏 | 400 | 150 | −600 |
-
-以上尚未计入残余吨数的额外价格变动。需以关税实施后的同步盘口、库存流向、仓储融资与实际交割调整确认。约1,850美元/吨的静态税额不能直接当作价差目标。
-
-**最强反证。** 美国现有库存充足，关税可能首先抑制新增进口，消费端未必能够支撑完整税差。物流、适用范围、品质、交易所和汇率资金成本均有影响。
-
-股票替代表达FCX在12月31日17:30附近盘前报56.01美元，较前收50.03上涨约11.95%。按约14.35亿股估算，市值增加约85.8亿美元。美国矿山预计销量约13亿磅，按当日每磅0.64美元涨幅静态年化，收入增量约8.32亿美元，尚未扣除税费及成本。股价已经反映较多持续性预期，暂不追买。[FCX盘前行情](https://public.com/stocks/fcx/pre-market)、[公司三季度10-Q](https://www.sec.gov/Archives/edgar/data/831259/000083125926000051/fcx-20260930.htm)。
-
-#### 0906 待评B｜多1月VX、空2月VX
-
-**观察1–2周。存在待验证优势，证据部分，待报价或参数。组合亏损没有封顶。**
-
-12月30日VIX9D、VIX、VIX3M分别为14.80、16.82、19.12。1月减2月VX结算价差从29日的−1.0167收窄到30日的−0.8538点。12月28日VIX非商业净空40,433手，一周增加16,293手。波动率上行时，近月可能相对走强。[Cboe结算表](https://www.cboe.com/markets/us/futures/market-statistics/settlement/futures/daily/)、[CFTC持仓](https://www.cftc.gov/dea/futures/deacboesf.htm)、[VIX9D](https://finance.yahoo.com/quote/%5EVIX9D/history/)、[VIX3M](https://finance.yahoo.com/quote/%5EVIX3M/history/)。
-
-逻辑18分来自油价和利率冲击，催化17分来自年初就业、通胀与风险事件，拥挤12分来自净空增加和期限结构收窄。缺带可靠分钟时间戳的两腿同步盘口，赔率和当前定价待评。
-
-**结构与条件。** 多1手VXF27、空1手VXG27，每点1,000美元，分别于2027年1月20日、2月17日到期。12月30日结算18.4469、19.3007。若近月减次月仍在−0.90至−0.75，且标普波动率重新上行，才研究入场。[Cboe合约期限](https://www.cboe.com/tradable-products/vix/vix-futures)、[合约规格](https://www.cboe.com/tradable-products/vix/vix-futures/specifications)。
-
-以−0.85入场、目标+0.40、失效−1.25、往返成本上限0.10点估算，正常净赔率2.3倍。
-
-| 情景 | 退出价差 | 成本，点 | 净损益/组 |
-|---|---:|---:|---:|
-| 好 | +0.40 | 0.06 | +1,190美元 |
-| 中 | −0.25 | 0.10 | +500美元 |
-| 坏 | −1.60 | 0.20 | −950美元 |
-
-1月13日CPI后近月仍无相对走强，当日常规时段退出。最迟取入场后14个自然日及1月15日芝加哥15:00两者中的较早日期，后者对应北京时间1月16日05:00。[BLS日程](https://www.bls.gov/schedule/2027/01_sched_list.htm)、[Cboe交易时间](https://www.cboe.com/about/hours/us-futures)。
-
-1月合约提前反映1月FOMC预期波动，但持有期不覆盖实际决议。最强反证是地缘风险迅速缓解、隐含波动率回落及近月损耗加速。两腿仍有波动率水平、期限结构及流动性风险。
-
-#### 0906 待评C｜USD/JPY 162/158看跌价差
-
-**观察1–3周。存在待验证优势，证据部分，待报价或参数。完整净买入价差损失有限。**
-
-12月31日可核美元兑日元约162.28–162.40。日本银行已加息至1.5%，日本财务省此前披露干预金额为零。按CFTC传统非商业口径，12月28日日元期货多154,940手、空154,474手，净多466手，较前期净多减少17,046手。空头倾向增强，但这一统计口径尚未显示极端净空。[外汇行情](https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458)、[CFTC传统持仓](https://www.cftc.gov/dea/futures/deacmesf.htm)、[日本财务省](https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20261230e.html)。
-
-逻辑17分来自汇率高位及政策反转风险，催化14分来自潜在干预与1月21–22日日本银行会议，拥挤9分反映净持仓下降但未至极端。0906缺少该结构同步远期、期限IV、风险逆转、询价及结算条款，赔率与定价保留待评。
-
-**结构与成本。** 拟买2027年1月25日到期的162欧式Put，卖同期限158 Put，等美元名义本金。要求汇价回到162.7–163.0附近并出现干预措辞强化或价格反转。宽度4日元，最高净赔率至少2倍时，含费支出不能超过4÷3，即约1.33日元/美元，倾向限制在1.20以内。
-
-| 到期情景 | USD/JPY | 含费成本，日元/美元 | 净损益，日元/美元 |
-|---|---:|---:|---:|
-| 好 | 158 | 1.20 | +2.80 |
-| 中 | 160 | 1.20 | +0.80 |
-| 坏 | 163 | 1.20 | −1.20 |
-
-若纽约日收盘有效突破163且无新增政策证据，撤销或退出。日本银行会议后紧缩预期落空且汇价仍不能回到162以下，同样退出。会议前已升值至158附近，剩余收益不足以补偿摩擦及反弹风险时提前兑现。[日本银行会议日程](https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref260731a.pdf)。
-
-最强反证为美元继续受到美联储加息支撑，日本当局仍不干预。场外交易还须单独核实现金结算、信用及交易对手风险。
-
-#### 0906 待评D｜多IC2703、买510500认沽保护
-
-**观察2–6周。研究判断证据不足，证据不足，待报价或参数。整体组合没有可靠的固定亏损上限。**
-
-12月31日中证500收盘6,444.33点，IC2703收盘6,335.8点，贴水108.53点，贴水率1.684%，较前一日收窄7.86点。IC六月减三月价差从−166.2扩大至−171.2点。现有折价尚未达到超过2.3%的研究观察条件。[12月31日固定快照](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_latest.json)、[历史序列](https://github.com/farfromexact/China-Options-Engine/blob/69631e97d0803804c65e19bd24acba588367177e/data/radar_history.json)。
-
-逻辑14分反映潜在基差回归与尚未核实的持有成本。催化11分来自复市资金及基差变化，缺明确强制回归事件。拥挤8分考虑当日IC上涨同时全期限减仓4,007手。保护成本、期权波动率和净赔率待评。
-
-**代理风险。** IC没有直接对应的中金所指数期权。最近20个观测日中证500与中证1000日收益相关系数0.974，回归β为0.737，等名义年化跟踪误差8.51%。60个观测日对应0.988、0.866、6.78%。20日β调整后残差年化波动仍约4.63%。MO代理还叠加成分、偏度、Gamma、期限及基差差异。
-
-**结构与比例。** 拟多N手IC2703，每点200元，买n张510500的2027年3月认沽期权，优先选择实际挂牌、流动性充分的近ATM标准合约。IC按规则推算3月19日到期，ETF期权推算3月24日到期，最迟3月18日收盘前同步退出。[IC合约规格](https://www.citicsf.com/zt/2020/jr2020/indexQD.html)、[上交所510500期权条款](https://www.sse.com.cn/assortment/options/contract/c/c_20230303_5717361.shtml)。
-
-令S₀为指数点位，E₀为ETF价格，U为期权实际合约单位，δ为认沽Delta，β为指数对ETF收益的回归系数，h为计划保护比例。理论保护张数为`n* = h × N × 200 × S₀ × β ÷ (U × E₀ × abs(δ))`。标准单位为10,000份，调整合约另核。对相邻整数张数分别压力测试。缺少同步认沽报价、Delta、实际跟踪系数及流动性，不能确定腿数。
-
-**扣费压力测试。** 设基差b为期货减现货，P₀为认沽买入价，C为尚未计入买卖价的手续费、滑点及资金成本。
-
-| 情景 | 假设 | 扣费后组合损益，元 |
-|---|---|---|
-| 好 | 指数持平，贴水收窄B点，保护费全部损耗 | 200NB−nUP₀−C好 |
-| 中 | 指数与基差不变，认沽每份损耗θ元 | −nUθ−C中 |
-| 坏 | 指数跌X点，贴水扩大W点，认沽每份增值G元 | −200N(X+W)+nUG−C坏 |
-
-坏情景还须检验G为零的保护失灵情况。仅要求好情景扣费后不亏，认沽单价须低于`(200NB−C好)÷(nU)`。缺少B、X、W、G的可靠估计及期权实价，暂不能确定可接受保护成本。
-
-**退出与反证。** 贴水回归扣除分红和融资成本后的合理基差时同步退出。新增分红预期消除错价、贴水恶化触及风险预算、ETF跟踪关系破裂或保护腿流动性消失时提前退出。长期套保需求可能维持深贴水，ETF相对抗跌也可能造成认沽赔付不足。期货逐日盯市、保证金、跳空及基差扩大风险仍在。
-
-**两版风险预算与执行边界。** 单笔试仓风险为净值0.25%–0.75%，确认后0.75%–1.50%。高确信度同主题合计上限2.5%–3.0%。0905五项首次试仓预算合计2.20%，确认仓不同时加满。0906四项首次预算合计1.60%，均须满足各自触发条件。两版独立研究，重合机会不重复累计仓位。
-
-Brent方向与油价差、油价与利率、SPX与TSM及VX、铜关税相关交易、日元与风险偏好、中国股指及代理保护均须合并压力测试。期权风险上限依赖完整组合及适当行权管理。期货压力情景只用于仓位估算，止损不能保证亏损封顶。所有价格、费用与情景均为截点前可核资料、模型假设或研究限价，未假定已有持仓或实际成交。
+若要求盈亏比至少 2 倍，综合摩擦最多 0.20 个百分点，约 3,053 美元/组。仍缺同步盘口和深度、LME 精确交割日和调期成本、双边佣金、保证金融资与滑点。可交割品牌、仓库费用和豁免细则会改变合理升水，伦铜变动也会改变情景损益。
