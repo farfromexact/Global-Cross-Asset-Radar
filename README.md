@@ -7,6 +7,24 @@
 
 翻阅往期时，进入 [`reports/YYYY/MM/DD/<run_id>/`](reports/) 即可阅读同一批次归档的各篇报告；各领域最新文件所属的 `run_id` 记录在 `latest/run.json` 的 `report_runs` 字段中，可按 `run_id` 在 [`manifests/runs.json`](manifests/runs.json) 定位历史清单与校验哈希。[日常启动语](https://github.com/farfromexact/AI-prompt-repository/blob/main/START_HERE.md)
 
+## 本地阅读器
+
+在仓库根目录使用 Python 3.12 创建环境并启动 Streamlit。
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+打开 [本机阅读器](http://127.0.0.1:8501/)。下次启动只需执行最后一行。
+
+- **翻阅**　用左右方向键或「上一期」「下一期」翻阅同一栏目。切换主报告栏目时优先保留批次，标注「最新」的栏目会打开该栏最新一期。相同正文只列一次，原始批次可以在标题下切换。
+- **检索**　按 `/` 或 `⌘ K`（Windows 为 `Ctrl K`）输入关键词，回车搜索全部栏目。选择结果后可跳转到文内匹配位置。按 `Esc` 退出搜索。
+- **阅读**　从目录直达章节，在原文链接旁下载 Markdown。Martin Luk 选股另有候选名单、CSV 和 K 线图。选定报告后可收藏带 `?report=` 的本机地址。
+
+阅读器只读取本地归档。它会核对最新指针和历史文件，收录主报告、独立雷达和历史晨晚报。收件稿、最新版副本、测试样例与回测实验不计入篇数。同步仓库后刷新页面即可读取新报告。
+
 ## 独立雷达
 
 [RELIC1 原版全球双榜](standalone/relic1/) · [RELIC1A 期货优先版](standalone/relic1a/) · [RELIC2](standalone/relic2/) · [MAD](standalone/mad/) · [DEGEN](standalone/degen/) · [Martin Luk 选股](standalone/martin_luk/)
