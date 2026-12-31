@@ -11,6 +11,7 @@ const paths = {
   moon:"M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z",
   sun:"M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19",
   list:"M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11",
+  expand:"M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4",
 };
 function icon(name) {
   return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
@@ -92,6 +93,173 @@ function addAttachments(box, article, filename) {
     zoom.append(img);
     box.append(node("h2", "", "K 线对照"), download, zoom);
   }
+}
+
+// Let the browser own horizontal scrolling. The sticky controls mirror the
+// real scroll position, including trackpad, touch and in-document searches.
+function setupTables(root, pane) {
+  const compact = pane.querySelector(".compact");
+  const tables = [];
+  const modal = node("dialog", "table-dialog prose");
+  modal.setAttribute("aria-label", "放大表格");
+  root.append(modal);
+
+  // An overflow-x container traps position:sticky on its thead. Keep the
+  // original header (and column widths) in sync with the outer reading pane.
+  function pinHeaders() {
+    const top = pane.getBoundingClientRect().top + compact.offsetHeight;
+    for (const t of tables) {
+      if (!t.header || t.bar.hidden || t.wrap.parentNode === modal) continue;
+      const rect = t.wrap.getBoundingClientRect();
+      const distance = top + t.bar.offsetHeight - rect.top;
+      const offset = distance <= 0 || rect.bottom <= top ? 0 :
+        Math.min(distance, t.table.offsetHeight - t.header.offsetHeight);
+      if (offset !== t.offset) {
+        t.header.style.transform = offset ? "translateY("+offset+"px)" : "";
+        t.offset = offset;
+      }
+    }
+  }
+
+  function layout() {
+    pane.style.setProperty("--chapter-bar",compact.offsetHeight+"px");
+    for (const t of tables) t.measure();
+    pinHeaders();
+  }
+  const observer = new ResizeObserver(layout);
+  observer.observe(compact);
+
+  function control(name, label, action) {
+    const b = button("", action);
+    b.innerHTML = icon(name);
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    return b;
+  }
+  for (const table of pane.querySelectorAll("article table")) {
+    const block = node("div", "table-block");
+    const bar = node("div", "table-bar");
+    const wrap = node("div", "table-wrap");
+    const header = table.tHead;
+    const t = {table, bar, wrap, header, offset:0};
+    table.replaceWith(block);
+    block.append(bar, wrap);
+    wrap.append(table);
+    if (table.rows[0]?.cells.length > 6) wrap.classList.add("wide");
+    const pan = direction => wrap.scrollLeft += direction * Math.max(80, wrap.clientWidth * .65);
+    const left = control("left", "向左滚动表格", ()=>pan(-1));
+    const right = control("right", "向右滚动表格", ()=>pan(1));
+    const range = node("input");
+    range.type = "range";
+    range.min = "0";
+    range.value = "0";
+    range.setAttribute("aria-label","横向滚动表格");
+    range.title = "拖动查看左右各列";
+    range.oninput = ()=>{wrap.scrollLeft = range.valueAsNumber};
+    const expand = control("expand", "放大表格", openTable);
+    expand.append("放大");
+    expand.className = "expand";
+    const close = control("x", "关闭放大表格", ()=>modal.close());
+    close.append("关闭");
+    close.className = "collapse";
+    bar.append(left, range, right, expand, close);
+    function sync() {
+      const max = Number(range.max);
+      range.value = wrap.scrollLeft;
+      range.setAttribute("aria-valuetext",Math.round(Number(range.value)*100/(max||1))+"%");
+      left.disabled = wrap.scrollLeft < 1;
+      right.disabled = wrap.scrollLeft >= max - 1;
+    }
+    wrap.onscroll = sync;
+    t.measure = ()=>{
+      const width = wrap.clientWidth;
+      const max = width ? wrap.scrollWidth - width : 0;
+      const over = max > 1;
+      bar.hidden = !over && wrap.parentNode !== modal;
+      left.hidden = range.hidden = right.hidden = !over;
+      range.max = max;
+      range.style.setProperty("--thumb",Math.min(90,100 * width / (wrap.scrollWidth || 1))+"%");
+      wrap.classList.toggle("pannable",over);
+      wrap.tabIndex = over ? 0 : -1;
+      if (!over && header) {
+        t.offset = 0;
+        header.style.transform = "";
+      }
+      sync();
+    };
+    bar.onkeydown = wrap.onkeydown = e=>{
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      wrap.scrollLeft += (e.key === "ArrowLeft" ? -1 : 1) * 52;
+    };
+
+    // Mouse dragging excludes links, the native scrollbar and modifier keys.
+    // Touchscreens keep native two-axis gestures and momentum scrolling.
+    let drag;
+    wrap.onpointerdown = e=>{
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.altKey || e.shiftKey ||
+          e.metaKey || e.ctrlKey || range.hidden || !table.contains(e.target) ||
+          e.target.closest("a,button,input,select,summary")) return;
+      drag = {x:e.clientX, y:e.clientY, start:wrap.scrollLeft};
+    };
+    wrap.onpointermove = e=>{
+      if (!drag || e.buttons !== 1) return;
+      const dx = e.clientX - drag.x;
+      if (!wrap.hasPointerCapture(e.pointerId)) {
+        if (Math.abs(dx) < 5) return;
+        if (Math.abs(dx) < Math.abs(e.clientY - drag.y)) {drag=null;return}
+        wrap.setPointerCapture(e.pointerId);
+        wrap.classList.add("dragging");
+        window.getSelection()?.removeAllRanges();
+      }
+      wrap.scrollLeft = drag.start - dx;
+    };
+    wrap.onpointerup = wrap.onpointercancel = wrap.onlostpointercapture = ()=>{
+      drag = null;
+      wrap.classList.remove("dragging");
+    };
+    wrap.onpointerleave = e=>{if (!wrap.hasPointerCapture(e.pointerId)) drag=null};
+
+    function openTable() {
+      const x = wrap.scrollLeft;
+      // Width changes can reflow cells. Anchor to the current row, not a
+      // pixel offset measured at the narrower article width.
+      const edge = header?.getBoundingClientRect().bottom;
+      const row = t.offset && Array.from(table.rows).find(r=>r.getBoundingClientRect().bottom > edge);
+      const clipped = row ? edge - row.getBoundingClientRect().top : 0;
+      // Preserve the article's geometry while the same table is in the dialog.
+      block.style.height = block.getBoundingClientRect().height+"px";
+      if (header) header.style.transform = "";
+      t.offset = 0;
+      modal.append(bar,wrap);
+      modal.showModal();
+      close.focus({preventScroll:true});
+      t.measure();
+      wrap.scrollLeft = x;
+      if (row) wrap.scrollTop = row.getBoundingClientRect().top - header.getBoundingClientRect().bottom
+        + Math.min(clipped, row.offsetHeight - 1);
+      modal.onclose = ()=>{
+        block.append(bar,wrap);
+        block.style.height = "";
+        wrap.scrollTop = 0;
+        wrap.scrollLeft = x;
+        t.measure();
+        pinHeaders();
+        expand.focus({preventScroll:true});
+        modal.onclose = null;
+      };
+    }
+    tables.push(t);
+    observer.observe(table);
+    observer.observe(wrap);
+  }
+  layout();
+  return {pinHeaders, destroy() {
+    observer.disconnect();
+    modal.onclose=null;
+    if (modal.open) modal.close();
+    modal.remove();
+  }};
 }
 
 export default function({parentElement, data, setStateValue}) {
@@ -288,12 +456,8 @@ export default function({parentElement, data, setStateValue}) {
   $(".provenance .prose").innerHTML=article.details;
   $(".content").innerHTML=article.html;
   addAttachments($(".attachments"),article,c.id);
-  $$("article table").forEach(t=>{
-    const wrap=node("div","table-wrap");
-    t.replaceWith(wrap);
-    wrap.append(t);
-    if(t.rows[0]?.cells.length>6)wrap.classList.add("wide");
-  });
+  const hits=q?[...highlight($("h1"),q),...highlight($(".content"),q),...highlight($(".provenance .prose"),q)]:[];
+  const tables=setupTables(root,pane);
   const jump=$(".jump");
   const heads=$$(".content h2, .content h3, .attachments h2");
   const sections=heads.filter(h=>h.tagName==="H2");
@@ -316,6 +480,7 @@ export default function({parentElement, data, setStateValue}) {
   jump.onchange=()=>jump.value===""?top():go(outline[Number(jump.value)]);
   let last=-2;
   const track=()=>{
+    tables.pinHeaders();
     const room=pane.scrollHeight-pane.clientHeight;
     $(".progress").style.width=(room>0?100*pane.scrollTop/room:0)+"%";
     const cutoff=pane.getBoundingClientRect().top+$(".compact").offsetHeight+65;
@@ -336,7 +501,6 @@ export default function({parentElement, data, setStateValue}) {
     const dest=$("article").querySelector("#"+CSS.escape(id||"none"));
     if(dest)go(dest);
   };
-  const hits=q?[...highlight($("h1"),q),...highlight($(".content"),q),...highlight($(".provenance .prose"),q)]:[];
   let match=-1;
   function showMatch(n) {
     if(!hits.length)return;
@@ -347,10 +511,20 @@ export default function({parentElement, data, setStateValue}) {
     const disclosure=mark.closest("details");
     if(disclosure)disclosure.open=true;
     $(".match-count").textContent="文内匹配　"+(match+1)+" / "+hits.length;
-    if(mark.closest("h1"))top();
-    else go(mark,Math.min(130,pane.clientHeight*.24));
     const wrap=mark.closest(".table-wrap");
-    if(wrap) wrap.scrollLeft+=mark.getBoundingClientRect().left-wrap.getBoundingClientRect().left-30;
+    if(mark.closest("h1"))top();
+    else if(wrap && mark.closest("thead"))go(wrap.parentNode);
+    else {
+      const pinned=wrap?.classList.contains("pannable") ?
+        wrap.previousElementSibling.offsetHeight + (wrap.querySelector("thead")?.offsetHeight || 0) : 0;
+      go(mark,Math.max(pinned+12,Math.min(130,pane.clientHeight*.24)));
+    }
+    if(wrap) {
+      const frozen=wrap.querySelector("tr > :first-child");
+      const inset=wrap.classList.contains("wide") ? frozen?.offsetWidth || 0 : 0;
+      if(!mark.closest(".wide :is(th,td):first-child"))
+        wrap.scrollLeft+=mark.getBoundingClientRect().left-wrap.getBoundingClientRect().left-inset-16;
+    }
   }
   $(".locator").hidden=!q;
   $(".match-count").textContent="本篇无匹配，可从左侧选择报告";
@@ -358,6 +532,7 @@ export default function({parentElement, data, setStateValue}) {
   $(".next-match").onclick=()=>showMatch(match+1);
   $(".next-match").disabled=$(".back-match").disabled=hits.length<2;
   const keyboard=e=>{
+    if(root.querySelector(".table-dialog[open]"))return;
     if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k") {
       e.preventDefault();input.focus();input.select();return;
     }
@@ -371,7 +546,7 @@ export default function({parentElement, data, setStateValue}) {
     if(e.composedPath()[0]?.matches?.("input,select,textarea,summary"))return;
     if(e.key==="/"){e.preventDefault();input.focus()}
     if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
-      if(e.composedPath().some(n=>n.classList?.contains("table-wrap")))return;
+      if(e.composedPath().some(n=>n.classList?.contains("table-block")))return;
       e.preventDefault();move(e.key==="ArrowLeft"?data.older:data.newer);
     }
   };
@@ -381,5 +556,5 @@ export default function({parentElement, data, setStateValue}) {
     if(q)showMatch(0);
     track();
   });
-  return ()=>{window.removeEventListener("keydown",keyboard);cancelAnimationFrame(frame)};
+  return ()=>{window.removeEventListener("keydown",keyboard);cancelAnimationFrame(frame);tables.destroy()};
 }

@@ -142,7 +142,55 @@ pre code{padding:0;font-size:inherit}
 .footnotes{font-size:.85em}
 mark{color:var(--ink);background:var(--mark);border-radius:3px}
 mark.current{outline:2px solid var(--accent);outline-offset:1px}
-.table-wrap{width:100%;overflow-x:auto;border-radius:9px;border:1px solid var(--border);margin:1.25em 0 1.6em}
+.table-block{position:relative;isolation:isolate;margin:1.25em 0 1.6em}
+.table-wrap{width:100%;overflow-x:auto;overscroll-behavior-y:auto;border-radius:9px;border:1px solid var(--border)}
+.table-wrap:focus-visible{outline:2px solid var(--line);outline-offset:1px}
+.table-bar{
+  position:sticky;top:var(--chapter-bar,0px);z-index:3;
+  display:flex;align-items:center;gap:6px;padding:3px 6px;
+  border:1px solid var(--border);border-radius:9px 9px 0 0;
+  background:var(--paper);font-size:12.5px;line-height:1.5;color:var(--muted)
+}
+.table-bar:not([hidden])+.table-wrap{border-top:0;border-radius:0 0 9px 9px}
+.table-bar button{flex:none;height:29px;min-width:29px;padding:0 4px}
+.table-bar .expand,.table-bar .collapse{gap:5px;padding:0 8px;margin-left:4px;color:var(--accent);font-weight:550}
+.table-bar .expand svg,.table-bar .collapse svg{width:16px}
+.table-bar input{
+  flex:1;appearance:none;-webkit-appearance:none;height:28px;border-radius:5px;cursor:pointer;
+  background:linear-gradient(var(--border),var(--border)) center/100% 7px no-repeat;
+  border-inline:2px solid transparent
+}
+.table-bar input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.table-bar input::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:max(28px,var(--thumb));height:9px;border-radius:5px;
+  background:color-mix(in srgb,var(--accent) 65%,var(--nav));cursor:grab
+}
+.table-bar input::-moz-range-thumb{
+  width:max(28px,var(--thumb));height:9px;border-radius:5px;border:0;
+  background:color-mix(in srgb,var(--accent) 65%,var(--nav));cursor:grab
+}
+.table-bar input:active::-webkit-slider-thumb{cursor:grabbing;background:var(--accent)}
+.table-bar input:active::-moz-range-thumb{cursor:grabbing;background:var(--accent)}
+.table-block .collapse,.table-dialog .expand{display:none}
+.pannable table{cursor:grab}
+.pannable.dragging table{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.pannable thead{position:relative;z-index:1}
+.pannable thead th{box-shadow:inset 0 -1px var(--border)}
+.table-dialog{
+  width:calc(100% - 44px);max-width:none;height:calc(100dvh - 44px);max-height:none;
+  border:0;padding:0;border-radius:12px;background:var(--paper);color:var(--text);
+  container-type:inline-size;overflow:hidden
+}
+.table-dialog[open]{display:flex;flex-direction:column}
+.table-dialog::backdrop{background:#0b191bb3}
+.table-dialog .table-bar{flex:none;position:static;padding:7px;justify-content:flex-end}
+.table-dialog .table-wrap{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+.table-dialog thead{position:sticky;top:0;z-index:1}
+@media (max-width:600px) {
+  .table-dialog{width:100%;height:100dvh;border-radius:0}
+  .table-bar{gap:2px;padding:2px 4px}
+  .table-bar button{height:34px;min-width:34px}
+}
 table{width:100%;border-collapse:collapse;font-size:.87em;line-height:1.65;letter-spacing:0}
 th,td{padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--border);min-width:6em;max-width:36em;overflow-wrap:break-word}
 thead th{font-weight:600;background:var(--nav);color:var(--ink);min-width:7em}
@@ -151,7 +199,7 @@ tbody tr:hover{background:var(--hover)}
 .wide table{width:max-content;min-width:100%}
 .wide td{max-width:28em;min-width:4em}
 .wide th{white-space:nowrap;min-width:4em}
-.wide :is(th,td):first-child{position:sticky;left:0;background:var(--nav);max-width:11em;border-right:1px solid var(--border)}
+.wide :is(th,td):first-child{position:sticky;left:0;background:var(--nav);max-width:11em;white-space:normal;border-right:1px solid var(--border)}
 .attachments .file-link{width:fit-content;font-size:14px}
 .chart{display:block;width:100%;overflow:auto;cursor:zoom-in;margin-top:15px}
 .chart img{display:block;width:100%}
